@@ -193,6 +193,9 @@ const IC = {
   spk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'
 };
+/* Türkçe metindeki Arapça parça: kelime arası boşluk yalnız Arapça devam ediyorsa parçaya girer; Arapça virgül (،) girmez.
+   Sondaki boşluk parçaya girerse Türkçe kelimeye yapışır (KURAL §3 "Karışık yazı"). */
+const arMixD = s => esc(s).replace(/([؀-؋؍-ۿ](?:[؀-؋؍-ۿ]| (?=[؀-؋؍-ۿ]))*)/g, '<span class="ar">$1</span>');
 const AR = t => `<span class="ar">${t}</span>`;
 const spk = (au, cls = '') => au ? `<button class="spk ${cls}" data-say="${esc(au)}" aria-label="Dinle">${IC.spk}</button>` : '';
 const B = t => `<b>${t}</b>`;
@@ -327,7 +330,7 @@ R.liste = () => {
       <div class="top">${spk(e.au, 'sm')}<span class="w">${KW(e.k)}</span></div>
       <span class="ac">${TUR(e)} · anlamı için dokun</span>
       <div class="bk"><span class="tr">${esc(e.a)}</span>
-        ${e.d ? `<span class="dg">${esc(e.d).replace(/([؀-ۿ][؀-ۿً-ْ ]*)/g, '<span class="ar">$1</span>')}</span>` : ''}
+        ${e.d ? `<span class="dg">${arMixD(e.d)}</span>` : ''}
         ${e.h !== kb(e.k) ? `<span class="dg">Kitapta: ${AR(esc(e.h))}</span>` : ''}
         ${e.c ? `<div class="cm">${spk(e.cau, 'sm')}<span class="ar">${cumleHl(e)}</span></div>` : ''}
         <span class="yer">${TUR(e)} · ${esc(V.bolum[e.b])} · 4. kitap s.${e.p}</span></div>
@@ -463,7 +466,7 @@ function boslukCevap(b) {
   if (s.i === q.ans) {
     b.classList.add('good'); $$('#act .opt').forEach(x => x.disabled = true);
     const bl = $('#bl'); bl.textContent = q.e.h; bl.classList.add('fill');
-    fb('ok', `<span>Doğru! ${AR(esc(q.e.h))}: ${esc(q.e.a)}</span>${q.e.h !== kb(q.e.k) ? `<small>Yalın hâli: ${KW(q.e.k)}${q.e.d ? ' · ' + esc(q.e.d).replace(/([؀-ۿ][؀-ۿً-ْ ]*)/g, '<span class="ar">$1</span>') : ''}</small>` : ''}`);
+    fb('ok', `<span>Doğru! ${AR(esc(q.e.h))}: ${esc(q.e.a)}</span>${q.e.h !== kb(q.e.k) ? `<small>Yalın hâli: ${KW(q.e.k)}${q.e.d ? ' · ' + arMixD(q.e.d) : ''}</small>` : ''}`);
     done(A.first, q.e.cau, 250);
   } else {
     miss(); bump(b); b.disabled = true; play(s.hau || s.au);

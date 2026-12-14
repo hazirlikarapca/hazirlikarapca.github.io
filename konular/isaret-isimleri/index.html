@@ -351,7 +351,7 @@ function yuDist(b) {
     b.classList.add('good'); $$('#act .tb').forEach(x => x.disabled = true);
     A.step = 2; $('#tw').hidden = false; $('#ins').innerHTML = `<span class="step2">2. Şimdi seç: kimi ya da neyi gösterir?</span>`;
     fb('ok', `Doğru, ${DIST[q.y].tr.toLocaleLowerCase('tr')}! Soru bitmedi: şimdi aşağıdan seç.`); beep(true);
-  } else { miss(); bump(b); b.disabled = true; fb('no', `Tekrar dene. ${AR('هَـ')} ile başlayanlar (${AR('هَذَا، هَؤُلَاءِ…')}) yakını; ${AR('ذَلِكَ، تِلْكَ، أُولَئِكَ')} gibi ${AR('ـكَ')} ile bitenler uzağı gösterir.`); }
+  } else { miss(); bump(b); b.disabled = true; fb('no', `Tekrar dene. ${AR('هَذَا')}, ${AR('هَؤُلَاءِ')} gibi ${AR('هَـ')} ile başlayanlar yakını gösterir.<br>${AR('ذَلِكَ')}, ${AR('تِلْكَ')}, ${AR('أُولَئِكَ')} gibi ${AR('ـكَ')} ile bitenler uzağı gösterir.`); }
 }
 function yuTur(b) {
   const q = cur();
