@@ -43,6 +43,9 @@ a.ders:hover,a.ders:focus-visible{transform:translateY(-4px) rotate(0) scale(1.0
 .ders .go{justify-self:start;margin-top:6px;font:800 15px Nunito,sans-serif;background:var(--kt);color:#fff;padding:7px 16px;border-radius:var(--sk)}
 .ders.soon{border-style:dashed;border-color:var(--soft);box-shadow:none;color:var(--mute)}
 .ders.soon .go{background:none;color:var(--mute);border:2px dashed var(--soft);padding:5px 14px}
+h3.yk{font:700 30px/1 Caveat,cursive;margin:26px 0 10px;color:var(--mute)}
+.kucuk{grid-template-columns:repeat(auto-fill,minmax(min(150px,46%),1fr));gap:10px}
+.kucuk .ders{padding:8px 12px;gap:0}.kucuk .ders b{font-size:22px}.kucuk .ders .ar{font-size:17px;line-height:1.6}.kucuk .ders .no{font-size:17px}
 footer{margin-top:40px;padding:20px 0 34px;color:var(--mute);font-size:14px;border-top:2px dashed var(--soft)}
 :focus-visible{outline:3px solid var(--kt);outline-offset:3px}
 @media(max-width:600px){.ders:nth-child(n){transform:none}h2{font-size:40px}}
@@ -56,42 +59,37 @@ footer{margin-top:40px;padding:20px 0 34px;color:var(--mute);font-size:14px;bord
   <span class="tab">Arapça hazırlık</span>
   <h1>Kelime tekrarı</h1>
   <div class="lead">
-    <p>Her dersin yeni kelimeleri: kelime listesinden, okuma metinlerinden ve etkinliklerden. Kelimeler kitaptaki cümleleriyle birlikte. Dersler işlendikçe buraya eklenir.</p>
+    <p>Önce kitabını, sonra dersini seç. Her derste: yeni kelimeler (anlamı, okunuşu, kitaptaki cümlesi), alıştırmalar ve kısa dil bilgisi.</p>
     <p class="ar">مُرَاجَعَةُ الْمُفْرَدَاتِ</p>
   </div>
 </header>
 
 <main class="wrap">
-  <h2>4. kitap</h2>
-  <p class="sub">الْكِتَابُ الْمُبْتَدِئُ ٢ · Dersini seç.</p>
+  <h2>Kitabını seç</h2>
+  <p class="sub">Silsiletü'l-Lisân. Hazır olan kitabın derslerini aç.</p>
   <div class="list" id="list"></div>
+  <h3 class="yk">Yakında</h3>
+  <div class="list kucuk" id="yakinda"></div>
 </main>
 
-<footer class="wrap">Kaynak: Silsiletü'l-Lisân. Kelime listeleri öğretmenimiz tarafından kontrol edilir. Diğer kitapların dersleri de sırayla eklenecek.</footer>
+<footer class="wrap">Kaynak: Silsiletü'l-Lisân. Kelime listeleri öğretmenimiz tarafından kontrol edilir. Her derste yalnız o derste ilk kez geçen kelimeler var. Diğer kitaplar sırayla eklenecek.</footer>
 
 <script>
 {
-/* Yeni ders hazır olunca o satıra yol ve kelime sayısı yaz. */
-const DERSLER = [
-  {no: 1, tr: 'Turizm', ar: 'سِيَاحَةٌ', s: '2–13', yol: 'kitap4/ders01/', say: 142},
-  {no: 2, tr: 'Eğlence', ar: 'التَّسْلِيَةُ', s: '14–23'},
-  {no: 3, tr: 'Özel günler', ar: 'الْمُنَاسَبَاتُ', s: '24–35'},
-  {no: 4, tr: 'Sağlık', ar: 'الصِّحَّةُ', s: '36–45'},
-  {no: 5, tr: 'Yiyecek ve içecek', ar: 'الطَّعَامُ وَالشَّرَابُ', s: '46–59'},
-  {no: 6, tr: 'Astronomi', ar: 'الْفَلَكُ', s: '66–79'},
-  {no: 7, tr: 'İletişim çağı', ar: 'عَصْرُ الِاتِّصَالَاتِ', s: '80–91'},
-  {no: 8, tr: 'Ahlak', ar: 'الْأَخْلَاقُ', s: '92–103'},
-  {no: 9, tr: 'Ülkeler ve bölgeler', ar: 'بُلْدَانٌ وَأَقَالِيمُ', s: '104–115'},
-  {no: 10, tr: 'Geçmiş ve bugün', ar: 'الْمَاضِي وَالْحَاضِرُ', s: '116–127'}
+/* Kitap hazır olunca o satıra yol ve hazır ders sayısını yaz. */
+const KITAPLAR = [
+  {no: 1, tr: 'Arapçaya giriş 1', ar: 'التَّمْهِيدِيُّ ١', ders: 14},
+  {no: 2, tr: 'Arapçaya giriş 2', ar: 'التَّمْهِيدِيُّ ٢', ders: 15},
+  {no: 3, tr: 'Başlangıç 1', ar: 'الْكِتَابُ الْمُبْتَدِئُ ١', ders: 10},
+  {no: 4, tr: 'Başlangıç 2', ar: 'الْكِتَابُ الْمُبْتَدِئُ ٢', ders: 10, yol: 'kitap4/', hazir: 2}
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('list').innerHTML = DERSLER.map(d => {
-  const ic = `<span class="no">${d.no}. ders</span><b>${esc(d.tr)}</b><p class="ar">${esc(d.ar)}</p>
-    <span class="kitler"><span class="kit k4">4. kitap s.${esc(d.s)}</span></span>`;
-  return d.yol
-    ? `<a class="ders" href="${esc(d.yol)}">${ic}<span class="d">${d.say} kelime · 7 etkinlik</span><span class="go">Kelimelere git →</span></a>`
-    : `<div class="ders soon">${ic}<span class="go">Yakında</span></div>`;
-}).join('');
+/* hazır kitaplar üstte büyük kart; hazır olmayanlar altta küçük kart (öğrenci kaydırmadan hazır kitabı görsün) */
+const ic = k => `<span class="no">${k.no}. kitap</span><b>${esc(k.tr)}</b><p class="ar">${esc(k.ar)}</p>`;
+document.getElementById('list').innerHTML = KITAPLAR.filter(k => k.yol).map(k =>
+  `<a class="ders" href="${esc(k.yol)}">${ic(k)}<span class="d">${k.ders} ders · ${k.hazir} ders hazır</span><span class="go">Derslere git →</span></a>`).join('');
+document.getElementById('yakinda').innerHTML = KITAPLAR.filter(k => !k.yol).map(k =>
+  `<div class="ders soon">${ic(k)}</div>`).join('');
 }
 </script>
 </body>
