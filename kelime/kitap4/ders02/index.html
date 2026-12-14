@@ -235,7 +235,7 @@ footer{position:relative;z-index:1;padding:18px 0 30px;color:var(--mute);font-si
     <div><span class="tab">Kelime tekrarı</span><h1>4. kitap · 2. ders: Eğlence</h1></div>
     <p class="ar bas">التَّسْلِيَةُ</p>
   </div>
-  <p style="margin:6px 0 0">Kitapta: <span class="kit">4. kitap s.14–23</span></p>
+  <p style="margin:6px 0 0">Kitapta: <span class="kit k4">4. kitap s.14–23</span></p>
 </div></header>
 
 <nav class="steps" aria-label="Dersin adımları"><div class="wrap">
@@ -263,7 +263,7 @@ const IC = {
 const AR = t => `<span class="ar">${t}</span>`;
 const spk = (au, cls = '') => au ? `<button class="spk ${cls}" data-say="${esc(au)}" aria-label="Dinle">${IC.spk}</button>` : '';
 const B = t => `<b>${t}</b>`;
-const KIT = s => `<span class="kit">${esc(s)}</span>`;
+const KIT = s => `<span class="kit k4">${esc(s)}</span>`;
 const TURAD = {f: 'fiil', i: 'isim', h: 'edat', t: 'ifade'};
 const TUR = e => `<span class="tur ${e.t}">${TURAD[e.t]}</span>`;
 /* parantezli ek bilgi küçük yazılır */

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>4. kitap · Kelime tekrarı · Arapça Hazırlık</title>
+<title>Kelime tekrarı · 4. kitap</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
@@ -83,16 +83,16 @@ footer{margin-top:40px;padding:20px 0 34px;color:var(--mute);font-size:14px;bord
 {
 /* Yeni ders hazır olunca o satıra yol ve bilgi yaz. */
 const DERSLER = [
-  {no: 1, tr: 'Turizm', ar: 'سِيَاحَةٌ', s: '2–13', yol: 'ders01/', bilgi: '142 kelime · 7 etkinlik'},
-  {no: 2, tr: 'Eğlence', ar: 'التَّسْلِيَةُ', s: '14–23', yol: 'ders02/', bilgi: '38 yeni kelime · alıştırmalar · dil bilgisi'},
-  {no: 3, tr: 'Özel günler', ar: 'الْمُنَاسَبَاتُ', s: '24–35'},
-  {no: 4, tr: 'Sağlık', ar: 'الصِّحَّةُ', s: '36–45'},
-  {no: 5, tr: 'Yiyecek ve içecek', ar: 'الطَّعَامُ وَالشَّرَابُ', s: '46–59'},
-  {no: 6, tr: 'Astronomi', ar: 'الْفَلَكُ', s: '66–79'},
-  {no: 7, tr: 'İletişim çağı', ar: 'عَصْرُ الِاتِّصَالَاتِ', s: '80–91'},
-  {no: 8, tr: 'Ahlak', ar: 'الْأَخْلَاقُ', s: '92–103'},
-  {no: 9, tr: 'Ülkeler ve bölgeler', ar: 'بُلْدَانٌ وَأَقَالِيمُ', s: '104–115'},
-  {no: 10, tr: 'Geçmiş ve bugün', ar: 'الْمَاضِي وَالْحَاضِرُ', s: '116–127'}
+  {"no": 1, "tr": "Turizm", "ar": "سِيَاحَةٌ", "s": "2–13", "yol": "ders01/", "bilgi": "70 yeni kelime · alıştırmalar · dil bilgisi"},
+  {"no": 2, "tr": "Eğlence (boş vakit, hobiler)", "ar": "التَّسْلِيَةُ", "s": "14–23", "yol": "ders02/", "bilgi": "38 yeni kelime · alıştırmalar · dil bilgisi"},
+  {"no": 3, "tr": "Özel günler", "ar": "الْمُنَاسَبَاتُ", "s": "24–35"},
+  {"no": 4, "tr": "Sağlık", "ar": "الصِّحَّةُ", "s": "36–45"},
+  {"no": 5, "tr": "Yiyecek ve içecek", "ar": "الطَّعَامُ وَالشَّرَابُ", "s": "46–59"},
+  {"no": 6, "tr": "Astronomi", "ar": "الْفَلَكُ", "s": "66–79"},
+  {"no": 7, "tr": "İletişim çağı", "ar": "عَصْرُ الِاتِّصَالَاتِ", "s": "80–91"},
+  {"no": 8, "tr": "Ahlak", "ar": "الْأَخْلَاقُ", "s": "92–103"},
+  {"no": 9, "tr": "Ülkeler ve bölgeler", "ar": "بُلْدَانٌ وَأَقَالِيمُ", "s": "104–115"},
+  {"no": 10, "tr": "Geçmiş ve bugün", "ar": "الْمَاضِي وَالْحَاضِرُ", "s": "116–127"}
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('list').innerHTML = DERSLER.map(d => {
