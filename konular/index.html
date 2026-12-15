@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konu tekrarı · Hazırlık Arapça</title>
+<meta name="description" content="Arapça hazırlık sınıfı için konu anlatım videoları ve interaktif etkinlikler. Her konu: öğretmen sesli kısa video, ardından kitaba bağlı alıştırmalar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Stil: Defter çizimi (stil/STIL-KILAVUZU.md). Konu listesi: her konu bir kart, kart konunun sayfasına götürür. */
+:root{color-scheme:light;
+--ink:#23324a;--mute:#5d6b82;--paper:#fdfdfa;--grid:#e4ecf6;--margin:#f3b7b7;--panel:#fff;--soft:#c9d3e2;
+--f:#1a73e8;--fbg:#d7e8ff;--m:#e8590c;--mbg:#ffe3cc;--ybg:#fff3b0;--ok:#2f9e44;
+--sk:255px 12px 225px 14px/14px 225px 12px 255px;--sk2:12px 225px 14px 255px/255px 14px 225px 12px;
+--bounce:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{color:var(--ink);font:600 17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+ background-color:var(--paper);background-image:linear-gradient(var(--grid) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--grid) 1.5px,transparent 1.5px);background-size:30px 30px}
+body::before{content:"";position:fixed;left:max(10px,2.2vw);top:0;bottom:0;width:2px;background:var(--margin);pointer-events:none}
+.ar{font-family:"Noto Naskh Arabic",serif;direction:rtl;unicode-bidi:isolate;line-height:1.8;font-weight:700}
+.wrap{position:relative;max-width:1080px;margin:0 auto;padding:0 max(4vw,22px)}
+header{padding:38px 0 10px}
+.allk{display:inline-block;margin-bottom:12px;font-weight:800;color:var(--ink);text-decoration:none;border-bottom:2px dashed var(--soft)}
+.allk:hover{border-color:var(--ink)}
+.tab{display:inline-block;background:var(--m);color:#fff;font:700 26px/1 Caveat,cursive;padding:6px 18px 9px;border-radius:10px 10px 3px 3px;transform:rotate(-2deg)}
+h1{font:700 clamp(46px,8vw,84px)/1 Caveat,cursive;margin:8px 0 0;text-wrap:balance}
+h1::after{content:"";display:block;height:6px;width:min(460px,72%);margin-top:6px;background:var(--m);border-radius:3px;transform:rotate(-.6deg)}
+.lead{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-top:12px}
+.lead p{margin:0;color:var(--mute);max-width:56ch}
+.lead .ar{font-size:clamp(26px,4vw,38px);margin:0}
+.how{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 22px}
+.how div{display:flex;align-items:center;gap:10px;background:var(--ybg);border:2px solid var(--ink);border-radius:var(--sk2);padding:8px 16px;box-shadow:3px 4px 0 rgba(35,50,74,.1)}
+.how div:nth-child(2){transform:rotate(.6deg)}.how div:nth-child(1){transform:rotate(-.5deg)}
+.how b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font:700 22px/1 Caveat,cursive;flex:none}
+h2{font:700 46px/1 Caveat,cursive;margin:34px 0 4px}
+.sub{margin:0 0 18px;color:var(--mute)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:22px;padding-bottom:10px}
+.card{position:relative;display:grid;gap:8px;text-decoration:none;color:inherit;background:var(--panel);border:3px solid var(--ink);border-radius:var(--sk);padding:14px 14px 18px;box-shadow:5px 7px 0 rgba(35,50,74,.12);transition:transform .35s var(--bounce),box-shadow .2s;animation:pop .6s var(--bounce) both}
+.card:nth-child(odd){transform:rotate(-.6deg)}.card:nth-child(even){transform:rotate(.5deg)}
+.card:hover,.card:focus-visible{transform:translateY(-5px) rotate(0) scale(1.02);box-shadow:7px 11px 0 rgba(35,50,74,.15)}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--sk2);border:2px solid var(--soft);background:var(--paper)}
+.no{position:absolute;top:-16px;left:18px;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ybg);border:2px solid var(--ink);font:700 30px/1 Caveat,cursive;transform:rotate(-6deg)}
+.card h3{margin:2px 0 0;font:700 32px/1.05 Caveat,cursive}
+.card .ar{font-size:24px;margin:0;color:var(--mute)}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.chip{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;border:2px solid currentColor}
+.chip.v{color:var(--m)}.chip.e{color:var(--f)}
+.go{justify-self:start;margin-top:4px;font:800 16px Nunito,sans-serif;background:var(--ink);color:#fff;padding:9px 18px;border-radius:var(--sk)}
+.empty{border:3px dashed var(--soft);border-radius:var(--sk);display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute);min-height:220px;font:700 26px/1.2 Caveat,cursive}
+footer{margin-top:40px;padding:20px 0 34px;color:var(--mute);font-size:14px;border-top:2px dashed var(--soft)}
+@keyframes pop{0%{opacity:0;transform:scale(.6) translateY(20px)}100%{opacity:1}}
+:focus-visible{outline:3px solid var(--f);outline-offset:3px}
+@media(max-width:600px){.card:nth-child(n),.how div:nth-child(n){transform:none}h2{font-size:40px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 16px}.how div{flex-direction:column;gap:5px;padding:8px 4px;font-size:14px;line-height:1.2;text-align:center}.how b{width:28px;height:28px;font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+<link rel="stylesheet" href="../ortak.css">
+</head>
+<body>
+<header class="wrap">
+  <a class="allk" href="../">← Ana sayfa</a><br>
+  <span class="tab">Hazırlık Arapça</span>
+  <h1>Konu tekrarı</h1>
+  <div class="lead">
+    <p><span class="sat">Konu anlatım videoları ve etkinlikler.</span><span class="sat">Hepsi kitabımıza bağlı.</span></p>
+    <p class="ar">مُرَاجَعَةُ الْقَوَاعِدِ</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2>Konular</h2>
+  <div class="how">
+    <div><b>1</b>Konuyu seç</div>
+    <div><b>2</b>Videoyu izle</div>
+    <div><b>3</b>Etkinlikleri çöz</div>
+  </div>
+  <p class="sub" id="say"></p>
+  <div class="list" id="list"></div>
+</main>
+
+<footer class="wrap">Konu anlatımları öğretmen sesiyle hazırlanmıştır. Yeni konular buraya eklenir.</footer>
+
+<script>
+{
+/* Yeni konu eklemek için bu listeye bir satır ekle. Sıra eklenme sırası değil, KİTAP SIRASIDIR:
+   kitap (1-4) ve sayfa numarasına göre dizilir; kitapta önce gelen konu önde ve küçük numaralı görünür.
+   ek: konunun bir kısmı sonraki kitapta geçiyorsa (kartta kitap etiketi olarak görünür). */
+const KONULAR = [
+  {
+    kitap: 1, sayfa: 31, ek: ['4. kitap s.17'],
+    yol: 'munfasil-zamirler/',
+    baslik: 'Munfasıl zamirler',
+    ar: 'الضَّمَائِرُ الْمُنْفَصِلَةُ: مُتَكَلِّمٌ، مُخَاطَبٌ، غَائِبٌ',
+    ozet: 'Mütekellim, muhatab ve gâib munfasıl zamirler, anlamları, kelimeye uygun zamir; başta gelince mübtedâ olması.',
+    kapak: 'munfasil-zamirler/ders_kapak.png',
+    video: 'video yakında', etkinlik: '5 etkinlik'
+  },
+  {
+    kitap: 1, sayfa: 34, ek: ['2. kitap s.14', '4. kitap s.25'],
+    yol: 'isaret-isimleri/',
+    baslik: 'İsm-i işaretler',
+    ar: 'أَسْمَاءُ الْإِشَارَةِ: قَرِيبٌ، بَعِيدٌ',
+    ozet: 'Yakın ve uzak ism-i işaretler, anlamları, gösterdiği isme uyumu; başta gelince mübtedâ olması ve yazılışı.',
+    kapak: 'isaret-isimleri/ders_kapak.png',
+    video: 'video yakında', etkinlik: '7 etkinlik'
+  },
+  {
+    kitap: 3, sayfa: 5, ek: ['4. kitap s.4'],
+    yol: 'kelime-cesitleri/',
+    baslik: 'Kelimenin çeşitleri ve alametleri',
+    ar: 'الْكَلِمَةُ: فِعْلٌ، اسْمٌ، حَرْفٌ',
+    ozet: 'Kelime üçe ayrılır: fiil, isim, harf. İsmin ve fiilin alametleri; harfin tanımı.',
+    kapak: 'kelime-cesitleri/ders_kapak.png',
+    video: 'video yakında', etkinlik: '6 etkinlik'
+  },
+  {
+    kitap: 3, sayfa: 44, ek: ['4. kitap s.17'],
+    yol: 'cumle-cesitleri/',
+    baslik: 'Cümle çeşitleri: cümle-i ismiyye ve cümle-i fi’liyye',
+    ar: 'الْجُمْلَةُ: اسْمِيَّةٌ، فِعْلِيَّةٌ',
+    ozet: 'İsimle başlayan cümle: mübtedâ + haber. Fiille başlayan cümle: fiil + fâil. Zammeyle merfû olmaları ve mübtedâ ile haberin uyumu.',
+    kapak: 'cumle-cesitleri/ders_kapak.png',
+    video: 'video yakında', etkinlik: '7 etkinlik'
+  },
+  {
+    kitap: 4, sayfa: 8,
+    yol: 'mazi-muttasil-zamirler/',
+    baslik: 'Mâzi fiilde muttasıl zamirler',
+    ar: 'الضَّمِيرُ المُتَّصِلُ: الفَاعِلُ وَالمَفْعُولُ بِهِ',
+    ozet: 'Fâil ve mef\'ûlün bih muttasıl zamirler. Tablodan satır–sütun bulup fiile ekleme.',
+    kapak: 'mazi-muttasil-zamirler/ders_kapak.png',
+    video: '1 dk video', etkinlik: '6 etkinlik'
+  }
+].sort((a, b) => a.kitap - b.kitap || a.sayfa - b.sayfa);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list = document.getElementById('list');
+list.innerHTML = KONULAR.map((k, i) => `
+  <a class="card" href="${esc(k.yol)}" style="animation-delay:${i * .08}s">
+    <span class="no">${i + 1}</span>
+    <img src="${esc(k.kapak)}" alt="" loading="lazy">
+    <h3>${esc(k.baslik)}</h3>
+    <p class="ar">${esc(k.ar)}</p>
+    <p>${esc(k.ozet)}</p>
+    <div class="kitler">${[`${k.kitap}. kitap s.${k.sayfa}`, ...(k.ek || [])].map(s => `<span class="kit k${s[0]}">${esc(s)}</span>`).join('')}</div>
+    <div class="chips"><span class="chip v">${esc(k.video)}</span><span class="chip e">${esc(k.etkinlik)}</span></div>
+    <span class="go">Konuya git →</span>
+  </a>`).join('') + `<div class="empty">Sıradaki konular<br>yakında burada ✎</div>`;
+document.getElementById('say').textContent = `${KONULAR.length} konu`;
+}
+</script>
+</body>
+</html>

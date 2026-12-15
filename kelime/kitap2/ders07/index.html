@@ -365,7 +365,7 @@ function kelimeler() {
   const fl = [['hepsi', 'Hepsi'], ['i', 'İsim'], ['f', 'Fiil'], ['ht', 'Edat / ifade']].filter(([k]) => k === 'hepsi' || K.some(e => k.includes(e.t)));   /* derste olmayan tür düğmesi çıkmaz */
   const list = K.filter(e => FLT === 'hepsi' || FLT.includes(e.t));
   $('#ana').innerHTML = `<h2 class="bh">Kelimeler</h2>
-    <p class="ac">Bu derste ilk kez geçen ${K.length} kelime. ${K.some(e => e.c) ? 'Kelimenin altında varsa müennesi ve cemi’si yazar. Satıra dokununca kitaptaki cümlesi açılır. 🔊 ile dinle.' : 'Kelimenin altında varsa müennesi ve cemi’si yazar. 🔊 ile dinle. Satıra dokununca kitaptaki sayfası açılır.'}</p>
+    <p class="ac"><span class="sat">Bu derste ilk kez geçen ${K.length} kelime.</span><span class="sat">🔊 ile dinle, ${K.some(e => e.c) ? 'cümlesi' : 'sayfası'} için satıra dokun.</span><span class="sat">Varsa müennesi ve cemi’si altında yazar.</span></p>
     <div class="tools"><div class="flt">${fl.map(([k, t]) => `<button data-flt="${k}" aria-pressed="${k === FLT}">${t}</button>`).join('')}</div>
       <button class="btn pri" data-go="kart" style="margin-inline-start:auto">Kartlarla çalış</button></div>
     <div class="liste">${list.map(e => `<div class="kr" data-kr="${e.i}">
@@ -394,7 +394,7 @@ function card(k, cls = '') {
 }
 function alistirma() {
   P.st.alistirma = true; kaydet();
-  $('#ana').innerHTML = `<h2 class="bh">Alıştırmalar</h2><p class="ac">Sırayla git: önce öğren, sonra pekiştir, en son ders testini çöz.</p>
+  $('#ana').innerHTML = `<h2 class="bh">Alıştırmalar</h2><p class="ac"><span class="sat">Sırayla git: önce öğren, sonra pekiştir.</span><span class="sat">En son ders testini çöz.</span></p>
     <section class="grp"><h3><span class="no">1</span>Öğren</h3><p>Kelimelerle ilk tanışma.</p><div class="cards">${card('kart')}${card('anlam')}</div></section>
     ${PEK() ? `<section class="grp"><h3><span class="no">2</span>Pekiştir</h3><p>${[KC.length ? 'Cümlede kullan' : '', KE.length >= 3 ? 'ifadeleri eşleştir' : '', ESL.length ? (ESL.length > 1 ? 'kitaptaki etkinlikleri yap' : 'kitaptaki etkinliği yap') : ''].filter(Boolean).join(', ').replace(/^./, c => c.toLocaleUpperCase('tr'))}.</p><div class="cards">${KC.length ? card('bosluk') : ''}${KE.length >= 3 ? card('esles') : ''}${ESN.map(n => card(n)).join('')}</div></section>` : ''}
     <section class="grp"><h3><span class="no">${PEK() ? 3 : 2}</span>Ders testi</h3><p>Hepsi karışık. Bitirince puanını gör.</p><div class="cards">${card('test', 'test')}${P.zor.length ? card('zor', 'zor').replace('</b>', ` (${P.zor.length})</b>`) : ''}</div></section>
@@ -592,7 +592,7 @@ function bolumCiz(b) {
 function dilbilgisi() {
   P.st.dilbilgisi = true; kaydet();
   const S = G.soru;
-  $('#ana').innerHTML = `<h2 class="bh">Dil bilgisi</h2><p class="ac">Bu derste geçen kural, kısaca. Geniş anlatım "Konu tekrarı" bölümünde.</p>
+  $('#ana').innerHTML = `<h2 class="bh">Dil bilgisi</h2><p class="ac"><span class="sat">Bu derste geçen kural, kısaca.</span><span class="sat">Geniş anlatım “Konu tekrarı” bölümünde.</span></p>
   ${G.bolum.map(bolumCiz).join('')}
   ${S && S.liste.length ? `<div class="brow" style="margin:0 0 18px"><button class="btn pri" data-go="gk">Kısa kontrol (${S.liste.length} soru)${P.best.gk ? ' · ✓' : ''}</button></div>` : ''}`;
 }

@@ -59,3 +59,19 @@ div.fb { min-height: 104px; width: min(560px, 100%); margin-inline: auto; displa
 .fb .fbb { font-size: 18px; font-weight: 800; }
 .fb .fbi { font-size: 15px; font-weight: 800; color: var(--mute, #5c6b85); }
 .fb.ok .fbk { background: #e0f3e2; } .fb.no .fbk { background: #fde2ea; }
+
+/* 12. Açıklama yazıları (sayfa başı, bölüm altı): kısa yazılır, her cümle kendi satırında (<span class="sat">).
+   Telefonda küçülür; satırlar dengeli bölünür, son satırda tek kelime kalmaz. (Ö, 2026-12-15) */
+.sat { display: block; text-wrap: balance; }
+.sat + .sat { margin-top: 2px; }
+header.wrap { padding-top: 30px; padding-bottom: 10px; }
+footer.wrap { margin-top: 40px; padding-top: 18px; padding-bottom: 34px; }
+.lead p:not(.ar), .sub, p.ac, .acts > p, .hrow p:not(.ar):not(.kitler), .vnote { text-wrap: pretty; }
+@media (max-width: 600px) {
+  header.wrap { padding-top: 22px; }
+  .lead { margin-top: 14px; gap: 10px; }
+  .lead p:not(.ar), .sub, p.ac, .acts > p, .hrow p:not(.ar):not(.kitler), .vnote { font-size: 15px; line-height: 1.45; }
+  .lead .ar { font-size: 24px; line-height: 1.6; }
+  .door > span:not(.ar):not(.di):not(.go), .card p:not(.ar), .card .d { font-size: 14.5px; line-height: 1.45; }
+  footer { font-size: 13px; line-height: 1.5; }
+}

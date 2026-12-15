@@ -10,7 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* Stil: Defter çizimi (stil/STIL-KILAVUZU.md) — konu sayfaları ve videolarla aynı dil.
-   Ana sayfa bir defterin "içindekiler" sayfası gibi: her konu bir kart, kart konunun sayfasına götürür. */
+   Ana sayfa yalın: yalnız iki kapı (önce kelime, sonra konu). Konu listesi konular/index.html sayfasındadır. (Ö, 2026-12-15)
+   Sınıf adında "ad", "reklam" gibi parça kullanma: "altad" adını reklam engelleyiciler gizliyordu. */
 :root{color-scheme:light;
 --ink:#23324a;--mute:#5d6b82;--paper:#fdfdfa;--grid:#e4ecf6;--margin:#f3b7b7;--panel:#fff;--soft:#c9d3e2;
 --f:#1a73e8;--fbg:#d7e8ff;--m:#e8590c;--mbg:#ffe3cc;--ybg:#fff3b0;--ok:#2f9e44;
@@ -24,14 +25,12 @@ body::before{content:"";position:fixed;left:max(10px,2.2vw);top:0;bottom:0;width
 .ar{font-family:"Noto Naskh Arabic",serif;direction:rtl;unicode-bidi:isolate;line-height:1.8;font-weight:700}
 .wrap{position:relative;max-width:1080px;margin:0 auto;padding:0 max(4vw,22px)}
 header{padding:38px 0 10px}
-.tab{display:inline-block;background:var(--m);color:#fff;font:700 26px/1 Caveat,cursive;padding:6px 18px 9px;border-radius:10px 10px 3px 3px;transform:rotate(-2deg)}
 h1{font:700 clamp(46px,8vw,84px)/1 Caveat,cursive;margin:8px 0 0;text-wrap:balance}
 h1::after{content:"";display:block;height:6px;width:min(460px,72%);margin-top:6px;background:var(--m);border-radius:3px;transform:rotate(-.6deg)}
 .lead{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-top:12px}
 .lead p{margin:0;color:var(--mute);max-width:56ch}
 .lead .ar{font-size:clamp(26px,4vw,38px);margin:0}
-.how{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 22px}
-.dh{margin:30px 0 14px}
+.dh{margin:30px 0 26px}
 .doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .door{position:relative;display:grid;gap:4px;align-content:start;text-decoration:none;color:inherit;background:var(--panel);border:3px solid var(--ink);border-radius:var(--sk);padding:18px 20px 20px;box-shadow:5px 7px 0 rgba(35,50,74,.12);transition:transform .35s var(--bounce),box-shadow .2s}
 .door:nth-child(1){transform:rotate(-.6deg)}.door:nth-child(2){transform:rotate(.5deg);border-radius:var(--sk2)}
@@ -39,132 +38,37 @@ h1::after{content:"";display:block;height:6px;width:min(460px,72%);margin-top:6p
 .door b{font:700 clamp(36px,5vw,48px)/1 Caveat,cursive}
 .door .ar{font-size:24px;color:var(--mute);margin:0}
 .door>span:not(.ar):not(.di):not(.go){color:var(--mute);font-size:15px}
-.door .di{position:absolute;top:-18px;right:18px;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);font:700 28px/1 Caveat,cursive;transform:rotate(6deg)}
+.door .di{position:absolute;top:-24px;right:18px;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;border:2px solid var(--ink);font:700 32px/1 Caveat,cursive;transform:rotate(6deg)}
 .door.dk .di{background:var(--mbg);color:var(--m)}.door.dw .di{background:#d3f9d8;color:#2b8a3e}
+.door .di svg{width:50px;height:50px;display:block}
 .door.dk{border-top:8px solid var(--m)}.door.dw{border-top:8px solid #2b8a3e}
-.how div{display:flex;align-items:center;gap:10px;background:var(--ybg);border:2px solid var(--ink);border-radius:var(--sk2);padding:8px 16px;box-shadow:3px 4px 0 rgba(35,50,74,.1)}
-.how div:nth-child(2){transform:rotate(.6deg)}.how div:nth-child(1){transform:rotate(-.5deg)}
-.how b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font:700 22px/1 Caveat,cursive;flex:none}
 h2{font:700 46px/1 Caveat,cursive;margin:34px 0 4px}
-.sub{margin:0 0 18px;color:var(--mute)}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:22px;padding-bottom:10px}
-.card{position:relative;display:grid;gap:8px;text-decoration:none;color:inherit;background:var(--panel);border:3px solid var(--ink);border-radius:var(--sk);padding:14px 14px 18px;box-shadow:5px 7px 0 rgba(35,50,74,.12);transition:transform .35s var(--bounce),box-shadow .2s;animation:pop .6s var(--bounce) both}
-.card:nth-child(odd){transform:rotate(-.6deg)}.card:nth-child(even){transform:rotate(.5deg)}
-.card:hover,.card:focus-visible{transform:translateY(-5px) rotate(0) scale(1.02);box-shadow:7px 11px 0 rgba(35,50,74,.15)}
-.card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--sk2);border:2px solid var(--soft);background:var(--paper)}
-.no{position:absolute;top:-16px;left:18px;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ybg);border:2px solid var(--ink);font:700 30px/1 Caveat,cursive;transform:rotate(-6deg)}
-.card h3{margin:2px 0 0;font:700 32px/1.05 Caveat,cursive}
-.card .ar{font-size:24px;margin:0;color:var(--mute)}
-.card p{margin:0;color:var(--mute);font-size:15px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
-.chip{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;border:2px solid currentColor}
-.chip.v{color:var(--m)}.chip.e{color:var(--f)}
 .go{justify-self:start;margin-top:4px;font:800 16px Nunito,sans-serif;background:var(--ink);color:#fff;padding:9px 18px;border-radius:var(--sk)}
-.empty{border:3px dashed var(--soft);border-radius:var(--sk);display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute);min-height:220px;font:700 26px/1.2 Caveat,cursive}
 footer{margin-top:40px;padding:20px 0 34px;color:var(--mute);font-size:14px;border-top:2px dashed var(--soft)}
 @keyframes pop{0%{opacity:0;transform:scale(.6) translateY(20px)}100%{opacity:1}}
 :focus-visible{outline:3px solid var(--f);outline-offset:3px}
-@media(max-width:600px){.card:nth-child(n),.how div:nth-child(n),.door:nth-child(n){transform:none}.doors{grid-template-columns:minmax(0,1fr)}h2{font-size:40px}}
+@media(max-width:600px){.door:nth-child(n){transform:none}.doors{grid-template-columns:minmax(0,1fr);gap:36px}h2{font-size:40px}}
 @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
-.altad{font-weight:800;font-size:17px;color:var(--mute,#5c6b85);margin:10px 0 0}
+.konusu{font-weight:800;font-size:20px;color:var(--ink);margin:12px 0 0}
 </style>
 <link rel="stylesheet" href="ortak.css">
 </head>
 <body>
 <header class="wrap">
   <h1>Hazırlık Arapça</h1>
-  <p class="altad">Konu ve kelime tekrarı</p>
+  <p class="konusu">Konu ve kelime tekrarı</p>
   <div class="lead">
-    <p>Derste işlediğimiz konuların ve kelimelerin tekrarı. Hepsi kitabımıza bağlı. Dersler işlendikçe buraya eklenir.</p>
+    <p><span class="sat">Kitabımızdaki kelimeler ve konular burada.</span><span class="sat">Dersler işlendikçe yenileri eklenir.</span></p>
     <p class="ar">مُرَاجَعَةُ الدُّرُوسِ</p>
   </div>
   <h2 class="dh">Ne çalışmak istersin?</h2>
   <div class="doors">
-    <a class="door dk" href="#konular"><span class="di">✎</span><b>Konu tekrarı</b><span class="ar">مُرَاجَعَةُ الْقَوَاعِدِ</span><span>Konu anlatım videoları ve kitaba bağlı etkinlikler.</span><span class="go">Konuları gör ↓</span></a>
-    <a class="door dw" href="kelime/"><span class="di">Aa</span><b>Kelime tekrarı</b><span class="ar">مُرَاجَعَةُ الْمُفْرَدَاتِ</span><span>Kitabını ve dersini seç: yeni kelimeler, alıştırmalar ve kısa dil bilgisi.</span><span class="go">Kelimelere git →</span></a>
+    <a class="door dw" href="kelime/"><span class="di"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="12" width="20" height="26" rx="4" fill="#fff3b0" stroke="#23324a" stroke-width="2.2" transform="rotate(-16 17 25)"/><g transform="rotate(6 28 24)"><rect x="16" y="9" width="24" height="30" rx="4.5" fill="#2b8a3e" stroke="#23324a" stroke-width="2.2"/><text x="28" y="29" text-anchor="middle" font-family="Noto Naskh Arabic,serif" font-weight="700" font-size="22" fill="#fff">ض</text></g></svg></span><b>Kelime tekrarı</b><span class="ar">مُرَاجَعَةُ الْمُفْرَدَاتِ</span><span>Yeni kelimeler, alıştırmalar ve kısa dil bilgisi.</span><span class="go">Kelimelere git →</span></a>
+    <a class="door dk" href="konular/"><span class="di">✎</span><b>Konu tekrarı</b><span class="ar">مُرَاجَعَةُ الْقَوَاعِدِ</span><span>Konu anlatım videoları ve kitaba bağlı etkinlikler.</span><span class="go">Konulara git →</span></a>
   </div>
 </header>
 
-<main class="wrap" id="konular">
-  <h2>Konular</h2>
-  <div class="how">
-    <div><b>1</b>Konuyu seç</div>
-    <div><b>2</b>Videoyu izle</div>
-    <div><b>3</b>Etkinlikleri çöz</div>
-  </div>
-  <p class="sub" id="say"></p>
-  <div class="list" id="list"></div>
-</main>
+<footer class="wrap">Bu adresi kaydet: yeni dersler ve konular hep burada.</footer>
 
-<footer class="wrap">Konu anlatımları öğretmen sesiyle hazırlanmıştır. Bu adresi kaydet: yeni konular hep burada.</footer>
-
-<script>
-{
-/* Yeni konu eklemek için bu listeye bir satır ekle. Sıra eklenme sırası değil, KİTAP SIRASIDIR:
-   kitap (1-4) ve sayfa numarasına göre dizilir; kitapta önce gelen konu önde ve küçük numaralı görünür.
-   ek: konunun bir kısmı sonraki kitapta geçiyorsa (kartta kitap etiketi olarak görünür). */
-const KONULAR = [
-  {
-    kitap: 1, sayfa: 31, ek: ['4. kitap s.17'],
-    yol: 'konular/munfasil-zamirler/',
-    baslik: 'Munfasıl zamirler',
-    ar: 'الضَّمَائِرُ الْمُنْفَصِلَةُ: مُتَكَلِّمٌ، مُخَاطَبٌ، غَائِبٌ',
-    ozet: 'Mütekellim, muhatab ve gâib munfasıl zamirler, anlamları, kelimeye uygun zamir; başta gelince mübtedâ olması.',
-    kapak: 'konular/munfasil-zamirler/ders_kapak.png',
-    video: 'video yakında', etkinlik: '5 etkinlik'
-  },
-  {
-    kitap: 1, sayfa: 34, ek: ['2. kitap s.14', '4. kitap s.25'],
-    yol: 'konular/isaret-isimleri/',
-    baslik: 'İsm-i işaretler',
-    ar: 'أَسْمَاءُ الْإِشَارَةِ: قَرِيبٌ، بَعِيدٌ',
-    ozet: 'Yakın ve uzak ism-i işaretler, anlamları, gösterdiği isme uyumu; başta gelince mübtedâ olması ve yazılışı.',
-    kapak: 'konular/isaret-isimleri/ders_kapak.png',
-    video: 'video yakında', etkinlik: '7 etkinlik'
-  },
-  {
-    kitap: 3, sayfa: 5, ek: ['4. kitap s.4'],
-    yol: 'konular/kelime-cesitleri/',
-    baslik: 'Kelimenin çeşitleri ve alametleri',
-    ar: 'الْكَلِمَةُ: فِعْلٌ، اسْمٌ، حَرْفٌ',
-    ozet: 'Kelime üçe ayrılır: fiil, isim, harf. İsmin ve fiilin alametleri; harfin tanımı.',
-    kapak: 'konular/kelime-cesitleri/ders_kapak.png',
-    video: 'video yakında', etkinlik: '6 etkinlik'
-  },
-  {
-    kitap: 3, sayfa: 44, ek: ['4. kitap s.17'],
-    yol: 'konular/cumle-cesitleri/',
-    baslik: 'Cümle çeşitleri: cümle-i ismiyye ve cümle-i fi’liyye',
-    ar: 'الْجُمْلَةُ: اسْمِيَّةٌ، فِعْلِيَّةٌ',
-    ozet: 'İsimle başlayan cümle: mübtedâ + haber. Fiille başlayan cümle: fiil + fâil. Zammeyle merfû olmaları ve mübtedâ ile haberin uyumu.',
-    kapak: 'konular/cumle-cesitleri/ders_kapak.png',
-    video: 'video yakında', etkinlik: '7 etkinlik'
-  },
-  {
-    kitap: 4, sayfa: 8,
-    yol: 'konular/mazi-muttasil-zamirler/',
-    baslik: 'Mâzi fiilde muttasıl zamirler',
-    ar: 'الضَّمِيرُ المُتَّصِلُ: الفَاعِلُ وَالمَفْعُولُ بِهِ',
-    ozet: 'Fâil ve mef\'ûlün bih muttasıl zamirler. Tablodan satır–sütun bulup fiile ekleme.',
-    kapak: 'konular/mazi-muttasil-zamirler/ders_kapak.png',
-    video: '1 dk video', etkinlik: '6 etkinlik'
-  }
-].sort((a, b) => a.kitap - b.kitap || a.sayfa - b.sayfa);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const list = document.getElementById('list');
-list.innerHTML = KONULAR.map((k, i) => `
-  <a class="card" href="${esc(k.yol)}" style="animation-delay:${i * .08}s">
-    <span class="no">${i + 1}</span>
-    <img src="${esc(k.kapak)}" alt="" loading="lazy">
-    <h3>${esc(k.baslik)}</h3>
-    <p class="ar">${esc(k.ar)}</p>
-    <p>${esc(k.ozet)}</p>
-    <div class="kitler">${[`${k.kitap}. kitap s.${k.sayfa}`, ...(k.ek || [])].map(s => `<span class="kit k${s[0]}">${esc(s)}</span>`).join('')}</div>
-    <div class="chips"><span class="chip v">${esc(k.video)}</span><span class="chip e">${esc(k.etkinlik)}</span></div>
-    <span class="go">Konuya git →</span>
-  </a>`).join('') + `<div class="empty">Sıradaki konular<br>yakında burada ✎</div>`;
-document.getElementById('say').textContent = `${KONULAR.length} konu`;
-}
-</script>
 </body>
 </html>

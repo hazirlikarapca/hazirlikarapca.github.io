@@ -342,7 +342,7 @@ function kelimeler() {
   const fl = [['hepsi', 'Hepsi'], ['i', 'İsim'], ['f', 'Fiil'], ['ht', 'Edat / ifade']];
   const list = K.filter(e => FLT === 'hepsi' || FLT.includes(e.t));
   $('#ana').innerHTML = `<h2 class="bh">Kelimeler</h2>
-    <p class="ac">Bu derste ilk kez geçen ${K.length} kelime. Kelimenin altında varsa müennesi ve cemi’si yazar. Satıra dokununca kitaptaki cümlesi açılır. 🔊 ile dinle.</p>
+    <p class="ac"><span class="sat">Bu derste ilk kez geçen ${K.length} kelime.</span><span class="sat">🔊 ile dinle, cümlesi için satıra dokun.</span><span class="sat">Varsa müennesi ve cemi’si altında yazar.</span></p>
     <div class="tools"><div class="flt">${fl.map(([k, t]) => `<button data-flt="${k}" aria-pressed="${k === FLT}">${t}</button>`).join('')}</div>
       <button class="btn pri" data-go="kart" style="margin-inline-start:auto">Kartlarla çalış</button></div>
     <div class="liste">${list.map(e => `<div class="kr" data-kr="${e.i}">
@@ -371,7 +371,7 @@ function card(k, cls = '') {
 }
 function alistirma() {
   P.st.alistirma = true; kaydet();
-  $('#ana').innerHTML = `<h2 class="bh">Alıştırmalar</h2><p class="ac">Sırayla git: önce öğren, sonra pekiştir, en son ders testini çöz.</p>
+  $('#ana').innerHTML = `<h2 class="bh">Alıştırmalar</h2><p class="ac"><span class="sat">Sırayla git: önce öğren, sonra pekiştir.</span><span class="sat">En son ders testini çöz.</span></p>
     <section class="grp"><h3><span class="no">1</span>Öğren</h3><p>Kelimelerle ilk tanışma.</p><div class="cards">${card('kart')}${card('anlam')}</div></section>
     <section class="grp"><h3><span class="no">2</span>Pekiştir</h3><p>Cümlede kullan, ifadeleri ve kitaptaki eşleştirmeyi yap.</p><div class="cards">${card('bosluk')}${KE.length >= 3 ? card('esles') : ''}${card('esanlam')}</div></section>
     <section class="grp"><h3><span class="no">3</span>Ders testi</h3><p>Hepsi karışık. Bitirince puanını gör.</p><div class="cards">${card('test', 'test')}${P.zor.length ? card('zor', 'zor').replace('</b>', ` (${P.zor.length})</b>`) : ''}</div></section>
@@ -546,7 +546,7 @@ function boslukCevap(b) {
 function dilbilgisi() {
   P.st.dilbilgisi = true; kaydet();
   const S = G.imla;
-  $('#ana').innerHTML = `<h2 class="bh">Dil bilgisi</h2><p class="ac">Bu derste geçen kural, kısaca. Geniş anlatım "Konu tekrarı" bölümünde.</p>
+  $('#ana').innerHTML = `<h2 class="bh">Dil bilgisi</h2><p class="ac"><span class="sat">Bu derste geçen kural, kısaca.</span><span class="sat">Geniş anlatım “Konu tekrarı” bölümünde.</span></p>
   <section class="gk"><h3>${esc(G.baslik)}<span class="ar">${esc(G.ar)}</span></h3>
     <p style="margin:4px 0 0">${KIT('4. kitap s.' + G.s)}</p>
     <div class="kural">${G.kural.map(k => `<p>${arMix(k)}</p>`).join('')}<p>Haber, mübtedâya sayı ve cinsiyette uyar.</p></div>
