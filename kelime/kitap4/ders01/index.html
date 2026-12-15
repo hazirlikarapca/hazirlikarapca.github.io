@@ -273,6 +273,7 @@ footer{position:relative;z-index:1;padding:18px 0 30px;color:var(--mute);font-si
 <footer><div class="wrap">Kaynak: Silsiletü'l-Lisân, 4. kitap 1. ders (s.2–13). Yalnız bu derste ilk kez geçen kelimeler; önceki derslerdeki kelimeler listede yok. Anlamlar öğretmenimiz tarafından kontrol edildi. Arapça okuyuşlar: yapay zekâ sesi.<br><span class="tur f">fiil</span> <span class="tur i">isim</span> <span class="tur h">edat / ifade</span> · İlerlemen yalnız bu cihazda saklanır.</div></footer>
 
 <script src="veri.js"></script>
+<script src="../../tablo.js"></script>
 <script>
 {
 const V = window.VERI, KH = V.kel, K = V.kel.filter(e => !e.tk), G = V.gr;
@@ -318,6 +319,7 @@ let P = {st: {}, best: {}, zor: []};
 try { P = Object.assign(P, JSON.parse(localStorage.getItem(AN) || '{}')); } catch (e) {}
 const kaydet = () => { try { localStorage.setItem(AN, JSON.stringify(P)); } catch (e) {} };
 const zorEkle = i => { if (!P.zor.includes(i)) { P.zor.push(i); kaydet(); } };
+$('#s1').textContent = `${K.length} yeni kelime`;
 const zorSil = i => { P.zor = P.zor.filter(x => x !== i); kaydet(); };
 
 /* ---------- ses */
@@ -536,7 +538,7 @@ const esanlamCiz = () => {
 ESN.forEach(n => { R[n] = esanlamCiz; });
 function eslesTik(b) {
   const E = ESO(A.name), es = !!E, ES = es ? E.cift : [];
-  play(es ? b.dataset.au : b.dataset.side === 'L' ? K[+b.dataset.id].au : null);
+  play(es ? b.dataset.au : b.dataset.side === 'L' ? KH[+b.dataset.id].au : null);
   const side = b.dataset.side; if (A.sel[side]) A.sel[side].classList.remove('sel'); A.sel[side] = b; b.classList.add('sel');
   if (!A.sel.L || !A.sel.R) return;
   const l = A.sel.L, r = A.sel.R; A.sel = {}; l.classList.remove('sel'); r.classList.remove('sel');
@@ -545,14 +547,14 @@ function eslesTik(b) {
     [l, r].forEach(x => { x.classList.remove('bad'); x.classList.add('good'); x.disabled = true; });
     if (!A.mBad.has(l.dataset.id)) A.ok++; else if (!es) zorEkle(+l.dataset.id);
     A.mOk++; beep(true);
-    const z = es ? ES[+l.dataset.id] : K[+l.dataset.id];
+    const z = es ? ES[+l.dataset.id] : KH[+l.dataset.id];
     const cift = es ? CF(AR(esc(z.a)), z.at) + CF(AR(esc(z.b)), z.bt) : CF(KW(z.k), z.a);
     if (A.mOk === n) { fb('ok', BS('Hepsi eşleşti!') + cift); showNext(); } else fb('ok', BS('Doğru!') + cift);
   } else {
     miss(); bump(l); bump(r); A.mBad.add(l.dataset.id); A.mBad.add(r.dataset.id);
     setTimeout(() => [l, r].forEach(x => x.classList.remove('bad')), 900);
     if (es) { const z = ES[+l.dataset.id], y = ES[+r.dataset.id]; fb('no', BS('Eşleşmedi.') + CF(AR(esc(z.a)), z.at) + CF(AR(esc(y.b)), y.bt)); }
-    else { const s = K[+l.dataset.id], t = K[+r.dataset.id]; fb('no', BS('Eşleşmedi.') + CF(KW(s.k), s.a) + `<span>“${esc(t.a)}” başka bir kelimenin anlamı.</span>`); }
+    else { const s = KH[+l.dataset.id], t = KH[+r.dataset.id]; fb('no', BS('Eşleşmedi.') + CF(KW(s.k), s.a) + `<span>“${esc(t.a)}” başka bir kelimenin anlamı.</span>`); }
   }
 }
 /* boşluk doldur: yanlış şıklar elle seçildi (KURAL §8.4) */
@@ -618,7 +620,7 @@ const START = {
   ...Object.fromEntries(ESL.map((z, i) => [ESN[i], () => { A = {name: ESN[i], list: [0], i: 0, ok: 0, total: z.cift.length}; render(); }])),
   test: () => { const b = pick(KC, 7).map(boslukQ), a = pick(K, 15 - b.length).map(anlamQ), d = [];
     A = {name: 'test', list: shuffle([...a, ...d, ...b]), i: 0, ok: 0}; render(); },
-  zor: () => { const z = P.zor.map(i => K[i]).filter(Boolean); if (!z.length) { location.hash = 'alistirma'; return; }
+  zor: () => { const z = P.zor.map(i => KH[i]).filter(e => e && !e.tk); if (!z.length) { location.hash = 'alistirma'; return; }
     A = {name: 'zor', list: shuffle(z).map(anlamQ), i: 0, ok: 0}; render(); },
   gk: () => { if (!G || !G.soru) { location.hash = 'dilbilgisi'; return; } A = {name: 'gk', list: gkList(), i: 0, ok: 0}; render(); }
 };
@@ -639,7 +641,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-again]')) { START[A.name](); window.scrollTo(0, 0); return; }
   const say = e.target.closest('[data-say]'); if (say) { e.stopPropagation(); play(say.dataset.say); return; }
   const f = e.target.closest('[data-flt]'); if (f) { FLT = f.dataset.flt; kelimeler(); return; }
-  const kh = e.target.closest('.kh'); if (kh) { const r = kh.parentElement, o = r.classList.toggle('open'); kh.setAttribute('aria-expanded', o); if (o) play(K[+r.dataset.kr].au); return; }
+  const kh = e.target.closest('.kh'); if (kh) { const r = kh.parentElement, o = r.classList.toggle('open'); kh.setAttribute('aria-expanded', o); if (o) play(KH[+r.dataset.kr].au); return; }
   if (e.target.closest('#fc')) { kartCevir(); return; }
   const kb = e.target.closest('[data-kart]'); if (kb) { kartKarar(kb.dataset.kart === '1'); return; }
   if (e.target.closest('[data-tekrar]')) { tekrarBasla(); return; }
