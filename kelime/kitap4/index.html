@@ -83,16 +83,16 @@ footer{margin-top:40px;padding:20px 0 34px;color:var(--mute);font-size:14px;bord
 {
 /* Yeni ders hazır olunca o satıra yol ve bilgi yaz. */
 const DERSLER = [
-  {"no": 1, "tr": "Turizm", "ar": "سِيَاحَةٌ", "s": "2–13", "yol": "ders01/", "bilgi": "70 yeni kelime · alıştırmalar · dil bilgisi"},
+  {"no": 1, "tr": "Turizm", "ar": "سِيَاحَةٌ", "s": "2–13", "yol": "ders01/", "bilgi": "71 yeni kelime · alıştırmalar · dil bilgisi"},
   {"no": 2, "tr": "Eğlence (boş vakit, hobiler)", "ar": "التَّسْلِيَةُ", "s": "14–23", "yol": "ders02/", "bilgi": "38 yeni kelime · alıştırmalar · dil bilgisi"},
-  {"no": 3, "tr": "Özel günler", "ar": "الْمُنَاسَبَاتُ", "s": "24–35", "yol": "ders03/", "bilgi": "48 yeni kelime · alıştırmalar · dil bilgisi"},
+  {"no": 3, "tr": "Özel günler", "ar": "الْمُنَاسَبَاتُ", "s": "24–35", "yol": "ders03/", "bilgi": "49 yeni kelime · alıştırmalar · dil bilgisi"},
   {"no": 4, "tr": "Sağlık", "ar": "الصِّحَّةُ", "s": "36–45", "yol": "ders04/", "bilgi": "63 yeni kelime · alıştırmalar · dil bilgisi"},
   {"no": 5, "tr": "Yiyecek ve içecek", "ar": "الطَّعَامُ وَالشَّرَابُ", "s": "46–59", "yol": "ders05/", "bilgi": "50 yeni kelime · alıştırmalar · dil bilgisi"},
   {"no": 6, "tr": "Astronomi", "ar": "الْفَلَكُ", "s": "66–79", "yol": "ders06/", "bilgi": "60 yeni kelime · alıştırmalar · dil bilgisi"},
   {"no": 7, "tr": "İletişim çağı", "ar": "عَصْرُ الِاتِّصَالَاتِ", "s": "80–91", "yol": "ders07/", "bilgi": "59 yeni kelime · alıştırmalar · dil bilgisi"},
   {"no": 8, "tr": "Ahlak", "ar": "الْأَخْلَاقُ", "s": "92–103", "yol": "ders08/", "bilgi": "54 yeni kelime · alıştırmalar · dil bilgisi"},
   {"no": 9, "tr": "Ülkeler ve bölgeler", "ar": "بُلْدَانٌ وَأَقَالِيمُ", "s": "104–115", "yol": "ders09/", "bilgi": "55 yeni kelime · alıştırmalar · dil bilgisi"},
-  {"no": 10, "tr": "Geçmiş ve bugün", "ar": "الْمَاضِي وَالْحَاضِرُ", "s": "116–127", "yol": "ders10/", "bilgi": "64 yeni kelime · alıştırmalar · dil bilgisi"}
+  {"no": 10, "tr": "Geçmiş ve bugün", "ar": "الْمَاضِي وَالْحَاضِرُ", "s": "116–127", "yol": "ders10/", "bilgi": "65 yeni kelime · alıştırmalar · dil bilgisi"}
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('list').innerHTML = DERSLER.map(d => {
