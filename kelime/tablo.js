@@ -1,7 +1,10 @@
 /* Öğretmenin Google E-Tablosu → ders sayfası (Ö, 2026-12-15). veri.js'ten sonra, sayfa kodundan önce yüklenir.
    Tablodaki satır kelimenin yazılışıyla eşleşir (Ders + Kelime). Tablo okunamazsa sayfa veri.js ile olduğu gibi çalışır.
    Adresler: Dosya > Paylaş > Web'de yayınla > her kitabın sayfası, CSV. Boşsa bağlantı kapalıdır. */
-window.TABLO = {1: '', 2: '', 3: '', 4: ''};
+window.TABLO = {1: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQLaEVhl0lqj2yPHoO-z0o-Lso7T5-Dp-84UOydx4Hm09UDz2QPqD3Wnea02aWrpqwcuoAFa6THVOEn/pub?gid=1861074509&single=true&output=csv',
+  2: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQLaEVhl0lqj2yPHoO-z0o-Lso7T5-Dp-84UOydx4Hm09UDz2QPqD3Wnea02aWrpqwcuoAFa6THVOEn/pub?gid=1530323353&single=true&output=csv',
+  3: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQLaEVhl0lqj2yPHoO-z0o-Lso7T5-Dp-84UOydx4Hm09UDz2QPqD3Wnea02aWrpqwcuoAFa6THVOEn/pub?gid=1303610057&single=true&output=csv',
+  4: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQLaEVhl0lqj2yPHoO-z0o-Lso7T5-Dp-84UOydx4Hm09UDz2QPqD3Wnea02aWrpqwcuoAFa6THVOEn/pub?gid=316179666&single=true&output=csv'};
 (() => {
   const V = window.VERI, url = window.TABLO[V.kitap]; if (!url) return;
   const AN = 'tablo-' + V.kitap + '-' + V.ders, HAM = JSON.stringify(V);
