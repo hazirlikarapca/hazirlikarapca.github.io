@@ -557,7 +557,7 @@ function dilbilgisi() {
     <div class="irab"><div class="sat">${spk(G.irab.au, 'sm')}<span class="ar">${renkle(G.irab.c)}</span></div>
       ${G.irab.s.map(([a, b], j) => `<div class="sat"><span class="ar ${j ? 'hb' : 'mb'}">${esc(a)}:</span><span class="ar">${esc(b)}</span></div>`).join('')}</div>
     <div class="brow" style="margin-top:14px"><button class="btn pri" data-go="gk">Kısa kontrol (${G.soru.length} soru)${P.best.gk ? ' · ✓' : ''}</button></div>
-    <a class="genis" href="https://salihdurak.github.io/arapca-hazirlik/konular/munfasil-zamirler/">Munfasıl zamirlerin geniş anlatımı (Konu tekrarı) →</a>
+    <a class="genis" href="https://hazirlikarapca.github.io/konular/munfasil-zamirler/">Munfasıl zamirlerin geniş anlatımı (Konu tekrarı) →</a>
   </section>
   <section class="gk"><h3>İmlâ notu: ${esc(S.baslik.replace(/^İmlâ: /, ''))}<span class="ar">${esc(S.ar)}</span></h3>
     <p style="margin:4px 0 0">${KIT('4. kitap s.' + S.s)}</p>
