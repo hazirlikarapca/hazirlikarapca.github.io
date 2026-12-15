@@ -276,7 +276,11 @@ const spk = (au, cls = '') => au ? `<button class="spk ${cls}" data-say="${esc(a
 const B = t => `<b>${t}</b>`;
 const KIT = s => `<span class="kit k${V.kitap}">${esc(s)}</span>`;
 const KT = V.kitap + '. kitap s.';
-const ES = V.es ? V.es.cift : [];
+/* kitaptaki eş / zıt anlam etkinlikleri: esanlam, esanlam2, … (bir derste birden çok olabilir) */
+const ESL = V.es ? [].concat(V.es) : [];
+const ESN = ESL.map((z, i) => 'esanlam' + (i ? i + 1 : ''));
+const ESO = n => ESL[ESN.indexOf(n)];
+const ESS = z => `${z.kb || V.kitap}. kitap s.${z.s}`;
 /* kelimenin geçtiği kitap (genel alıştırmadan katılan kelimeler önceki kitaptan olabilir) */
 const KITW = e => `<span class="kit k${e.kb || V.kitap}">${e.kb || V.kitap}. kitap s.${esc(e.p)}</span>`;
 const TURAD = {f: 'fiil', i: 'isim', h: 'edat', t: 'ifade'};
@@ -328,9 +332,9 @@ function beep(ok) {
 }
 
 /* ---------- adım çubuğu */
-const NA = () => 3 + (KC.length ? 1 : 0) + (KE.length >= 3 ? 1 : 0) + (V.es ? 1 : 0);
+const NA = () => 3 + (KC.length ? 1 : 0) + (KE.length >= 3 ? 1 : 0) + ESL.length;
 /* boşluk sorusu, eşleştirme ya da kitap etkinliği olmayan derste (ör. 1/D0 harfler) "Pekiştir" grubu yok */
-const PEK = () => KC.length || KE.length >= 3 || V.es;
+const PEK = () => KC.length || KE.length >= 3 || ESL.length;
 function adimCiz(cur) {
   $$('.st').forEach(b => { b.setAttribute('aria-current', b.dataset.step === cur ? 'step' : 'false'); b.classList.toggle('bitti', !!P.st[b.dataset.step]); });
   const n = Object.keys(P.best).length; $('#s2').textContent = n ? `${n} / ${NA()} alıştırma yapıldı` : (PEK() ? 'öğren · pekiştir · test' : 'öğren · test');
@@ -350,7 +354,7 @@ function kelimeler() {
       <div class="kh" role="button" tabindex="0" aria-expanded="false">${spk(e.au, 'sm')}<span class="wm"><span class="w">${KW(e.k)}</span><span class="m">${esc(e.a)}</span></span><span class="ok" aria-hidden="true">▾</span></div>
       <div class="kd"><span>${TUR(e)} ${KITW(e)}</span>
         ${e.d ? `<span class="dg">${arMix(e.d)}</span>` : ''}
-        ${e.h && e.h !== e.k.replace(/\s*\([^)]*\)/, '') ? `<span class="dg">Kitapta: ${AR(esc(e.h))}</span>` : ''}
+        ${e.h && e.h !== e.k.replace(/\s*\([^)]*\)/, '') ? `<span class="dg">Kitapta: ${AR(esc(e.h))}${e.ka ? ` "${esc(e.ka)}"` : ''}</span>` : ''}
         ${e.c ? `<div class="cm">${spk(e.cau, 'sm')}<div class="cmi"><span class="ar">${cumleHl(e)}</span>${ceviri(e)}</div></div>` : ''}
       </div></div>`).join('')}</div>
     <div class="devam"><button class="btn pri" data-step="alistirma">Alıştırmalara geç →</button></div>`;
@@ -362,7 +366,7 @@ const ETK = {
   anlam: {t: 'Anlamını seç', d: `${K.length} kelime, her soruda 5 şık.`},
   esles: {t: 'İfade ve edatları eşleştir', d: `Dersteki ${KE.length} ifade ve edatı anlamıyla eşleştir.`},
   bosluk: {t: 'Cümlede boşluk doldur', d: `Kitaptaki cümlede eksik kelimeyi bul. ${Math.min(12, KC.length)} soru, 5 şık.`},
-  esanlam: {t: V.es ? V.es.t : '', d: V.es ? `Kitaptaki etkinlik (${KT}${V.es.s}).` : ''},
+  ...Object.fromEntries(ESL.map((z, i) => [ESN[i], {t: z.t, d: `Kitaptaki etkinlik (${ESS(z)}).`}])),
   test: {t: 'Ders testi', d: '15 karışık soru. Puanın kaydedilir.'},
   zor: {t: 'Zorlandığım kelimeler', d: 'Yanlış yaptığın kelimeler tekrar sorulur.'}
 };
@@ -375,7 +379,7 @@ function alistirma() {
   P.st.alistirma = true; kaydet();
   $('#ana').innerHTML = `<h2 class="bh">Alıştırmalar</h2><p class="ac">Sırayla git: önce öğren, sonra pekiştir, en son ders testini çöz.</p>
     <section class="grp"><h3><span class="no">1</span>Öğren</h3><p>Kelimelerle ilk tanışma.</p><div class="cards">${card('kart')}${card('anlam')}</div></section>
-    ${PEK() ? `<section class="grp"><h3><span class="no">2</span>Pekiştir</h3><p>${[KC.length ? 'Cümlede kullan' : '', KE.length >= 3 ? 'ifadeleri eşleştir' : '', V.es ? 'kitaptaki etkinliği yap' : ''].filter(Boolean).join(', ').replace(/^./, c => c.toLocaleUpperCase('tr'))}.</p><div class="cards">${KC.length ? card('bosluk') : ''}${KE.length >= 3 ? card('esles') : ''}${V.es ? card('esanlam') : ''}</div></section>` : ''}
+    ${PEK() ? `<section class="grp"><h3><span class="no">2</span>Pekiştir</h3><p>${[KC.length ? 'Cümlede kullan' : '', KE.length >= 3 ? 'ifadeleri eşleştir' : '', ESL.length ? (ESL.length > 1 ? 'kitaptaki etkinlikleri yap' : 'kitaptaki etkinliği yap') : ''].filter(Boolean).join(', ').replace(/^./, c => c.toLocaleUpperCase('tr'))}.</p><div class="cards">${KC.length ? card('bosluk') : ''}${KE.length >= 3 ? card('esles') : ''}${ESN.map(n => card(n)).join('')}</div></section>` : ''}
     <section class="grp"><h3><span class="no">${PEK() ? 3 : 2}</span>Ders testi</h3><p>Hepsi karışık. Bitirince puanını gör.</p><div class="cards">${card('test', 'test')}${P.zor.length ? card('zor', 'zor').replace('</b>', ` (${P.zor.length})</b>`) : ''}</div></section>
     ${G ? '<div class="devam"><button class="btn pri" data-step="dilbilgisi">Dil bilgisine geç →</button></div>' : ''}`;
 }
@@ -386,7 +390,7 @@ const HOWTO = {
   anlam: [`Arapça kelime gelirse anlamını, Türkçe anlam gelirse kelimeyi seç.`, `Her kelime bir kez sorulur, her soruda 5 şık var. Şıklarda önceki derslerin kelimeleri de olabilir.`, `Arapça şıkka dokununca kelime okunur.`],
   esles: [`Dersteki ifade ve edatlar.`, `Bir sütundan bir kutuya, sonra öbür sütundan ona uyan kutuya dokun.`, `Arapça kutuya dokununca okunur.`],
   bosluk: [`Cümle kitaptan alındı, bir kelimesi eksik.`, `Boşluğa uyan kelimeyi seç. Her soruda 5 şık var.`, `Yanlış seçersen boşluğa ne tür bir kelime geldiğini söyleyen bir ipucu çıkar.`],
-  esanlam: V.es ? [`Kitaptaki etkinlik (${KT}${V.es.s}).`, `${V.es.ha} sütunundan bir kelimeye, sonra ${V.es.hb} sütunundan ona uyana dokun.`] : [],
+  ...Object.fromEntries(ESL.map((z, i) => [ESN[i], [`Kitaptaki etkinlik (${ESS(z)}).`, `${z.ha} sütunundan bir kelimeye, sonra ${z.hb} sütunundan ona uyana dokun.`]])),
   test: [KC.length ? `Anlam ve boşluk soruları karışık gelir.` : `Anlam soruları karışık gelir: Arapçadan Türkçeye ve Türkçeden Arapçaya.`, `İlk denemede doğru yaptıkların puanını oluşturur.`, `Yanlış yaptığın kelimeler "Zorlandığım kelimeler"e eklenir.`],
   zor: [`Daha önce yanlış yaptığın kelimeler.`, `İlk denemede doğru bilirsen listeden çıkar.`],
   gk: [`Dil bilgisi kuralına göre doğru şıkkı seç.`, `Arapça şıkka dokununca okunur.`]
@@ -401,7 +405,7 @@ function shell(inner, withProg = true) {
       bar = `<div class="pbar"><i style="width:${A.i / A.N * 100}%"></i></div>`; }
     else { top = `<span class="pg">${A.i + 1} / ${A.list.length}${A.eksik.length ? `<span class="ek">+${A.eksik.length}</span>` : ''}</span>`;
       bar = `<div class="pbar tk"><i style="width:${A.i / A.list.length * 100}%"></i></div><div class="tkb">${A.tur}. tekrar · bilemediğin kelimeler</div>`; }
-  } else if (withProg && A.list && A.name !== 'esanlam') { top = `<span class="pg">${A.i + 1} / ${A.list.length}</span>`; bar = `<div class="pbar"><i style="width:${A.i / A.list.length * 100}%"></i></div>`; }
+  } else if (withProg && A.list && !ESO(A.name)) { top = `<span class="pg">${A.i + 1} / ${A.list.length}</span>`; bar = `<div class="pbar"><i style="width:${A.i / A.list.length * 100}%"></i></div>`; }
   const geri = A.name === 'gk' ? 'Dil bilgisi' : 'Alıştırmalar';
   $('#ana').innerHTML = `<div class="avh"><button class="back" data-home>${IC.back}${geri}</button><h2>${TITLE(A.name)}</h2></div>${top ? `<div class="srow">${top}</div>` : ''}${bar}${A.done || A.name === 'kart' ? '' : howto(A.name)}<div class="box">${inner}</div>${!A.done && A.name === 'kart' ? howto(A.name) : ''}`;   /* kartta yönerge kartın altında: kart ilk ekranda görünsün */
 }
@@ -442,7 +446,7 @@ const R = {};
 R.kart = q => {
   shell(`<p class="ins">Anlamını hatırla, sonra karta dokun.</p>
     <div class="fc" id="fc" role="button" tabindex="0"><div class="w">${KW(q.k)}</div>${spk(q.au)}
-      <div class="arka" hidden><span class="tr">${esc(q.a)}</span>${q.c ? `<span class="ar">${cumleHl(q)}</span>${ceviri(q)}` : ''}</div>
+      <div class="arka" hidden><span class="tr">${esc(q.a)}</span>${q.ka ? `<span class="dg">Kitapta: ${AR(esc(q.h))} "${esc(q.ka)}"</span>` : ''}${q.c ? `<span class="ar">${cumleHl(q)}</span>${ceviri(q)}` : ''}</div>
       <span class="ipucu">çevirmek için dokun</span></div>
     <div class="brow alt" id="kb"><button class="btn rep" data-kart="0" disabled>Tekrar et</button><button class="btn yes" data-kart="1" disabled>Biliyorum</button></div>`);
   setTimeout(() => play(q.au), 300);
@@ -502,15 +506,16 @@ R.esles = q => {
   shell(`<p class="ins">İfade ve edatları anlamlarıyla eşleştir.</p><div class="match"><div class="mcol"><div class="mhd">İfade / edat</div>${L.map(e => `<button class="mi" data-side="L" data-id="${e.i}">${KW(e.k)}</button>`).join('')}</div>
     <div class="mcol"><div class="mhd">Anlamı</div>${Rr.map(e => `<button class="mi" data-side="R" data-id="${e.i}">${esc(e.a)}</button>`).join('')}</div></div><div class="fb" id="fb"></div>${nxBtn()}`);
 };
-R.esanlam = () => {
-  const Z = ES, L = shuffle(Z.map((z, i) => ({...z, i}))), Rr = shuffle(Z.map((z, i) => ({...z, i}))); A.sel = {}; A.mOk = 0; A.mBad = new Set();
-  shell(`<p class="ins">${esc(V.es.ins)}</p><p style="margin:0">${KIT(KT + V.es.s)}</p>
-    <div class="match"><div class="mcol"><div class="mhd">${esc(V.es.ha)}</div>${L.map(z => `<button class="mi" data-side="L" data-id="${z.i}" data-au="${esc(z.aau)}">${AR(esc(z.a))}</button>`).join('')}</div>
-    <div class="mcol"><div class="mhd">${esc(V.es.hb)}</div>${Rr.map(z => `<button class="mi" data-side="R" data-id="${z.i}" data-au="${esc(z.bau)}">${AR(esc(z.b))}</button>`).join('')}</div></div>
+const esanlamCiz = () => {
+  const E = ESO(A.name), Z = E.cift, L = shuffle(Z.map((z, i) => ({...z, i}))), Rr = shuffle(Z.map((z, i) => ({...z, i}))); A.sel = {}; A.mOk = 0; A.mBad = new Set();
+  shell(`<p class="ins">${esc(E.ins)}</p><p style="margin:0"><span class="kit k${E.kb || V.kitap}">${ESS(E)}</span></p>
+    <div class="match"><div class="mcol"><div class="mhd">${esc(E.ha)}</div>${L.map(z => `<button class="mi" data-side="L" data-id="${z.i}" data-au="${esc(z.aau)}">${AR(esc(z.a))}</button>`).join('')}</div>
+    <div class="mcol"><div class="mhd">${esc(E.hb)}</div>${Rr.map(z => `<button class="mi" data-side="R" data-id="${z.i}" data-au="${esc(z.bau)}">${AR(esc(z.b))}</button>`).join('')}</div></div>
     <div class="fb" id="fb"></div><div class="brow alt"><button class="btn pri" id="nx" hidden>Sonucu gör</button></div>`);
 };
+ESN.forEach(n => { R[n] = esanlamCiz; });
 function eslesTik(b) {
-  const es = A.name === 'esanlam';
+  const E = ESO(A.name), es = !!E, ES = es ? E.cift : [];
   play(es ? b.dataset.au : b.dataset.side === 'L' ? K[+b.dataset.id].au : null);
   const side = b.dataset.side; if (A.sel[side]) A.sel[side].classList.remove('sel'); A.sel[side] = b; b.classList.add('sel');
   if (!A.sel.L || !A.sel.R) return;
@@ -590,7 +595,7 @@ const START = {
   anlam: () => { A = {name: 'anlam', list: shuffle(K).map(anlamQ), i: 0, ok: 0}; render(); },
   esles: () => { A = {name: 'esles', round: true, list: eslesList(), i: 0, ok: 0}; A.total = A.list.reduce((s, r) => s + r.el.length, 0); render(); },
   bosluk: () => { if (!KC.length) { location.hash = 'alistirma'; return; } A = {name: 'bosluk', list: pick(KC, 12).map(boslukQ), i: 0, ok: 0}; render(); },
-  esanlam: () => { if (!V.es) { location.hash = 'alistirma'; return; } A = {name: 'esanlam', list: [0], i: 0, ok: 0, total: ES.length}; render(); },
+  ...Object.fromEntries(ESL.map((z, i) => [ESN[i], () => { A = {name: ESN[i], list: [0], i: 0, ok: 0, total: z.cift.length}; render(); }])),
   test: () => { const b = pick(KC, 7).map(boslukQ), a = pick(K, 15 - b.length).map(anlamQ), d = [];
     A = {name: 'test', list: shuffle([...a, ...d, ...b]), i: 0, ok: 0}; render(); },
   zor: () => { const z = P.zor.map(i => K[i]).filter(Boolean); if (!z.length) { location.hash = 'alistirma'; return; }
@@ -601,6 +606,7 @@ const STEP = G ? {kelimeler, alistirma, dilbilgisi} : {kelimeler, alistirma};
 function route() {
   const h = location.hash.slice(1) || 'kelimeler';
   stopAudio();
+  if (/^esanlam/.test(h) && !START[h]) { location.hash = 'alistirma'; return; }
   if (STEP[h]) { adimCiz(h); STEP[h](); }
   else if (START[h]) { adimCiz(h === 'gk' ? 'dilbilgisi' : 'alistirma'); START[h](); }
   else { adimCiz('kelimeler'); kelimeler(); }
