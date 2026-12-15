@@ -198,6 +198,7 @@ footer{position:relative;z-index:1;padding:20px 0 34px;color:var(--mute);font-si
 @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 </style>
 <link rel="stylesheet" href="../../ortak.css">
+<script src="../../ortak.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap hrow">
@@ -414,11 +415,11 @@ R.anlam = q => {
   shell(`${top}${optBtns(q.ops, q.dir === 'tr')}<div class="fb" id="fb"></div>${nxBtn()}`);
 };
 const anlam = b => { const q = cur(); optAnswer(b, q,
-  `Doğru! ${zrHtml(q.z.ar)} = ${esc(q.z.tr)} · ${V.rolTr[q.z.r]}, ${esc(q.z.tur)}`,
+  `Doğru! ${zrHtml(q.z.ar)} “${esc(q.z.tr)}” demektir. ${BUY(V.rolTr[q.z.r])} zamiridir ve ${esc(q.z.tur)} için kullanılır.`,
   () => {
     const s = Z.find(z => z[q.dir === 'ar' ? 'tr' : 'ar'] === b.dataset.o);
     const bu = q.dir === 'ar' ? `Seçtiğin "${esc(s.tr)}" anlamının zamiri ${zrHtml(s.ar)}.` : `Seçtiğin ${zrHtml(s.ar)} "${esc(s.tr)}" demektir.`;
-    return `${bu}<br>${A.tries >= 2 ? `İpucu: aranan zamir ${V.rolTr[q.z.r]}, ${esc(q.z.tur)}.` : 'Tekrar dene.'}`;
+    return `${bu}<br>${A.tries >= 2 ? `İpucu: Aranan zamir ${V.rolTr[q.z.r]} zamiridir ve ${esc(q.z.tur)} içindir.` : 'Tekrar dene.'}`;
   }); };
 
 /* 2. mütekellim, muhatab, gâib? */
@@ -432,11 +433,11 @@ function grup(b) {
   const q = cur();
   if (b.dataset.r === q.r) {
     b.classList.add('good'); $$('#act .tb').forEach(x => x.disabled = true);
-    fb('ok', `Doğru! ${zrHtml(q.ar)}: ${V.rolTr[q.r]} · "${esc(q.tr)}"`); done(A.first, q.au);
+    fb('ok', `Doğru! ${zrHtml(q.ar)} ${V.rolTr[q.r]} zamiridir ve “${esc(q.tr)}” demektir.`); done(A.first, q.au);
   } else {
     miss(); bump(b); b.disabled = true;
     const TAN = {mt: 'konuşan kişidir', mh: 'karşımızdaki, kendisiyle konuştuğumuz kişidir', g: 'hakkında konuştuğumuz kişidir'};
-    fb('no', `${ROLE[b.dataset.r]} ${TAN[b.dataset.r]}.<br>${A.tries >= 2 ? `İpucu: ${zrHtml(q.ar)} "${esc(q.tr)}" demektir.` : 'Tekrar dene.'}`);
+    fb('no', `${ROLE[b.dataset.r]}, ${TAN[b.dataset.r]}.<br>${A.tries >= 2 ? `İpucu: ${zrHtml(q.ar)} "${esc(q.tr)}" demektir.` : 'Tekrar dene.'}`);
   }
 }
 
@@ -453,6 +454,7 @@ R.uygun = q => {
   }
 };
 /* yanlış şıkka göre ipucu: seçilen şık neden olmuyor? */
+const DIR = s => s + (/müennes$/.test(s) ? 'tir' : 'dir'), BUY = s => s[0].toLocaleUpperCase('tr') + s.slice(1);
 function uygunIpucu(q, sec) {
   const ng = V.ngTr;
   if (q.t === 'a') {
@@ -460,14 +462,14 @@ function uygunIpucu(q, sec) {
     const ilk = z.r !== q.r && uyar
       ? `${zrHtml(sec)} ${ng[q.ng]} için doğru, ama ${V.rolTr[z.r]} zamiridir.<br>Burada ${V.rolTr[q.r]} zamir isteniyor.`
       : z.r === q.r
-        ? `${zrHtml(sec)} ${V.rolTr[z.r]} zamiridir, ama ${esc(z.tur)} içindir.<br>${w} ise ${ng[q.ng]}.`
+        ? `${zrHtml(sec)} ${V.rolTr[z.r]} zamiridir, ama ${esc(z.tur)} içindir.<br>${w} ise ${DIR(ng[q.ng])}.`
         : `${zrHtml(sec)} ${V.rolTr[z.r]} zamiridir ve ${esc(z.tur)} içindir.<br>Burada ${V.rolTr[q.r]} zamir isteniyor.`;
-    return ilk + (A.tries >= 2 ? `<br>İpucu: ${w} ${ng[q.ng]}.` : '');
+    return ilk + (A.tries >= 2 && z.r !== q.r ? `<br>İpucu: ${w} ${DIR(ng[q.ng])}.` : '');
   }
   const z = ZA[q.zr], xng = V.kelNg[sec];
-  return `${AR(esc(sec))} ${ng[xng]}.<br>${zrHtml(q.zr)} ise ${esc(z.tur)} içindir.`;
+  return `${AR(esc(sec))} ${DIR(ng[xng])}.<br>${zrHtml(q.zr)} ise ${esc(z.tur)} içindir.`;
 }
-const uygun = b => { const q = cur(); optAnswer(b, q, `Doğru! ${AR(esc(q.s))}<br><small>${esc(q.n)}</small>`,
+const uygun = b => { const q = cur(); optAnswer(b, q, `Doğru! ${AR(esc(q.s))}<br>${esc(q.n)}`,
   () => uygunIpucu(q, b.dataset.o),
   q.t === 'a' ? zrHtml(q.ans) : esc(q.ans)); };
 /* 30 soru: ilk sorular bariz (kitap s.32, gâib); grup (rol) her soruda değişir; şık sayısı 3 → 4 → 5 */
@@ -499,14 +501,14 @@ function oge(c) {
   if (i === want) {
     c.classList.add('r-' + rol); c.disabled = true; c.insertAdjacentHTML('beforeend', `<small>${ROL[rol]}</small>`);
     if (A.step === 1) { A.step = 2; $('#ins').innerHTML = `<span class="step2">2. Şimdi ${CH('haber')} hangisi? Ona dokun.</span>`;
-      fb('ok', `Doğru${zm ? ', başta gelen munfasıl zamir mübtedâdır' : ''}! Soru bitmedi: şimdi habere dokun.`); beep(true); return; }
+      fb('ok', `Doğru! ${zm ? 'Başta gelen munfasıl zamir mübtedâdır. ' : ''}Soru bitmedi. Şimdi habere dokun.`); beep(true); return; }
     $$('#act .wc').forEach(x => { if (!x.disabled) x.classList.add('dim'); x.disabled = true; });
     fb('ok', `Harika! ${AR(esc(q.tk[0]))} mübtedâ, ${AR(esc(q.tk[q.b]))} haber. ${q.n ? esc(q.n) : ''}`); done(A.first, q.au);
   } else {
     miss(); bump(c);
     const ip = rol === 'mb' ? 'Cümlenin başındaki kelime mübtedâdır.'
       : q.b > 1 ? `Mübtedâdan sonra muzâfun ileyh geldi; haber ondan sonraki kelimedir.` : 'Haber, mübtedâdan sonra gelen ve anlamı tamamlayan kelimedir. Sondaki sıfatı atla.';
-    fb('no', A.tries >= 2 ? `İpucu: ${ROL[rol]} → ${AR(esc(q.tk[want]))}` : ip);
+    fb('no', A.tries >= 2 ? `İpucu: ${ROL[rol]} ${AR(esc(q.tk[want]))} kelimesidir.` : ip);
   }
 }
 

@@ -186,6 +186,7 @@ footer{position:relative;z-index:1;padding:20px 0 34px;color:var(--mute);font-si
 @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 </style>
 <link rel="stylesheet" href="../../ortak.css">
+<script src="../../ortak.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap hrow">
@@ -355,7 +356,7 @@ function kutu(b) {
   const q = cur();
   if (b.dataset.t === q.t) {
     b.classList.add('good'); $$('#act .tb').forEach(x => x.disabled = true);
-    fb('ok', `Doğru! <span class="${TN[q.t].c}">${TN[q.t].tr}</span>: ${q.n}`); done(A.first, q.au);
+    fb('ok', `Doğru! <span class="${TN[q.t].c}">${TN[q.t].tr}</span>${q.t === 'h' ? 'tir' : 'dir'}. ${q.n.replace(/^(Fiildir|İsimdir|Harftir)\. /, '')}`); done(A.first, q.au);
   } else {
     miss(); bump(b); b.disabled = true;
     fb('no', A.tries >= 2 ? `İpucu: ${q.n}` : `Tekrar dene. ${AR('الـ')}, tenvin ya da ${AR('ة')} var mı? Başına ${AR('سَـ')}, sonuna ${AR('تُ')} gelebilir mi?`);
@@ -387,7 +388,7 @@ function cumleCheck() {
   fb('no', `${wrong} kelime yanlış. Kırmızı kelimeleri doğru kalemle tekrar boya.`);
   if (A.tries >= 2) {
     const h = q.tk.findIndex(([, t], i) => A.sel[i] !== t);
-    fb('no', `İpucu: ${AR(esc(q.tk[h][0]))} → <span class="${TN[q.tk[h][1]].c}">${TN[q.tk[h][1]].tr}</span>`);
+    fb('no', `İpucu: ${AR(esc(q.tk[h][0]))} bir <span class="${TN[q.tk[h][1]].c}">${TN[q.tk[h][1]].tr.toLocaleLowerCase('tr')}</span>${q.tk[h][1] === 'h' ? 'tir' : 'dir'}.`);
   }
 }
 
@@ -406,7 +407,7 @@ function alametTap(c) {
   if (A.step !== 1) return;
   if (i === q.fi) {
     c.classList.add('p-f'); $$('#act .wc').forEach(x => { x.disabled = true; if (x !== c) x.classList.add('dim'); });
-    A.step = 2; $('#alw').hidden = false; $('#ins').innerHTML = `Fiil: ${AR(esc(q.tk[q.fi]))}`; fb('ok', 'Doğru, fiil bu!'); beep(true);
+    A.step = 2; $('#alw').hidden = false; $('#ins').innerHTML = `Fiil: ${AR(esc(q.tk[q.fi]))}`; fb('ok', 'Doğru! Fiil budur. Şimdi alametini bul.'); beep(true);
   } else { miss(); bump(c); fb('no', `Bu kelime fiil değil. Önüne ${AR('قَدْ، سَـ، سَوْفَ، لَمْ، لَنْ')} gelen ya da sonunda ${AR('تُ، تْ…')} olan kelimeyi ara.`); }
 }
 function alametPick(b) {
@@ -414,7 +415,7 @@ function alametPick(b) {
   if (b.dataset.a === q.al) {
     b.classList.add('good'); $$('#act .opt').forEach(x => x.disabled = true);
     const yer = ['تُ', 'تَ', 'تِ', 'تْ'].includes(q.al) ? 'fiilin sonunda' : 'fiilin önünde';
-    fb('ok', `Doğru! Alamet ${yer}: ${AR(esc(q.al))}`); done(A.first, q.au);
+    fb('ok', `Doğru! ${AR(esc(q.al))} ${yer} gelir ve fiilin alametidir.`); done(A.first, q.au);
   } else { miss(); bump(b); b.disabled = true; fb('no', 'Tekrar dene. Fiilin önüne ve sonuna bak.'); }
 }
 function alametI(q) {

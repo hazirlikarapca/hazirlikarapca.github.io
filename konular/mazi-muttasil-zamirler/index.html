@@ -192,6 +192,7 @@ footer{position:relative;z-index:1;padding:20px 0 34px;color:var(--mute);font-si
 @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 </style>
 <link rel="stylesheet" href="../../ortak.css">
+<script src="../../ortak.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap hrow">
@@ -382,8 +383,8 @@ function avi(k, c, td) {
     miss(); A.miss++; td.classList.remove('bad'); void td.offsetWidth; td.classList.add('bad');
     const who = A.step === 1 ? q.f : q.m;
     fb.className = 'fb no';
-    fb.innerHTML = c !== want ? `Bu sütun değil: ${A.step === 1 ? 'ortadaki <span class="cf">fâil</span>' : 'soldaki <span class="cm">mef\'ûl</span>'} sütununa bak.`
-      : `Satırı kontrol et: munfasıl sütununda <span class="ar">${mn(who)}</span> satırını bul.`;
+    fb.innerHTML = c !== want ? `Bu sütun değil. ${A.step === 1 ? 'Ortadaki <span class="cf">fâil</span>' : 'Soldaki <span class="cm">mef\'ûl</span>'} sütununa bak.`
+      : `Satırı kontrol et. Munfasıl sütununda <span class="ar">${mn(who)}</span> satırını bul.`;
     if (A.miss >= 2) document.querySelectorAll(`#act td.c1[data-k="${who}"]`).forEach(x => { x.classList.remove('hint'); void x.offsetWidth; x.classList.add('hint', 'lit'); });
     return;
   }
@@ -422,7 +423,7 @@ function kurCheck() {
   miss(); A.tries++;
   document.querySelectorAll('#act .tl.sel').forEach(b => { if ((b.classList.contains('tf') && !okF) || (b.classList.contains('tm') && !okM)) { b.classList.add('bad'); } });
   fb.className = 'fb no';
-  fb.innerHTML = A.tries >= 2 ? `İpucu: ${explain(q.f, q.m)}` : `${!okF ? '<span class="cf">Fâil eki</span>' : ''}${!okF && !okM ? ' ve ' : ''}${!okM ? '<span class="cm">mef\'ûl eki</span>' : ''} yanlış. Tabloya göre tekrar dene.`;
+  fb.innerHTML = A.tries >= 2 ? `İpucu: ${explain(q.f, q.m)}` : `${!okF ? '<span class="cf">Fâil eki</span>' : ''}${!okF && !okM ? ' ve ' : ''}${!okM ? '<span class="cm">' + (okF ? 'Mef' : 'mef') + '\'ûl eki</span>' : ''} yanlış. Tabloya göre tekrar dene.`;
 }
 
 /* 3. zamire çevir */
@@ -468,7 +469,7 @@ function cozCheck() {
   miss(); A.tries++;
   document.querySelectorAll('#act .chip.sel').forEach(b => { if ((b.classList.contains('cF') && !okF) || (b.classList.contains('cM') && !okM)) b.classList.add('bad'); });
   fb.className = 'fb no';
-  fb.innerHTML = A.tries >= 2 ? `İpucu: ${explain(q.f, q.m)}` : `${!okF ? '<span class="cf">Fâil</span>' : ''}${!okF && !okM ? ' ve ' : ''}${!okM ? '<span class="cm">mef\'ûl</span>' : ''} yanlış. Fiile eklenen eklere bak, tablodan bul.`;
+  fb.innerHTML = A.tries >= 2 ? `İpucu: ${explain(q.f, q.m)}` : `${!okF ? '<span class="cf">Fâil</span>' : ''}${!okF && !okM ? ' ve ' : ''}${!okM ? '<span class="cm">' + (okF ? 'Mef' : 'mef') + '\'ûl</span>' : ''} yanlış. Fiile eklenen eklere bak, tablodan bul.`;
 }
 
 /* 5. karışık */

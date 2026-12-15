@@ -182,6 +182,7 @@ footer{position:relative;z-index:1;padding:20px 0 34px;color:var(--mute);font-si
 @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 </style>
 <link rel="stylesheet" href="../../ortak.css">
+<script src="../../ortak.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap hrow">
@@ -361,7 +362,7 @@ function cesit(b) {
     fb('ok', `Doğru! ${q.n}`); done(A.first, q.au);
   } else {
     miss(); bump(b); b.disabled = true;
-    fb('no', `Cümlenin ilk kelimesine bak: ${q.n}`);
+    fb('no', `Cümlenin ilk kelimesine bak. ${q.n}`);
     $$('#act .tb').forEach(x => { x.disabled = true; if (x.dataset.t === q.t) x.classList.add('good'); });
     const n = $('#nx'); n.hidden = false; setTimeout(() => play(q.au), 400);
   }
@@ -381,15 +382,15 @@ function oge(c) {
   const want = A.step === 1 ? q.a : q.b, rol = A.step === 1 ? r1 : r2;
   if (i === want) {
     c.classList.add('r-' + rol); c.disabled = true; c.insertAdjacentHTML('beforeend', `<small>${ROL[rol][0]}</small>`);
-    if (A.step === 1) { A.step = 2; $('#ins').innerHTML = `<span class="step2">2. Şimdi ${RB(r2)} hangisi? Ona dokun.</span>`; fb('ok', `Doğru, ${ROL[rol][0].toLocaleLowerCase('tr')} bu! Soru bitmedi: şimdi ${RB(r2)} kelimesine dokun.`); beep(true); return; }
+    if (A.step === 1) { A.step = 2; $('#ins').innerHTML = `<span class="step2">2. Şimdi ${RB(r2)} hangisi? Ona dokun.</span>`; fb('ok', `Doğru, ${ROL[rol][0].toLocaleLowerCase('tr')} bu. Soru bitmedi. Şimdi ${RB(r2)} kelimesine dokun.`); beep(true); return; }
     $$('#act .wc').forEach(x => { if (!x.disabled) x.classList.add('dim'); x.disabled = true; });
-    fb('ok', `Harika! ${ROL[r1][0]} + ${ROL[r2][0].toLocaleLowerCase('tr')} = ${TUR[q.t].tr.toLocaleLowerCase('tr')}`); done(A.first, q.au);
+    fb('ok', `Harika! ${ROL[r1][0]} ve ${ROL[r2][0].toLocaleLowerCase('tr')} bir ${TUR[q.t].tr.toLocaleLowerCase('tr')} kurar.`); done(A.first, q.au);
   } else {
     miss(); bump(c);
     const ipucu = {mb: 'Mübtedâ, cümleye başladığımız isimdir.', fl: 'Cümle-i fi’liyye fiille başlar.',
       hb: q.b > 1 ? 'Haber, anlamı tamamlayan isimdir. Mübtedâya bağlı kelimeyi (tamlama ya da sıfat) atla.' : 'Haber, cümlenin anlamını tamamlayan isimdir.',
       fa: 'Fâil işi yapandır ve fiilden hemen sonra gelir. "Kim yaptı?" diye sor.'}[rol];
-    fb('no', A.tries >= 2 ? `İpucu: ${ROL[rol][0]} → ${AR(esc(q.tk[want]))}` : ipucu);
+    fb('no', A.tries >= 2 ? `İpucu: ${ROL[rol][0]} ${AR(esc(q.tk[want]))} kelimesidir.` : ipucu);
   }
 }
 
@@ -416,7 +417,7 @@ function cevirCheck() {
   if (got.every((v, k) => q.hd[v] === q.hd[k])) {
     $('#slot').classList.add('good'); $$('#act .wc').forEach(x => x.disabled = true); $('#chk').hidden = true;
     const ilk = q.hd[0];
-    fb('ok', `Doğru! Şimdi cümle ${q.y === 'if' ? 'fiille' : 'isimle'} başlıyor: ${AR(esc(ilk))}`); done(A.first, q.au); return;
+    fb('ok', `Doğru! Şimdi cümle ${q.y === 'if' ? 'fiille' : 'isimle'} başlıyor. İlk kelime ${AR(esc(ilk))} olur.`); done(A.first, q.au); return;
   }
   miss();
   [...$('#slot').children].forEach((x, k) => { if (q.hd[+x.dataset.i] !== q.hd[k]) bump(x); });
@@ -440,7 +441,7 @@ function haber(b) {
     fb('ok', `Doğru! ${q.n}`); done(A.first, q.au);
   } else {
     miss(); bump(b); b.disabled = true;
-    fb('no', q.k === 'anlam' ? 'Tekrar dene. Anlama bak.' : A.tries >= 2 ? `İpucu: ${q.n.replace(/[^:]*$/, '').replace(/:$/, '.')}`
+    fb('no', q.k === 'anlam' ? 'Tekrar dene. Anlama bak.' : A.tries >= 2 ? `İpucu: ${q.n.replace(/ Burada haber .*$/, '')}`
       : 'Tekrar dene. Mübtedâ müzekker mi, müennes mi? Müfred mi, müsennâ mı, cemi’ mi?');
   }
 }
@@ -458,8 +459,8 @@ function sonh(b) {
   if (b.dataset.o === q.ans) {
     b.classList.add('good'); $$('#act .opt').forEach(x => x.disabled = true);
     const bl = $('#bl'); bl.textContent = q.ans; bl.className = 'blank fill';
-    fb('ok', `Doğru! Müfred ${q.r} merfûdur, alameti zammedir: ${AR(esc(q.ans))}`); done(A.first, q.au);
-  } else { miss(); bump(b); b.disabled = true; fb('no', `Tekrar dene. Müfred ${q.r} merfûdur; alameti nedir?`); }
+    fb('ok', `Doğru! Müfred ${q.r} merfûdur, alameti zammedir. Boşluğa ${AR(esc(q.ans))} gelir.`); done(A.first, q.au);
+  } else { miss(); bump(b); b.disabled = true; fb('no', `Tekrar dene. Müfred ${q.r} merfûdur. Merfûluk alameti nedir?`); }
 }
 
 /* 6. boşluğu doldur */

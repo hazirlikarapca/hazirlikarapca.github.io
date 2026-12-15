@@ -169,6 +169,7 @@ footer{position:relative;z-index:1;padding:20px 0 34px;color:var(--mute);font-si
 @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 </style>
 <link rel="stylesheet" href="../../ortak.css">
+<script src="../../ortak.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap hrow">
@@ -350,15 +351,15 @@ function yuDist(b) {
   if (b.dataset.t === q.y) {
     b.classList.add('good'); $$('#act .tb').forEach(x => x.disabled = true);
     A.step = 2; $('#tw').hidden = false; $('#ins').innerHTML = `<span class="step2">2. Şimdi seç: kimi ya da neyi gösterir?</span>`;
-    fb('ok', `Doğru, ${DIST[q.y].tr.toLocaleLowerCase('tr')}! Soru bitmedi: şimdi aşağıdan seç.`); beep(true);
+    fb('ok', `Doğru! Bu ism-i işaret ${DIST[q.y].tr.toLocaleLowerCase('tr')} için kullanılır. Soru bitmedi. Şimdi aşağıdan seç.`); beep(true);
   } else { miss(); bump(b); b.disabled = true; fb('no', `Tekrar dene. ${AR('هَذَا')}, ${AR('هَؤُلَاءِ')} gibi ${AR('هَـ')} ile başlayanlar yakını gösterir.<br>${AR('ذَلِكَ')}, ${AR('تِلْكَ')}, ${AR('أُولَئِكَ')} gibi ${AR('ـكَ')} ile bitenler uzağı gösterir.`); }
 }
 function yuTur(b) {
   const q = cur();
   if (b.dataset.k === q.t) {
     b.classList.add('good'); $$('#act .opt').forEach(x => x.disabled = true);
-    fb('ok', `Doğru! ${AR(esc(q.ar))}: ${DIST[q.y].tr.toLocaleLowerCase('tr')}, ${V.tur[q.t]} · "${esc(q.tr)}"`); done(A.first, q.au);
-  } else { miss(); bump(b); b.disabled = true; fb('no', A.tries >= 3 ? `İpucu: ${V.tur[q.t]}` : 'Tekrar dene. Konu özetindeki tabloyu hatırla.'); }
+    fb('ok', `Doğru! ${AR(esc(q.ar))} “${esc(q.tr)}” demektir. ${DIST[q.y].tr}daki ${V.tur[q.t]} için kullanılır.`); done(A.first, q.au);
+  } else { miss(); bump(b); b.disabled = true; fb('no', A.tries >= 3 ? `İpucu: Bu ism-i işaret ${V.tur[q.t]} için kullanılır.` : 'Tekrar dene. Konu özetindeki tabloyu hatırla.'); }
 }
 
 /* 2. uygun ism-i işaret */
@@ -377,7 +378,7 @@ R.devam = q => {
     <div class="fb" id="fb"></div>${nxBtn()}`);
 };
 const devam = b => { const q = cur(); optAnswer(b, q, `Doğru! ${q.n}`,
-  () => A.tries >= 2 ? `İpucu: ${q.n}` : `Tekrar dene. ${AR(esc(q.isr))} kimi gösterir: müfred mi, müsennâ mı, cemi’ mi? Müzekker mi, müennes mi?`, esc(q.ans)); };
+  () => A.tries >= 2 ? `İpucu: ${q.n.replace(/ Buraya .*$/, '')}` : `Tekrar dene. ${AR(esc(q.isr))} kimi gösterir? Müfred mi, müsennâ mı, cemi’ mi? Müzekker mi, müennes mi?`, esc(q.ans)); };
 
 /* 4. yakını uzağa çevir */
 R.cevir = q => {
@@ -389,7 +390,7 @@ R.cevir = q => {
     <div class="fb" id="fb"></div>${nxBtn()}`);
 };
 const cevir = b => { const q = cur(); optAnswer(b, q, `Doğru! ${AR(esc(q.s))}`,
-  () => A.tries >= 2 ? `İpucu: ${AR(esc(q.ans))}` : `Tekrar dene. Müzekker-müennes ve aded aynı kalır; yalnızca ${q.y === 'u' ? 'yakın → uzak' : 'uzak → yakın'} olur.`, isrHtml(q.ans)); };
+  () => A.tries >= 2 ? `İpucu: ${AR(esc(q.ans))}` : `Tekrar dene. Müzekker-müennes ve aded aynı kalır. Yalnız ${q.y === 'u' ? 'yakın olan uzak' : 'uzak olan yakın'} olur.`, isrHtml(q.ans)); };
 
 /* 5. mübtedâ ve haber */
 R.oge = q => {
@@ -403,14 +404,14 @@ function oge(c) {
   const ROL = {mb: 'Mübtedâ', hb: 'Haber'};
   if (i === want) {
     c.classList.add('r-' + rol); c.disabled = true; c.insertAdjacentHTML('beforeend', `<small>${ROL[rol]}</small>`);
-    if (A.step === 1) { A.step = 2; $('#ins').innerHTML = `<span class="step2">2. Şimdi ${CH('haber')} hangisi? Ona dokun.</span>`; fb('ok', `Doğru, başta gelen ism-i işaret mübtedâdır! Soru bitmedi: şimdi habere dokun.`); beep(true); return; }
+    if (A.step === 1) { A.step = 2; $('#ins').innerHTML = `<span class="step2">2. Şimdi ${CH('haber')} hangisi? Ona dokun.</span>`; fb('ok', `Doğru! Başta gelen ism-i işaret mübtedâdır. Soru bitmedi. Şimdi habere dokun.`); beep(true); return; }
     $$('#act .wc').forEach(x => { if (!x.disabled) x.classList.add('dim'); x.disabled = true; });
     fb('ok', `Harika! ${AR(esc(q.tk[0]))} mübtedâ, ${AR(esc(q.tk[q.b]))} haber.`); done(A.first, q.au);
   } else {
     miss(); bump(c);
     const ip = rol === 'mb' ? 'Cümlenin başındaki ism-i işaret mübtedâdır.'
       : q.b > 1 ? `İsm-i işaretten sonra ${AR('الـ')}'li isim geldi; haber ondan sonraki kelimedir.` : 'Haber, ism-i işaretten sonra gelen ve anlamı tamamlayan kelimedir. Sondaki sıfatı atla.';
-    fb('no', A.tries >= 2 ? `İpucu: ${ROL[rol]} → ${AR(esc(q.tk[want]))}` : ip);
+    fb('no', A.tries >= 2 ? `İpucu: ${ROL[rol]} ${AR(esc(q.tk[want]))} kelimesidir.` : ip);
   }
 }
 
@@ -433,7 +434,7 @@ function yazim(b) {
   const ok = (b.dataset.y === '1') === q.ok;
   $$('#act .opt').forEach(x => x.disabled = true);
   if (ok) b.classList.add('good'); else { miss(); bump(b); $(`#act .opt[data-y="${q.ok ? 1 : 0}"]`).classList.add('good'); }
-  const msg = q.ok ? `Bu cümle doğru yazılmış.` : `Doğrusu: ${AR(esc(q.duz))}`;
+  const msg = q.ok ? `Bu cümle doğru yazılmış.` : `Doğrusu ${AR(esc(q.duz))} olmalı.`;
   fb(ok ? 'ok' : 'no', (ok ? 'Doğru! ' : 'Cevap: ') + msg);
   if (ok) done(A.first, q.au); else { showNext(); setTimeout(() => play(q.au), 400); }
 }
