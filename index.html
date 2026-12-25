@@ -4,71 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hazırlık Arapça · Konu ve kelime tekrarı</title>
-<meta name="description" content="Arapça hazırlık sınıfı için konu anlatım videoları ve interaktif etkinlikler. Her konu: öğretmen sesli kısa video, ardından kitaba bağlı alıştırmalar.">
+<meta name="description" content="Arapça hazırlık sınıfı için konu ve kelime tekrarı: kitabını ve dersini seç, kelimeleri ve konuyu çalış.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
-<style>
-/* Stil: Defter çizimi (stil/STIL-KILAVUZU.md) — konu sayfaları ve videolarla aynı dil.
-   Ana sayfa yalın: yalnız iki kapı (önce kelime, sonra konu). Konu listesi konular/index.html sayfasındadır. (Ö, 2026-12-15)
-   Sınıf adında "ad", "reklam" gibi parça kullanma: "altad" adını reklam engelleyiciler gizliyordu. */
-:root{color-scheme:light;
---ink:#23324a;--mute:#5d6b82;--paper:#fdfdfa;--grid:#e4ecf6;--margin:#f3b7b7;--panel:#fff;--soft:#c9d3e2;
---f:#1a73e8;--fbg:#d7e8ff;--m:#e8590c;--mbg:#ffe3cc;--ybg:#fff3b0;--ok:#2f9e44;
---sk:255px 12px 225px 14px/14px 225px 12px 255px;--sk2:12px 225px 14px 255px/255px 14px 225px 12px;
---bounce:cubic-bezier(.34,1.56,.64,1)}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{color:var(--ink);font:600 17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
- background-color:var(--paper);background-image:linear-gradient(var(--grid) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--grid) 1.5px,transparent 1.5px);background-size:30px 30px}
-body::before{content:"";position:fixed;left:max(10px,2.2vw);top:0;bottom:0;width:2px;background:var(--margin);pointer-events:none}
-.ar{font-family:"Noto Naskh Arabic",serif;direction:rtl;unicode-bidi:isolate;line-height:1.8;font-weight:700}
-.wrap{position:relative;max-width:1080px;margin:0 auto;padding:0 max(4vw,22px)}
-header{padding:38px 0 10px}
-h1{font:700 clamp(46px,8vw,84px)/1 Caveat,cursive;margin:8px 0 0;text-wrap:balance}
-h1::after{content:"";display:block;height:6px;width:min(460px,72%);margin-top:6px;background:var(--m);border-radius:3px;transform:rotate(-.6deg)}
-.lead{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-top:12px}
-.lead p{margin:0;color:var(--mute);max-width:56ch}
-.lead .ar{font-size:clamp(26px,4vw,38px);margin:0}
-.dh{margin:30px 0 26px}
-.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.door{position:relative;display:grid;gap:4px;align-content:start;text-decoration:none;color:inherit;background:var(--panel);border:3px solid var(--ink);border-radius:var(--sk);padding:18px 20px 20px;box-shadow:5px 7px 0 rgba(35,50,74,.12);transition:transform .35s var(--bounce),box-shadow .2s}
-.door:nth-child(1){transform:rotate(-.6deg)}.door:nth-child(2){transform:rotate(.5deg);border-radius:var(--sk2)}
-.door:hover,.door:focus-visible{transform:translateY(-5px) rotate(0) scale(1.02);box-shadow:7px 11px 0 rgba(35,50,74,.15)}
-.door b{font:700 clamp(36px,5vw,48px)/1 Caveat,cursive}
-.door .ar{font-size:24px;color:var(--mute);margin:0}
-.door>span:not(.ar):not(.di):not(.go){color:var(--mute);font-size:15px}
-.door .di{position:absolute;top:-24px;right:18px;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;border:2px solid var(--ink);font:700 32px/1 Caveat,cursive;transform:rotate(6deg)}
-.door.dk .di{background:var(--mbg);color:var(--m)}.door.dw .di{background:#d3f9d8;color:#2b8a3e}
-.door .di svg{width:50px;height:50px;display:block}
-.door.dk{border-top:8px solid var(--m)}.door.dw{border-top:8px solid #2b8a3e}
-h2{font:700 46px/1 Caveat,cursive;margin:34px 0 4px}
-.go{justify-self:start;margin-top:4px;font:800 16px Nunito,sans-serif;background:var(--ink);color:#fff;padding:9px 18px;border-radius:var(--sk)}
-footer{margin-top:40px;padding:20px 0 34px;color:var(--mute);font-size:14px;border-top:2px dashed var(--soft)}
-@keyframes pop{0%{opacity:0;transform:scale(.6) translateY(20px)}100%{opacity:1}}
-:focus-visible{outline:3px solid var(--f);outline-offset:3px}
-@media(max-width:600px){.door:nth-child(n){transform:none}.doors{grid-template-columns:minmax(0,1fr);gap:36px}h2{font-size:40px}}
-@media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
-.konusu{font-weight:800;font-size:20px;color:var(--ink);margin:12px 0 0}
-</style>
-<link rel="stylesheet" href="ortak.css">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ortak.css?v=528081e9">
+<link rel="stylesheet" href="yeni.css?v=35ccdd84">
 </head>
 <body>
-<header class="wrap">
-  <h1>Hazırlık Arapça</h1>
-  <p class="konusu">Konu ve kelime tekrarı</p>
-  <div class="lead">
-    <p><span class="sat">Kitabımızdaki kelimeler ve konular burada.</span><span class="sat">Dersler işlendikçe yenileri eklenir.</span></p>
-    <p class="ar">مُرَاجَعَةُ الدُّرُوسِ</p>
-  </div>
-  <h2 class="dh">Ne çalışmak istersin?</h2>
-  <div class="doors">
-    <a class="door dw" href="kelime/"><span class="di"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="12" width="20" height="26" rx="4" fill="#fff3b0" stroke="#23324a" stroke-width="2.2" transform="rotate(-16 17 25)"/><g transform="rotate(6 28 24)"><rect x="16" y="9" width="24" height="30" rx="4.5" fill="#2b8a3e" stroke="#23324a" stroke-width="2.2"/><text x="28" y="29" text-anchor="middle" font-family="Noto Naskh Arabic,serif" font-weight="700" font-size="22" fill="#fff">ض</text></g></svg></span><b>Kelime tekrarı</b><span class="ar">مُرَاجَعَةُ الْمُفْرَدَاتِ</span><span>Yeni kelimeler, alıştırmalar ve kısa dil bilgisi.</span><span class="go">Kelimelere git →</span></a>
-    <a class="door dk" href="konular/"><span class="di">✎</span><b>Konu tekrarı</b><span class="ar">مُرَاجَعَةُ الْقَوَاعِدِ</span><span>Konu anlatım videoları ve kitaba bağlı etkinlikler.</span><span class="go">Konulara git →</span></a>
-  </div>
-</header>
-
-<footer class="wrap">Bu adresi kaydet: yeni dersler ve konular hep burada.</footer>
-
+<header class="yw"><div class="ybas"><div class="bs1"><h1>Hazırlık Arapça</h1><p class="ar">مُرَاجَعَةُ الدُّرُوسِ</p></div><p>Konu ve kelime tekrarı</p></div></header>
+<main class="yw">
+<div class="lst" id="son"></div>
+<h2 class="ara">Kitabını seç</h2>
+<div class="ktp">
+<a class="kt" data-kitap="1" href="kelime/kitap1/"><b>1. kitap</b><span>Arapçaya giriş 1</span><span>14 ders</span><span class="ar">التَّمْهِيدِيُّ ١</span></a>
+<a class="kt" data-kitap="2" href="kelime/kitap2/"><b>2. kitap</b><span>Arapçaya giriş 2</span><span>15 ders</span><span class="ar">التَّمْهِيدِيُّ ٢</span></a>
+<a class="kt" data-kitap="3" href="kelime/kitap3/"><b>3. kitap</b><span>Başlangıç 1</span><span>10 ders</span><span class="ar">الْكِتَابُ الْمُبْتَدِئُ ١</span></a>
+<a class="kt" data-kitap="4" href="kelime/kitap4/"><b>4. kitap</b><span>Başlangıç 2</span><span>10 ders</span><span class="ar">الْكِتَابُ الْمُبْتَدِئُ ٢</span></a>
+<div class="kt soon" data-kitap="5"><b>5. kitap</b><span>Yakında</span></div>
+<div class="kt soon" data-kitap="6"><b>6. kitap</b><span>Yakında</span></div>
+<div class="kt soon" data-kitap="7"><b>7. kitap</b><span>Yakında</span></div>
+<div class="kt soon" data-kitap="8"><b>8. kitap</b><span>Yakında</span></div>
+</div>
+<h2 class="ara">Dersini hemen bul</h2>
+<div class="bul">
+<div class="bsec"><label>Kitap<select id="bk"><option value="">Seç</option><option value="1">1. kitap</option><option value="2">2. kitap</option><option value="3">3. kitap</option><option value="4">4. kitap</option></select></label><label>Ders<select id="bd" disabled><option value="">Önce kitabı seç</option></select></label></div>
+<div class="bgit"><a class="bg" id="bgk" aria-disabled="true">Kelime</a><a class="bg" id="bgn" aria-disabled="true">Konu</a></div>
+<label class="bya">Ya da adını yazarak ara<input id="ba" type="search" autocomplete="off" placeholder="Örnek: sağlık, zamir, 3. kitap 5"></label>
+<div class="lst" id="bs" aria-live="polite"></div>
+</div>
+<p class="btum"><a href="konular/">Bütün konu anlatımları</a></p>
+</main>
+<footer class="yw"><div class="yalt">Kitap serimiz: Silsiletü'l-Lisân. İlerlemen yalnız bu cihazda saklanır.</div></footer>
+<script src="ilerleme.js?v=0cae3e2d"></script>
+<script>window.BUL={"d": [[1, 0, "İlk adım: Harfler", "الْخُطْوَةُ الْأُولَى: الْحُرُوفُ", "10–25", ""], [1, 1, "Tanışma", "التَّعَارُفُ", "26–35", "munfasıl zamirler · ism-i işaret"], [1, 2, "Ülkeler ve diller", "الْبُلْدَانُ وَاللُّغَاتُ", "36–45", "nisbe · isimde muttasıl zamir"], [1, 3, "Yolculuk", "السَّفَرُ", "46–53", "nezaket ifadeleri"], [1, 4, "Ulaşım ve yönler", "الْمُوَاصَلَاتُ وَالْجِهَاتُ", "54–63", "yönler · mekân kelimeleri · mâzi çekimi"], [1, 5, "İş, meslekler", "الْعَمَلُ", "64–75", "soru edatları · meslek isimleri"], [1, 6, "İletişim", "الِاتِّصَالَاتُ", "76–85", "sayılar (1–1000)"], [1, 7, "Aile", "الْعَائِلَةُ", "86–95", "akrabalık isimleri · muzâri çekimi"], [1, 8, "Günlük etkinlikler", "نَشَاطَاتٌ يَوْمِيَّةٌ", "96–107", "zaman ifadeleri · مَعَ ve بَيْنَ · ة ve ت"], [1, 9, "Giysiler", "الْمَلَابِسُ", "108–117", "şedde · renkler"], [1, 10, "Yiyecek ve öğünler", "الطَّعَامُ وَالْوَجَبَاتُ", "118–127", "isimde muttasıl zamir"], [1, 11, "Zaman", "الْوَقْتُ", "128–139", "saati söyleme"], [1, 12, "Sıfatlar (nitelikler)", "صِفَاتٌ", "140–153", "ism-i tafdîl · renkler"], [1, 13, "Ev", "الْمَنْزِلُ", "154–165", ""], [2, 1, "Alışveriş", "التَّسَوُّقُ", "10–19", "ism-i işaretler"], [2, 2, "Gelecek", "الْمُسْتَقْبَلُ", "20–29", "gelecek zaman, olumsuzluk"], [2, 3, "Yılın bölümleri", "أَقْسَامُ السَّنَةِ", "30–39", "yaş sorma, günler, aylar"], [2, 4, "Kilo ve boy", "الْوَزْنُ وَالطُّولُ", "40–49", "kilo ve boy sorma, gereklilik"], [2, 5, "Kır ve şehir", "الرِّيفُ وَالْمَدِينَةُ", "50–59", "isimde muttasıl zamir"], [2, 6, "Duygular", "الْمَشَاعِرُ", "60–69", "duygu bildirme, karşıtlık"], [2, 7, "Duyular", "الْحَوَاسُّ", "70–81", "beş duyu, müsennâ"], [2, 8, "İnsan vücudu", "جِسْمُ الْإِنْسَانِ", "82–91", "çift organlar, sebep bildirme"], [2, 9, "Hava durumu", "أَحْوَالُ الْجَوِّ", "92–103", "fiil çekimi, sonuç bildirme"], [2, 10, "Hayvanlar", "الْحَيَوَانَاتُ", "104–113", "sahip olma, zamirler"], [2, 11, "Otel", "الْفُنْدُقُ", "114–125", "şemsî–kamerî lâm, harf-i cer"], [2, 12, "Turistik gezi", "جَوْلَةٌ سِيَاحِيَّةٌ", "126–135", "fiil çekimi, sıfat"], [2, 13, "Özel günler", "الْمُنَاسَبَاتُ", "136–147", "mâzi, muzâri, emr"], [2, 14, "Sağlık", "الصِّحَّةُ", "148–159", "haberin uyumu"], [2, 15, "Kabul etme ve karşı çıkma", "الْمُوَافَقَةُ وَالْمُخَالَفَةُ", "160–169", "görüş, izin, kabul ve ret"], [3, 1, "Aile hayatı", "الْحَيَاةُ الْعَائِلِيَّةُ", "2–11", "kelimenin çeşitleri · يَجِبُ أَنْ"], [3, 2, "Mobilya, ev eşyası", "الْأَثَاثُ", "12–21", "isim neyi gösterir · şemsî ve kamerî lâm"], [3, 3, "Tıp", "الطِّبُّ", "22–31", "mâzi, muzâri, emr · çekim"], [3, 4, "Çarşılar", "الْأَسْوَاقُ", "32–41", "harfler · وَخَاصَّةً · الَّذِي"], [3, 5, "Spor", "الرِّيَاضَةُ", "42–53", "cümle çeşitleri · atıf harfi vâv"], [3, 6, "Tarihî yerler", "أَمَاكِنُ تَارِيخِيَّةٌ", "58–69", "müzekker ve müennes · açık ve yuvarlak tâ"], [3, 7, "Sofra", "الْمَائِدَةُ", "70–79", "müsennâ ve cemi’ çeşitleri"], [3, 8, "Hayvanlar dünyası", "عَالَمُ الْحَيَوَانِ", "80–89", "ismin alametleri · nekra ve marife"], [3, 9, "Dış görünüş", "الْمَظْهَرُ", "90–101", "mübtedâ ve haber · uyum"], [3, 10, "Sanayi", "الصِّنَاعَةُ", "102–113", "fâil · sayıdan sonra gelen isim"], [4, 1, "Turizm", "سِيَاحَةٌ", "2–13", "fiil · fâil · قَدْ"], [4, 2, "Eğlence (boş vakit, hobiler)", "التَّسْلِيَةُ", "14–23", "munfasıl zamirin mübtedâ olması · şedde"], [4, 3, "Özel günler", "الْمُنَاسَبَاتُ", "24–35", "ism-i işaret mübtedâ · yazılışı"], [4, 4, "Sağlık", "الصِّحَّةُ", "36–45", "harf-i cer · mecrûr isim"], [4, 5, "Yiyecek ve içecek", "الطَّعَامُ وَالشَّرَابُ", "46–59", "mef'ûlün bih · lâzım ve müteaddî fiil · mef'ûl zamirler"], [4, 6, "Astronomi", "الْفَلَكُ", "66–79", "soru edatları · mecrûr isim hakkında soru"], [4, 7, "İletişim çağı", "عَصْرُ الِاتِّصَالَاتِ", "80–91", "gizli fâil zamiri · fiile fâil ve mef'ûl zamirinin bitişmesi"], [4, 8, "Ahlak", "الْأَخْلَاقُ", "92–103", "mübtedânın ve haberin sıfatı"], [4, 9, "Ülkeler ve bölgeler", "بُلْدَانٌ وَأَقَالِيمُ", "104–115", "muzâf ve muzâfun ileyh"], [4, 10, "Geçmiş ve bugün", "الْمَاضِي وَالْحَاضِرُ", "116–127", "ism-i mevsul · hemze-i vasl ve hemze-i kat'"]], "k": [[1, 31, "Munfasıl zamirler", "konular/munfasil-zamirler/"], [1, 34, "İsm-i işaretler", "konular/isaret-isimleri/"], [3, 5, "Kelimenin çeşitleri ve alametleri", "konular/kelime-cesitleri/"], [3, 44, "Cümle çeşitleri: cümle-i ismiyye ve cümle-i fi’liyye", "konular/cumle-cesitleri/"], [4, 8, "Mâzi fiilde muttasıl zamirler", "konular/mazi-muttasil-zamirler/"]]};</script>
+<script src="bul.js?v=e871f3a7"></script>
+<script>
+{
+const s = HA.al('ha-son'), v = HA.vakti().length, t = HA.kelimeler().length;
+const esc = x => String(x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('son').innerHTML =
+  (s && /^kelime\/kitap\d\/ders\d\d\/$/.test(s.yol) ? `<a class="str vurgu" data-kitap="${esc(s.kitap)}" href="${s.yol}"><span class="or"><b>Kaldığın yer</b><small>${esc(s.ad)}: ${esc(s.bas)}</small></span><span class="dr">devam et</span></a>` : '') +
+  (t ? `<a class="str tkr" href="kelime/tekrar/"><span class="or"><b>Tekrar zamanı</b><small>${v ? `${v} kelimenin vakti geldi.` : 'Bugün vakti gelen kelime yok.'}</small></span><span class="dr">${v ? 'tekrar et' : ''}</span></a>` : '');
+}
+</script>
 </body>
 </html>
