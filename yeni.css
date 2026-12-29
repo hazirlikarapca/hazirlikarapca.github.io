@@ -82,3 +82,4 @@ body{color:var(--ink);font:600 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:c
 :focus-visible{outline:3px solid var(--kr);outline-offset:2px}
 [hidden]{display:none !important}
 @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+.kvid{margin-top:6px;font-weight:800;color:var(--kr)}

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../ortak.css?v=528081e9">
-<link rel="stylesheet" href="../yeni.css?v=35ccdd84">
+<link rel="stylesheet" href="../yeni.css?v=9d675af7">
 </head>
 <body>
 <header class="yw"><a class="geri" href="../">Kitaplar</a><div class="ybas"><div class="bs1"><h1>Bütün konular</h1><p class="ar">مُرَاجَعَةُ الْقَوَاعِدِ</p></div><p>Kitap sırasıyla. Yeni konular eklenir.</p></div></header>
@@ -18,6 +18,7 @@
 <script>
 {
 /* Yeni konu eklemek için bu listeye bir satır ekle. Sıra KİTAP SIRASIDIR: kitap ve sayfa numarasına göre dizilir. ek: konunun sonraki kitaplarda geçtiği yer. */
+const VIDEO = [[1, 31, "Munfasıl zamirler", "../kelime/kitap1/ders01/#konu-k1-s031", 3], [1, 34, "Müfred ism-i işaret: هَذَا ve هَذِهِ", "../kelime/kitap1/ders01/#konu-k1-s034", 2], [1, 41, "Nisbe: ülke, dil ve milliyet", "../kelime/kitap1/ders02/#konu-k1-s041", 3], [1, 93, "Muzâri fiil çekimi (beş zamir)", "../kelime/kitap1/ders07/#konu-k1-s093", 5]];   /* konu anlatım videoları: kur.py yazar */
 const KONULAR = [
   {
     kitap: 1, sayfa: 31, ek: ['4. kitap s.17'],
@@ -66,7 +67,8 @@ const KONULAR = [
   }
 ].sort((a, b) => a.kitap - b.kitap || a.sayfa - b.sayfa);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('list').innerHTML = [...new Set(KONULAR.map(k => k.kitap))].map(n => `<section data-kitap="${n}"><h2 class="ara">${n}. kitap</h2><div class="lst">${KONULAR.filter(k => k.kitap === n).map(k =>
+document.getElementById('list').innerHTML = [...new Set([...KONULAR.map(k => k.kitap), ...VIDEO.map(w => w[0])])].sort().map(n => `<section data-kitap="${n}"><h2 class="ara">${n}. kitap</h2><div class="lst">${VIDEO.filter(w => w[0] === n).map(w =>
+  `<a class="str" href="${esc(w[3])}"><span class="or"><b>${esc(w[2])}</b><small>${w[0]}. kitap s.${w[1]} · konu anlatımı, ${w[4]} dk</small></span></a>`).join('')}${KONULAR.filter(k => k.kitap === n).map(k =>
   `<a class="str" href="${esc(k.yol)}"><span class="or"><b>${esc(k.baslik)}</b><small>${esc(k.etkinlik)} · ${esc(k.video)}</small><span class="kitler">${[`${k.kitap}. kitap s.${k.sayfa}`, ...(k.ek || [])].map(s => `<span class="kit k${s[0]}">${esc(s)}</span>`).join('')}</span></span></a>`).join('')}</div></section>`).join('');
 }
 </script>

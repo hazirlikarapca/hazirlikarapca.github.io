@@ -108,7 +108,7 @@ function giris() {
       <a class="kp" href="#alistirma">${IKON.kelime}<b>Kelime</b><span class="ar">الْمُفْرَدَاتُ</span>
         <span class="ic"><span>${n} yeni kelime ve alıştırmalar.</span><span>${og ? `${og} kelimeyi öğrendin.` : ''}</span><span class="cbk"><i style="width:${og / n * 100}%"></i></span></span></a>
       ${G ? `<a class="kp" href="#dilbilgisi">${IKON.konu}<b>Konu</b><span class="ar">الْقَوَاعِدُ</span>
-        <span class="ic">${KONU.split(' · ').map(x => `<span>${esc(x.replace(/^./, c => c.toLocaleUpperCase('tr')))}</span>`).join('')}</span></a>`
+        <span class="ic">${KONU.split(' · ').map(x => `<span>${esc(x.replace(/^./, c => c.toLocaleUpperCase('tr')))}</span>`).join('')}${DR.vid ? `<span class="kvid">Konu anlatımı: ${DR.vid.length > 1 ? DR.vid.length + ' video' : 'video'}</span>` : ''}</span></a>`
         : `<div class="kp yok">${IKON.konu}<b>Konu</b><span class="ar">الْقَوَاعِدُ</span><span class="ic">Bu derste ayrı bir konu yok.</span></div>`}
     </div>
     ${DR.once || DR.sonra ? `<nav class="yan" aria-label="Öbür dersler">${DR.once ? `<a href="${DR.once.yol}"><small>Önceki ders</small>${esc(DR.once.ad)}</a>` : ''}${DR.sonra ? `<a class="sg" href="${DR.sonra.yol}"><small>Sonraki ders</small>${esc(DR.sonra.ad)}</a>` : ''}</nav>` : ''}`;
@@ -528,10 +528,13 @@ if (window.OZEL && !TKR) OZEL({G, R, A: () => A, $, $$, esc, AR, KIT, KT, arMix,
 const STEP = {ders: giris, kelimeler, alistirma, ...(G ? {dilbilgisi: OZ.dilbilgisi || dilbilgisi} : {})};
 function route() {
   if (TKR) { document.body.classList.add('soru'); START.tekrar(); return; }
-  const h = location.hash.slice(1) || 'ders', soru = !STEP[h] && !!START[h];
+  let h = location.hash.slice(1) || 'ders'; const vs = DR.vid && /^konu-/.test(h) ? h.slice(5) : ''; if (vs) h = 'dilbilgisi';   /* #konu-<id>: konu anlatımı açık gelir */
+  if (window.KonuVideo) KonuVideo.kapat();
+  const soru = !STEP[h] && !!START[h];
   stopAudio(); document.body.classList.toggle('soru', soru);
   if (soru && /^(cemi|muennes|harf|sirala|bosluk|esles|esanlam\d*)$/.test(h) && !SIRA.includes(h)) { location.replace('#alistirma'); return; }
   if (STEP[h]) STEP[h](); else if (START[h]) START[h](); else { location.replace('#ders'); return; }
+  if (h === 'dilbilgisi' && DR.vid && window.KonuVideo) KonuVideo.kur($('#ana'), DR.vid, vs);
   window.scrollTo(0, 0);
 }
 document.addEventListener('click', e => {

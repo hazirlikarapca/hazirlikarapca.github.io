@@ -1,0 +1,18 @@
+/* Konu anlatım videoları (Ö, 2026-12-30) */
+.vlar{display:grid;gap:8px}
+.vlar .vsat{padding:9px 12px}
+.vsat .voy{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--kr);color:#fff}
+.vsat[aria-expanded=true]{border-color:var(--kr);background:var(--krbg)}
+.vsat .ar{font-size:19px}
+.vkutu{display:grid;gap:8px;margin-bottom:8px}
+.voyn{border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fdfdfa}
+.vyuk{margin:0;padding:26px 8px;text-align:center;color:var(--mute)}
+.vdgm{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px}.vdgm .btn{min-height:46px;padding-inline:8px}
+.vadim{position:relative;display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px}
+.vadim button{flex:none;min-height:40px;padding:4px 12px;border:2px solid var(--soft);border-radius:12px;background:#fff;color:var(--ink);font:700 14px/1.2 Nunito,sans-serif;cursor:pointer}
+.vadim button[aria-current]{background:var(--ink);border-color:var(--ink);color:#fff}
+.vyan{margin:0;font-size:13.5px;color:var(--mute)}@media(min-width:700px){.vyan{display:none}}
+/* sitenin genel .ar kuralı kalındır; anlatım tahtası kendi kalınlığını kullanır */
+.ka-st .ar,.ka-alt .ar{font-weight:400;text-align:inherit;max-width:none}.ka-st .ka-e.ar{font-weight:500}.ka-st .cv .ar{font-weight:700}
+@media(max-width:560px){.vsat .ar{display:none}.vlar.gk{padding-inline:10px}.voyn{border-radius:8px}}
+@media(orientation:landscape) and (max-height:520px){.vid-oy #bas,.vid-oy .vlar h3,.vid-oy .vsat[aria-expanded=true]{display:none}.vkutu .voyn{width:min(100%,calc((100dvh - 8px)*16/9));margin:0 auto}}
