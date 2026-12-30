@@ -1,7 +1,7 @@
 /* Kelime ve konu sayfasının ortak kodu (Ö, 2026-12-25, KURAL §4.5 ve §8.3). Her ders sayfası veri.js'ten sonra bunu yükler.
-   window.VERI: dersin verisi. window.DERS: {ek: {yazılış: ses}, once, sonra} ders sayfasından. window.OZEL: derse özel dil bilgisi (4/D2). */
+   window.VERI: dersin verisi. window.DERS: {ek: {yazılış: ses}, once, sonra} ders sayfasından. */
 {
-const V = window.VERI, DR = window.DERS || {}, TKR = !!V.tekrar, KH = V.kel, K = V.kel.filter(e => !e.tk), G = V.gr;
+const V = window.VERI, DR = window.DERS || {}, TKR = !!V.tekrar, KH = V.kel, K = V.kel.filter(e => !e.tk);
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -107,13 +107,12 @@ function giris() {
     <div class="kpl">
       <a class="kp" href="#alistirma">${IKON.kelime}<b>Kelime</b><span class="ar">الْمُفْرَدَاتُ</span>
         <span class="ic"><span>${n} yeni kelime ve alıştırmalar.</span><span>${og ? `${og} kelimeyi öğrendin.` : ''}</span><span class="cbk"><i style="width:${og / n * 100}%"></i></span></span></a>
-      ${G ? `<a class="kp" href="#dilbilgisi">${IKON.konu}<b>Konu</b><span class="ar">الْقَوَاعِدُ</span>
-        <span class="ic">${KONU.split(' · ').map(x => `<span>${esc(x.replace(/^./, c => c.toLocaleUpperCase('tr')))}</span>`).join('')}${DR.vid ? `<span class="kvid">Konu anlatımı: ${DR.vid.length > 1 ? DR.vid.length + ' video' : 'video'}</span>` : ''}</span></a>`
-        : `<div class="kp yok">${IKON.konu}<b>Konu</b><span class="ar">الْقَوَاعِدُ</span><span class="ic">Bu derste ayrı bir konu yok.</span></div>`}
+      ${DR.vid ? `<a class="kp" href="#dilbilgisi">${IKON.konu}<b>Konu</b><span class="ar">الْقَوَاعِدُ</span>
+        <span class="ic">${DR.vid.map(v => `<span>${esc(v.ad)}</span>`).join('')}<span class="kvid">Konu anlatımı: ${DR.vid.length > 1 ? DR.vid.length + ' video' : 'video'}</span></span></a>`
+        : `<div class="kp yok">${IKON.konu}<b>Konu</b><span class="ar">الْقَوَاعِدُ</span><span class="ic">Bu derste konu anlatımı yok.</span></div>`}
     </div>
     ${DR.once || DR.sonra ? `<nav class="yan" aria-label="Öbür dersler">${DR.once ? `<a href="${DR.once.yol}"><small>Önceki ders</small>${esc(DR.once.ad)}</a>` : ''}${DR.sonra ? `<a class="sg" href="${DR.sonra.yol}"><small>Sonraki ders</small>${esc(DR.sonra.ad)}</a>` : ''}</nav>` : ''}`;
 }
-const KONU = G ? G.kisa || (window.OZEL && OZEL.kisa) || '' : '';
 /* Kelime bölümünün iki sekmesi */
 const sekme = c => `<div class="skm">${[['alistirma', 'Alıştırmalar'], ['kelimeler', 'Kelime listesi']].map(([k, t]) => `<a href="#${k}" ${k === c ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</div>`;
 
@@ -193,14 +192,12 @@ const HOWTO = {
   esles: [`Dersteki ifade ve edatlar.`, `Bir sütundan bir kutuya, sonra öbür sütundan ona uyan kutuya dokun.`, `Arapça kutuya dokununca okunur.`],
   bosluk: [`Cümle kitaptan alındı, bir kelimesi eksik.`, `Boşluğa uyan kelimeyi seç. Her soruda 5 şık var.`, `Yanlış seçersen boşluğa ne tür bir kelime geldiğini söyleyen bir ipucu çıkar.`],
   ...Object.fromEntries(ESL.map((z, i) => [ESN[i], [`Kitaptaki etkinlik (${ESS(z)}).`, `${z.ha} sütunundan bir kelimeye, sonra ${z.hb} sütunundan ona uyana dokun.`]])),
-  test: [KC.length ? `Anlam ve boşluk soruları karışık gelir.` : `Anlam soruları karışık gelir: Arapçadan Türkçeye ve Türkçeden Arapçaya.`, `İlk denemede doğru yaptıkların puanını oluşturur.`, `Yanlış yaptığın kelimeler "Zorlandığım kelimeler"e eklenir.`],
+  test: [KC.length ? `Anlam ve boşluk soruları karışık gelir.` : `Anlam soruları karışık gelir: Arapçadan Türkçeye ve Türkçeden Arapçaya.`, `İlk denemede doğru yaptıkların sayılır.`, `Yanlış yaptığın kelimeler "Zorlandığım kelimeler"e eklenir.`],
   zor: [`Daha önce yanlış yaptığın kelimeler.`, `İlk denemede doğru bilirsen listeden çıkar.`],
-  tekrar: [`Önceki derslerde çalıştığın kelimeler karışık gelir.`, `Doğru bildiğin kelime daha uzun bir aradan sonra yeniden sorulur.`, `Yanlış yaptığın kelime yarın yeniden gelir.`],
-  gk: [`Dil bilgisi kuralına göre doğru şıkkı seç.`, `Arapça şıkka dokununca okunur.`]
+  tekrar: [`Önceki derslerde çalıştığın kelimeler karışık gelir.`, `Doğru bildiğin kelime daha uzun bir aradan sonra yeniden sorulur.`, `Yanlış yaptığın kelime yarın yeniden gelir.`]
 };
 let A = {};
-const OZ = {};   /* derse özel dil bilgisi işlevleri */
-const TITLE = k => k === 'gk' ? 'Kısa kontrol' : k === 'tekrar' ? 'Tekrar zamanı' : ETK[k].t;
+const TITLE = k => k === 'tekrar' ? 'Tekrar zamanı' : ETK[k].t;
 /* soru ekranı: üstte tek satır (kapat, ilerleme, sayı, yönerge düğmesi); site başlığı gizlenir (body.soru) */
 function shell(inner, withProg = true) {
   let sayi = '', yuz = 0, tk = false, not = '';
@@ -239,19 +236,18 @@ function ara() {
 const araVakti = () => !TKR && !A.tur && SURER(A.name) && A.i % TUR_BOY === 0 && A.list.length - A.i >= 4;
 function endScreen() {
   A.done = true;
-  if (A.name === 'gk') { P.st.dilbilgisi = true; }
   if (P.sur[A.name]) delete P.sur[A.name];
   const n = A.total || A.list.length;
   const once = P.best[A.name] ? +String(P.best[A.name]).split('/')[0] : -1;
   if (!TKR && A.ok >= once) P.best[A.name] = A.ok + '/' + n;
   HA.deneme(TKR ? {b: 0, m: 'Tekrar zamanı', e: 'tekrar', a: 'Karışık tekrar', y: 'kelime/tekrar/', o: A.ok, n} : {b: V.kitap, d: V.ders, m: V.baslik, e: A.name, a: TITLE(A.name), y: `kelime/kitap${V.kitap}/ders${String(V.ders).padStart(2, '0')}/#${A.name}`, o: A.ok, n});
   kaydet();
-  const s = !TKR && A.name !== 'gk' && siradaki(A.name);
+  const s = !TKR && siradaki(A.name);
   shell(`<div class="end"><svg viewBox="0 0 110 90" fill="none" stroke="#2f9e44" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M10 50 L40 78 L100 12"/></svg><b>${A.ok}/${n}</b>
     <p>${A.name === 'kart' ? `${n} kelimenin ${A.ok} tanesini ilk seferde bildin.${A.ogr ? `<br>${A.ogr} kelimeyi tekrar ederek öğrendin.` : ''}` : `${n} sorunun ${A.ok} tanesini ilk denemede doğru yaptın.`}</p>
     <div class="brow">${TKR ? '<button class="btn pri" data-yeni>Yeni tur</button><button class="btn" data-home>Ana sayfa</button>'
       : s ? `<button class="btn pri" data-go="${s}">Sıradaki: ${esc(ETK[s].t)}</button><button class="btn" data-again>Yeniden</button><button class="btn" data-home>Alıştırmalar</button>`
-      : `<button class="btn pri" data-again>Yeniden</button><button class="btn" data-home>${A.name === 'gk' ? 'Konu' : 'Alıştırmalar'}</button>`}</div></div>`, false);
+      : `<button class="btn pri" data-again>Yeniden</button><button class="btn" data-home>Alıştırmalar</button>`}</div></div>`, false);
 }
 const cur = () => A.list[A.i];
 function render() { A.first = true; A.tries = 0; const q = cur(); (KARMA() ? R[q.tip] : R[A.name])(q); }
@@ -463,45 +459,8 @@ function boslukCevap(b) {
     fb('no', BS('Seçtiğin kelime boşluğa uymuyor.') + CF(AR(esc(s.h)), s.a) + (q.e.n ? IPC('İpucu', SAT(q.e.n)) : '') + (A.tries >= 2 ? IPC('Aranan kelimenin anlamı', `<span>“${esc(q.e.a)}”</span>`) : '')); }
 }
 
-/* ========== 3. DİL BİLGİSİ (genel; veri: V.gr, ders.py üretir — KURAL §8.6) */
-/* «…» işaretli kısım vurgulanır. Türkçe metinde Arapça yalnız tek kelime/ifade olarak geçer; formül yok (KURAL §3). */
-const vurgu = s => esc(s).replace(/«([^»]*)»/g, '<span class="vz">$1</span>');
-const hucre = s => /[؀-ۿ]/.test(s) && !/[a-zçğıöşü]/i.test(s) ? `<span class="ar">${vurgu(s)}</span>` : arMix(s);
-const yerel = u => u.replace('https://hazirlikarapca.github.io/', '../../../');
-function bolumCiz(b) {
-  return `<section class="gk"><h3>${esc(b.baslik)}<span class="ar">${esc(b.ar)}</span></h3>
-    <p style="margin:4px 0 0">${KIT(KT + b.s)}</p>
-    ${b.kural && b.kural.length ? `<div class="kural">${b.kural.map(k => `<p>${arMix(k)}</p>`).join('')}</div>` : ''}
-    ${b.giris ? `<p style="margin:0">${arMix(b.giris)}</p>` : ''}
-    ${b.ornek && b.ornek.length ? `<div class="orn">${b.ornek.map(o => `<button data-say="${esc(o.au)}"><span class="ar">${vurgu(o.a)}</span>${o.t ? `<span class="ct">${esc(o.t)}</span>` : ''}</button>`).join('')}</div>` : ''}
-    ${b.tablo ? `<div class="kaydir"><table class="gt" dir="rtl"><thead><tr>${b.tablo.bas.map(h => `<th>${hucre(h)}</th>`).join('')}</tr></thead>
-      <tbody>${b.tablo.satir.map(r => `<tr>${r.map(c => `<td>${hucre(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
-    ${b.not && b.not.length ? `<div class="gnot">${b.not.map(k => `<p>${arMix(k)}</p>`).join('')}</div>` : ''}
-    ${b.ornek && b.ornek.length ? '<p class="sinot">Örneğe dokununca okunur.</p>' : ''}
-    ${b.genis ? `<a class="genis" href="${esc(yerel(b.genis.url))}">${esc(b.genis.t.replace(/\s*\(Konu tekrarı\)/, ''))} →</a>` : ''}
-  </section>`;
-}
-function dilbilgisi() {
-  bas('#ders', DNO, 'Konu', V.ar);
-  const S = G.soru;
-  $('#ana').innerHTML = `<p class="ac"><span class="sat">Bu derste geçen kurallar, kısaca.</span></p>
-  ${G.bolum.map(bolumCiz).join('')}
-  ${S && S.liste.length ? `<div class="brow" style="margin:0 0 18px"><button class="btn pri" data-go="gk">Kısa kontrol (${S.liste.length} soru)${P.best.gk ? ' · ✓' : ''}</button></div>` : ''}`;
-}
-/* kısa kontrol: kitaptaki dil bilgisi etkinliğinden; şıklar Arapça, açıklama Türkçe */
-function gkList() { return G.soru.liste.map((s, i) => { const n = Math.min(s.ops.length, i < 2 ? 3 : i < 4 ? 4 : 5); const yan = shuffle(s.ops.filter(o => o.t !== s.d)).slice(0, n - 1);
-  return {s, ans: s.d, ops: [s.ops.find(o => o.t === s.d), ...yan].map(o => ({id: o.t, t: o.t}))}; }); }
-R.gk = q => {
-  shell(`<p class="ins">${arMix(q.s.q || G.soru.ins)}</p><p style="margin:0">${KIT(KT + (q.s.p || G.soru.s))}</p>
-    <p class="snt">${spk(q.s.cau, 'sm')} <span class="ar">${vurgu(q.s.c)}</span></p>${q.s.t ? `<p class="ct" style="margin:0 0 8px">${esc(q.s.t)}</p>` : ''}${optBtns(q.ops)}<div class="fb" id="fb"></div>${nxBtn()}`);
-};
-function gkCevap(b) {
-  const q = cur(), z = b.dataset.o, o = q.s.ops.find(x => x.t === z);
-  if (z === q.ans) { b.classList.add('good'); $$('#ana .opt').forEach(x => x.disabled = true);
-    fb('ok', BS('Doğru!') + (q.s.acik ? SAT(q.s.acik) : '')); done(A.first, o && o.au, 250);
-  } else { miss(); bump(b); b.disabled = true; if (o) play(o.au);
-    fb('no', (o && o.n ? SAT(o.n) : BS('Bu uymuyor.')) + (A.tries >= 2 && q.s.ipucu ? IPC('İpucu', SAT(q.s.ipucu)) : '<span>Tekrar dene.</span>')); }
-}
+/* ========== 3. KONU: yalnız konu anlatımı videoları (Ö, 2026-12-30). Yazılı anlatım ve kısa kontrol arsiv/yazili-anlatim içinde. */
+function konu() { bas('#ders', DNO, 'Konu', V.ar); $('#ana').innerHTML = ''; }
 
 /* ---------- başlatıcılar ve yönlendirme */
 /* önce daha az bilinen kelimeler sorulur */
@@ -522,11 +481,9 @@ const START = {
     A = {name: 'test', list: shuffle([...a, ...d, ...b]), i: 0, ok: 0}; render(); },
   zor: () => { const z = P.zor.map(i => KH[i]).filter(e => e && !e.tk); if (!z.length) { location.hash = 'alistirma'; return; }
     A = {name: 'zor', list: shuffle(z).map(anlamQ), i: 0, ok: 0}; render(); },
-  tekrar: () => { A = {name: 'tekrar', list: K.map(e => e.b >= 2 && KHARF.includes(e) ? harfQ(e) : anlamQ(e)), i: 0, ok: 0}; render(); },
-  gk: () => { if (!G || !G.soru) { location.hash = 'dilbilgisi'; return; } A = {name: 'gk', list: (OZ.gkList || gkList)(), i: 0, ok: 0}; render(); }
+  tekrar: () => { A = {name: 'tekrar', list: K.map(e => e.b >= 2 && KHARF.includes(e) ? harfQ(e) : anlamQ(e)), i: 0, ok: 0}; render(); }
 };
-if (window.OZEL && !TKR) OZEL({G, R, A: () => A, $, $$, esc, AR, KIT, KT, arMix, spk, shuffle, shell, optBtns, nxBtn, fb, BS, IPC, done, miss, bump, play, cur, bas, DNO, V, P, yerel, koy: o => Object.assign(OZ, o)});
-const STEP = {ders: giris, kelimeler, alistirma, ...(G ? {dilbilgisi: OZ.dilbilgisi || dilbilgisi} : {})};
+const STEP = {ders: giris, kelimeler, alistirma, ...(DR.vid ? {dilbilgisi: konu} : {})};
 function route() {
   if (TKR) { document.body.classList.add('soru'); START.tekrar(); return; }
   let h = location.hash.slice(1) || 'ders'; const vs = DR.vid && /^konu-/.test(h) ? h.slice(5) : ''; if (vs) h = 'dilbilgisi';   /* #konu-<id>: konu anlatımı açık gelir */
@@ -541,7 +498,7 @@ function route() {
 document.addEventListener('click', e => {
   const st = e.target.closest('[data-step]'); if (st) { location.hash = st.dataset.step; return; }
   const g = e.target.closest('[data-go]'); if (g) { if (location.hash === '#' + g.dataset.go) route(); else location.hash = g.dataset.go; return; }
-  if (e.target.closest('[data-home]')) { if (TKR) location.href = '../../'; else location.hash = A.name === 'gk' ? 'dilbilgisi' : 'alistirma'; return; }
+  if (e.target.closest('[data-home]')) { if (TKR) location.href = '../../'; else location.hash = 'alistirma'; return; }
   if (e.target.closest('[data-yeni]')) { location.reload(); return; }
   if (e.target.closest('#dvm')) { A.done = false; render(); window.scrollTo(0, 0); return; }
   const yr = e.target.closest('#yrd'); if (yr) { const y = $('#yard'); y.hidden = !y.hidden; yr.setAttribute('aria-expanded', !y.hidden); return; }
@@ -557,7 +514,7 @@ document.addEventListener('click', e => {
   const mi = e.target.closest('.mi'); if (mi && !mi.disabled) { eslesTik(mi); return; }
   const b = e.target.closest('.opt'); if (!b || b.disabled) return;
   const tip = KARMA() ? cur().tip : A.name;
-  ({anlam: anlamCevap, bosluk: boslukCevap, cemi: halCevap, muennes: halCevap, gk: OZ.gkCevap || gkCevap})[tip]?.(b);
+  ({anlam: anlamCevap, bosluk: boslukCevap, cemi: halCevap, muennes: halCevap})[tip]?.(b);
 });
 document.addEventListener('keydown', e => { const k = e.target.closest?.('.kh,#fc'); if (k && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); k.click(); } });
 window.addEventListener('hashchange', route);

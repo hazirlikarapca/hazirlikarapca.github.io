@@ -4,74 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bütün konular · Hazırlık Arapça</title>
-<meta name="description" content="Silsiletü&#x27;l-Lisân konuları kitap sırasıyla: konu anlatımı ve etkinlikler.">
+<meta name="description" content="Silsiletü&#x27;l-Lisân konuları kitap sırasıyla: konu anlatımı.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="../uye.js?v=a9136531"></script>
 <link rel="stylesheet" href="../ortak.css?v=528081e9">
-<link rel="stylesheet" href="../yeni.css?v=19c1fd66">
+<link rel="stylesheet" href="../yeni.css?v=742ea590">
 <link rel="stylesheet" href="../menu.css?v=c959cfbe">
 </head>
 <body>
-<header class="yw"><div class="ybas"><div class="bs1"><h1>Konular</h1><p class="ar">مُرَاجَعَةُ الْقَوَاعِدِ</p></div><p>Kitap sırasıyla. Yeni konular eklenir.</p></div></header>
+<header class="yw"><div class="ybas"><div class="bs1"><h1>Konular</h1><p class="ar">مُرَاجَعَةُ الْقَوَاعِدِ</p></div><p>Konu anlatımları, kitap sırasıyla.</p></div></header>
 <main class="yw" id="list"></main>
 <footer class="yw"><div class="yalt">Kaynak: Silsiletü'l-Lisân.</div></footer>
 <script>
 {
-/* Yeni konu eklemek için bu listeye bir satır ekle. Sıra KİTAP SIRASIDIR: kitap ve sayfa numarasına göre dizilir. ek: konunun sonraki kitaplarda geçtiği yer. */
 const VIDEO = [[1, 31, "Munfasıl zamirler", "../kelime/kitap1/ders01/#konu-k1-s031", 3], [1, 34, "Müfred ism-i işaret: هَذَا ve هَذِهِ", "../kelime/kitap1/ders01/#konu-k1-s034", 2], [1, 41, "Nisbe: ülke, dil ve milliyet", "../kelime/kitap1/ders02/#konu-k1-s041", 3], [1, 44, "İyelik zamirleri: ـِي، ـكَ، ـكِ", "../kelime/kitap1/ders02/#konu-k1-s044", 4], [1, 62, "Mâzi fiil çekimi (beş zamir)", "../kelime/kitap1/ders04/#konu-k1-s062", 5], [1, 69, "Soru edatları", "../kelime/kitap1/ders05/#konu-k1-s069", 6], [1, 93, "Muzâri fiil çekimi (beş zamir)", "../kelime/kitap1/ders07/#konu-k1-s093", 5], [1, 105, "Açık tâ ve kapalı tâ (ت، ة)", "../kelime/kitap1/ders08/#konu-k1-s105", 3], [1, 113, "Şedde", "../kelime/kitap1/ders09/#konu-k1-s113", 3], [1, 123, "İsme bitişen zamirler (beş zamir)", "../kelime/kitap1/ders10/#konu-k1-s123", 4], [1, 134, "Saati söyleme", "../kelime/kitap1/ders11/#konu-k1-s134", 4], [1, 148, "İsm-i tafdîl", "../kelime/kitap1/ders12/#konu-k1-s148", 3], [1, 150, "Renklerde müzekker ve müennes", "../kelime/kitap1/ders12/#konu-k1-s150", 3], [2, 15, "İsm-i işaretler", "../kelime/kitap2/ders01/#konu-k2-s015", 5], [2, 25, "Gelecek zaman: سَـ ve سَوْفَ", "../kelime/kitap2/ders02/#konu-k2-s025", 3], [2, 27, "Olumsuzluk: مَا، لَمْ، لَنْ", "../kelime/kitap2/ders02/#konu-k2-s027", 3], [2, 35, "\"Bazıları, diğerleri\" kalıbı", "../kelime/kitap2/ders03/#konu-k2-s035", 2], [2, 55, "İyelik zamirlerinin tamamı", "../kelime/kitap2/ders05/#konu-k2-s055", 5], [2, 79, "Müsennâ", "../kelime/kitap2/ders07/#konu-k2-s079", 3], [2, 101, "Mâzi ve muzâri çekimi, نَحْنُ ile", "../kelime/kitap2/ders09/#konu-k2-s101", 6], [2, 122, "Şemsî ve kamerî lâm", "../kelime/kitap2/ders11/#konu-k2-s122", 3], [2, 141, "Mâzi, muzâri ve emr", "../kelime/kitap2/ders13/#konu-k2-s141", 4], [2, 156, "Sıfatın isme uyması", "../kelime/kitap2/ders14/#konu-k2-s156", 4], [3, 5, "Kelimenin çeşitleri", "../kelime/kitap3/ders01/#konu-k3-s005", 5], [3, 14, "İsm-i zât", "../kelime/kitap3/ders02/#konu-k3-s014", 4], [3, 18, "Şemsî ve kamerî lâm", "../kelime/kitap3/ders02/#konu-k3-s018", 2], [3, 24, "Mâzi, muzâri ve emr fiil", "../kelime/kitap3/ders03/#konu-k3-s024", 3], [3, 28, "Bazı fâil zamirleri", "../kelime/kitap3/ders03/#konu-k3-s028", 4], [3, 35, "Harf", "../kelime/kitap3/ders04/#konu-k3-s035", 3], [3, 44, "Cümle-i ismiyye ve cümle-i fi’liyye", "../kelime/kitap3/ders05/#konu-k3-s044", 4], [3, 50, "Atıf harfi vâv", "../kelime/kitap3/ders05/#konu-k3-s050", 2], [3, 60, "Müzekker ve müennes isim", "../kelime/kitap3/ders06/#konu-k3-s060", 3], [3, 63, "Müennes için fiil", "../kelime/kitap3/ders06/#konu-k3-s063", 3], [3, 67, "Açık tâ ve kapalı tâ", "../kelime/kitap3/ders06/#konu-k3-s067", 3], [3, 72, "Müsennâ", "../kelime/kitap3/ders07/#konu-k3-s072", 3], [3, 73, "Cemi’ müzekker sâlim ve cemi’ müennes sâlim", "../kelime/kitap3/ders07/#konu-k3-s073", 3], [3, 76, "Cemi’ teksîr", "../kelime/kitap3/ders07/#konu-k3-s076", 3], [3, 83, "İsmin alametleri", "../kelime/kitap3/ders08/#konu-k3-s083", 3], [3, 87, "Nekra ve marife", "../kelime/kitap3/ders08/#konu-k3-s087", 3], [3, 93, "Mübtedâ ve haber", "../kelime/kitap3/ders09/#konu-k3-s093", 3], [3, 97, "Mübtedâ ile haberin uyumu", "../kelime/kitap3/ders09/#konu-k3-s097", 3], [3, 104, "Fâil", "../kelime/kitap3/ders10/#konu-k3-s104", 2], [3, 110, "Sayının temyizi", "../kelime/kitap3/ders10/#konu-k3-s110", 4], [4, 7, "Mâzi fiilde fâil muttasıl zamirler", "../kelime/kitap4/ders01/#konu-k4-s007", 3], [4, 17, "Munfasıl zamirin mübtedâ olması", "../kelime/kitap4/ders02/#konu-k4-s017", 4], [4, 21, "Şedde", "../kelime/kitap4/ders02/#konu-k4-s021", 2], [4, 27, "İsm-i işaretin mübtedâ olması", "../kelime/kitap4/ders03/#konu-k4-s027", 4], [4, 32, "İsm-i işaretlerin yazılışı", "../kelime/kitap4/ders03/#konu-k4-s032", 2], [4, 38, "Harf-i cerler ve mecrûr isim", "../kelime/kitap4/ders04/#konu-k4-s038", 3], [4, 43, "لِـ harfinin ال takılı isme gelmesi", "../kelime/kitap4/ders04/#konu-k4-s043", 2], [4, 49, "Mef’ûlün bih", "../kelime/kitap4/ders05/#konu-k4-s049", 3], [4, 50, "Lâzım ve müteaddî fiil", "../kelime/kitap4/ders05/#konu-k4-s050", 3], [4, 53, "Mef’ûlün bihin muttasıl zamir olması", "../kelime/kitap4/ders05/#konu-k4-s053", 3], [4, 68, "Soru edatları", "../kelime/kitap4/ders06/#konu-k4-s068", 4], [4, 75, "Mecrûr isim hakkında soru sorma", "../kelime/kitap4/ders06/#konu-k4-s075", 3], [4, 83, "Fâilin müstetir zamir olması", "../kelime/kitap4/ders07/#konu-k4-s083", 4], [4, 94, "Mübtedâ ve haberin sıfatı", "../kelime/kitap4/ders08/#konu-k4-s094", 4], [4, 107, "Muzâfun ileyh", "../kelime/kitap4/ders09/#konu-k4-s107", 4], [4, 119, "İsm-i mevsûl", "../kelime/kitap4/ders10/#konu-k4-s119", 4], [4, 125, "Hemze-i vasl ve hemze-i kat’", "../kelime/kitap4/ders10/#konu-k4-s125", 3]];   /* konu anlatım videoları: kur.py yazar */
-const KONULAR = [
-  {
-    kitap: 1, sayfa: 31, ek: ['4. kitap s.17'],
-    yol: 'munfasil-zamirler/',
-    baslik: 'Munfasıl zamirler',
-    ar: 'الضَّمَائِرُ الْمُنْفَصِلَةُ: مُتَكَلِّمٌ، مُخَاطَبٌ، غَائِبٌ',
-    ozet: 'Mütekellim, muhatab ve gâib munfasıl zamirler, anlamları, kelimeye uygun zamir; başta gelince mübtedâ olması.',
-    kapak: 'munfasil-zamirler/ders_kapak.png',
-    video: 'video yakında', etkinlik: '5 etkinlik'
-  },
-  {
-    kitap: 1, sayfa: 34, ek: ['2. kitap s.14', '4. kitap s.25'],
-    yol: 'isaret-isimleri/',
-    baslik: 'İsm-i işaretler',
-    ar: 'أَسْمَاءُ الْإِشَارَةِ: قَرِيبٌ، بَعِيدٌ',
-    ozet: 'Yakın ve uzak ism-i işaretler, anlamları, gösterdiği isme uyumu; başta gelince mübtedâ olması ve yazılışı.',
-    kapak: 'isaret-isimleri/ders_kapak.png',
-    video: 'video yakında', etkinlik: '7 etkinlik'
-  },
-  {
-    kitap: 3, sayfa: 5, ek: ['4. kitap s.4'],
-    yol: 'kelime-cesitleri/',
-    baslik: 'Kelimenin çeşitleri ve alametleri',
-    ar: 'الْكَلِمَةُ: فِعْلٌ، اسْمٌ، حَرْفٌ',
-    ozet: 'Kelime üçe ayrılır: fiil, isim, harf. İsmin ve fiilin alametleri; harfin tanımı.',
-    kapak: 'kelime-cesitleri/ders_kapak.png',
-    video: 'video yakında', etkinlik: '6 etkinlik'
-  },
-  {
-    kitap: 3, sayfa: 44, ek: ['4. kitap s.17'],
-    yol: 'cumle-cesitleri/',
-    baslik: 'Cümle çeşitleri: cümle-i ismiyye ve cümle-i fi’liyye',
-    ar: 'الْجُمْلَةُ: اسْمِيَّةٌ، فِعْلِيَّةٌ',
-    ozet: 'İsimle başlayan cümle: mübtedâ + haber. Fiille başlayan cümle: fiil + fâil. Zammeyle merfû olmaları ve mübtedâ ile haberin uyumu.',
-    kapak: 'cumle-cesitleri/ders_kapak.png',
-    video: 'video yakında', etkinlik: '7 etkinlik'
-  },
-  {
-    kitap: 4, sayfa: 8,
-    yol: 'mazi-muttasil-zamirler/',
-    baslik: 'Mâzi fiilde muttasıl zamirler',
-    ar: 'الضَّمِيرُ المُتَّصِلُ: الفَاعِلُ وَالمَفْعُولُ بِهِ',
-    ozet: 'Fâil ve mef\'ûlün bih muttasıl zamirler. Tablodan satır–sütun bulup fiile ekleme.',
-    kapak: 'mazi-muttasil-zamirler/ders_kapak.png',
-    video: '1 dk video', etkinlik: '6 etkinlik'
-  }
-].sort((a, b) => a.kitap - b.kitap || a.sayfa - b.sayfa);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('list').innerHTML = [...new Set([...KONULAR.map(k => k.kitap), ...VIDEO.map(w => w[0])])].sort().map(n => `<section data-kitap="${n}"><h2 class="ara">${n}. kitap</h2><div class="lst">${VIDEO.filter(w => w[0] === n).map(w =>
-  `<a class="str" href="${esc(w[3])}"><span class="or"><b>${esc(w[2])}</b><small>${w[0]}. kitap s.${w[1]} · konu anlatımı, ${w[4]} dk</small></span></a>`).join('')}${KONULAR.filter(k => k.kitap === n).map(k =>
-  `<a class="str" href="${esc(k.yol)}"><span class="or"><b>${esc(k.baslik)}</b><small>${esc(k.etkinlik)} · ${esc(k.video)}</small><span class="kitler">${[`${k.kitap}. kitap s.${k.sayfa}`, ...(k.ek || [])].map(s => `<span class="kit k${s[0]}">${esc(s)}</span>`).join('')}</span></span></a>`).join('')}</div></section>`).join('');
+document.getElementById('list').innerHTML = [...new Set(VIDEO.map(w => w[0]))].sort().map(n => `<section data-kitap="${n}"><h2 class="ara">${n}. kitap</h2><div class="lst">${VIDEO.filter(w => w[0] === n).map(w =>
+  `<a class="str" href="${esc(w[3])}"><span class="or"><b>${esc(w[2])}</b><small>${w[0]}. kitap s.${w[1]} · ${w[4]} dk</small></span></a>`).join('')}</div></section>`).join('');
 }
 </script>
 <nav class="altm" aria-label="Menü"><div><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Ana sayfa</a><a href="../kitaplar/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11"/></svg>Kitaplar</a><a href="../konular/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM12 16v4M8 20h8M10.5 8.2v4.6l4-2.3z"/></svg>Konular</a><a href="../ilerlemem/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>İlerlemem</a></div></nav>

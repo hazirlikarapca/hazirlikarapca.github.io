@@ -26,5 +26,5 @@
 .vyan{margin:0;font-size:13.5px;color:var(--mute)}@media(min-width:700px){.vyan{display:none}}
 /* sitenin genel .ar kuralı kalındır; anlatım tahtası kendi kalınlığını kullanır */
 .ka-st .ar,.ka-alt .ar{font-weight:400;text-align:inherit;max-width:none}.ka-st .ka-e.ar{font-weight:500}.ka-st .cv .ar{font-weight:700}
-@media(max-width:560px){.vsat .ar{display:none}.vlar.gk{padding-inline:10px}.voyn{border-radius:8px}}
-@media(orientation:landscape) and (max-height:520px){.vid-oy #bas,.vid-oy .vlar h3,.vid-oy .vsat[aria-expanded=true]{display:none}.vkutu .voyn{width:min(100%,calc((100dvh - 8px)*16/9));margin:0 auto}}
+@media(max-width:560px){.vsat .ar{display:none}.voyn{border-radius:8px}}
+@media(orientation:landscape) and (max-height:520px){.vid-oy #bas,.vid-oy .vsat[aria-expanded=true]{display:none}.vkutu .voyn{width:min(100%,calc((100dvh - 8px)*16/9));margin:0 auto}}

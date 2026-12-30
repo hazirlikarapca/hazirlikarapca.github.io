@@ -101,3 +101,7 @@ body{color:var(--ink);font:600 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:c
 .pe{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:center;padding:11px 14px;border-top:2px solid #edf1f6}.yw a.pe:hover{background:var(--krbg)}
 .pe b{font-weight:800;font-size:15.5px}.pe em{font-style:normal;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}.pe small{color:var(--mute);font-size:13px;grid-column:1/-1}
 .sut{grid-column:1/-1;display:flex;align-items:flex-end;gap:4px;height:34px;border-bottom:2px solid #e2e8f0}.sut i{flex:0 1 16px;min-width:4px;min-height:3px;border-radius:4px 4px 0 0;background:var(--pr)}
+/* ana sayfa: kaldığın yer (Ö, 2026-12-30) */
+.kal{display:grid;grid-template-columns:minmax(104px,34%) 1fr;gap:16px;align-items:center;padding:14px;border:2px solid var(--kr);border-radius:18px;background:var(--krbg);color:var(--ink);text-decoration:none}
+.kal img{display:block;width:100%;height:auto}.kal .or{display:grid;gap:3px;min-width:0}.kal small{font-size:14px;font-weight:800;color:var(--kr)}.kal b{font:700 32px/1.05 Caveat,cursive}.kal .or>span{font-size:15px;color:var(--mute)}
+.kal em{justify-self:start;margin-top:10px;padding:11px 22px;border-radius:12px;background:var(--kr);color:#fff;font-style:normal;font-weight:800}

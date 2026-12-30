@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="uye.js?v=a9136531"></script>
 <link rel="stylesheet" href="ortak.css?v=528081e9">
-<link rel="stylesheet" href="yeni.css?v=19c1fd66">
+<link rel="stylesheet" href="yeni.css?v=742ea590">
 <link rel="stylesheet" href="menu.css?v=c959cfbe">
 </head>
 <body>
@@ -28,13 +28,17 @@
 <footer class="yw"><div class="yalt">Kitap serimiz: Silsiletü'l-Lisân.</div></footer>
 <script src="ilerleme.js?v=821168c4"></script>
 <script>
+const DERS = [["kelime/kitap1/ders00/", 1, 0, "İlk adım: Harfler", []], ["kelime/kitap1/ders01/", 1, 1, "Tanışma", ["k1-s031", "k1-s034"]], ["kelime/kitap1/ders02/", 1, 2, "Ülkeler ve diller", ["k1-s041", "k1-s044"]], ["kelime/kitap1/ders03/", 1, 3, "Yolculuk", []], ["kelime/kitap1/ders04/", 1, 4, "Ulaşım ve yönler", ["k1-s062"]], ["kelime/kitap1/ders05/", 1, 5, "İş, meslekler", ["k1-s069"]], ["kelime/kitap1/ders06/", 1, 6, "İletişim", []], ["kelime/kitap1/ders07/", 1, 7, "Aile", ["k1-s093"]], ["kelime/kitap1/ders08/", 1, 8, "Günlük etkinlikler", ["k1-s105"]], ["kelime/kitap1/ders09/", 1, 9, "Giysiler", ["k1-s113"]], ["kelime/kitap1/ders10/", 1, 10, "Yiyecek ve öğünler", ["k1-s123"]], ["kelime/kitap1/ders11/", 1, 11, "Zaman", ["k1-s134"]], ["kelime/kitap1/ders12/", 1, 12, "Sıfatlar (nitelikler)", ["k1-s148", "k1-s150"]], ["kelime/kitap1/ders13/", 1, 13, "Ev", []], ["kelime/kitap2/ders01/", 2, 1, "Alışveriş", ["k2-s015"]], ["kelime/kitap2/ders02/", 2, 2, "Gelecek", ["k2-s025", "k2-s027"]], ["kelime/kitap2/ders03/", 2, 3, "Yılın bölümleri", ["k2-s035"]], ["kelime/kitap2/ders04/", 2, 4, "Kilo ve boy", []], ["kelime/kitap2/ders05/", 2, 5, "Kır ve şehir", ["k2-s055"]], ["kelime/kitap2/ders06/", 2, 6, "Duygular", []], ["kelime/kitap2/ders07/", 2, 7, "Duyular", ["k2-s079"]], ["kelime/kitap2/ders08/", 2, 8, "İnsan vücudu", []], ["kelime/kitap2/ders09/", 2, 9, "Hava durumu", ["k2-s101"]], ["kelime/kitap2/ders10/", 2, 10, "Hayvanlar", []], ["kelime/kitap2/ders11/", 2, 11, "Otel", ["k2-s122"]], ["kelime/kitap2/ders12/", 2, 12, "Turistik gezi", []], ["kelime/kitap2/ders13/", 2, 13, "Özel günler", ["k2-s141"]], ["kelime/kitap2/ders14/", 2, 14, "Sağlık", ["k2-s156"]], ["kelime/kitap2/ders15/", 2, 15, "Kabul etme ve karşı çıkma", []], ["kelime/kitap3/ders01/", 3, 1, "Aile hayatı", ["k3-s005"]], ["kelime/kitap3/ders02/", 3, 2, "Mobilya, ev eşyası", ["k3-s014", "k3-s018"]], ["kelime/kitap3/ders03/", 3, 3, "Tıp", ["k3-s024", "k3-s028"]], ["kelime/kitap3/ders04/", 3, 4, "Çarşılar", ["k3-s035"]], ["kelime/kitap3/ders05/", 3, 5, "Spor", ["k3-s044", "k3-s050"]], ["kelime/kitap3/ders06/", 3, 6, "Tarihî yerler", ["k3-s060", "k3-s063", "k3-s067"]], ["kelime/kitap3/ders07/", 3, 7, "Sofra", ["k3-s072", "k3-s073", "k3-s076"]], ["kelime/kitap3/ders08/", 3, 8, "Hayvanlar dünyası", ["k3-s083", "k3-s087"]], ["kelime/kitap3/ders09/", 3, 9, "Dış görünüş", ["k3-s093", "k3-s097"]], ["kelime/kitap3/ders10/", 3, 10, "Sanayi", ["k3-s104", "k3-s110"]], ["kelime/kitap4/ders01/", 4, 1, "Turizm", ["k4-s007"]], ["kelime/kitap4/ders02/", 4, 2, "Eğlence (boş vakit, hobiler)", ["k4-s017", "k4-s021"]], ["kelime/kitap4/ders03/", 4, 3, "Özel günler", ["k4-s027", "k4-s032"]], ["kelime/kitap4/ders04/", 4, 4, "Sağlık", ["k4-s038", "k4-s043"]], ["kelime/kitap4/ders05/", 4, 5, "Yiyecek ve içecek", ["k4-s049", "k4-s050", "k4-s053"]], ["kelime/kitap4/ders06/", 4, 6, "Astronomi", ["k4-s068", "k4-s075"]], ["kelime/kitap4/ders07/", 4, 7, "İletişim çağı", ["k4-s083"]], ["kelime/kitap4/ders08/", 4, 8, "Ahlak", ["k4-s094"]], ["kelime/kitap4/ders09/", 4, 9, "Ülkeler ve bölgeler", ["k4-s107"]], ["kelime/kitap4/ders10/", 4, 10, "Geçmiş ve bugün", ["k4-s119", "k4-s125"]]], KAPAK = {"1": "kapak/1.webp?v=201e8d1e", "2": "kapak/2.webp?v=dc1061e3", "3": "kapak/3.webp?v=b3eb2d99", "4": "kapak/4.webp?v=e93ba044"};
+</script>
+<script>
 {
-const ciz = () => { const s = HA.al('ha-son'), v = HA.vakti().length, t = HA.kelimeler().length;
+/* DERS: [yol, kitap, ders, ad, video kimlikleri] kitap sırasıyla. Ders bitti: ders testi yapıldı, konu anlatımları izlendi. */
 const esc = x => String(x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('son').innerHTML =
-  (s && /^kelime\/kitap\d\/ders\d\d\/$/.test(s.yol) ? `<a class="str vurgu" data-kitap="${esc(s.kitap)}" href="${s.yol}"><span class="or"><b>Kaldığın yer</b><small>${esc(s.ad)}: ${esc(s.bas)}</small></span><span class="dr">devam et</span></a>` : '') +
-  (t ? `<a class="str tkr" href="kelime/tekrar/"><span class="or"><b>Tekrar zamanı</b><small>${v ? `${v} kelimenin vakti geldi.` : 'Bugün vakti gelen kelime yok.'}</small></span><span class="dr">${v ? 'tekrar et' : ''}</span></a>` : '');
-document.getElementById('ilk').hidden = !!s; };   /* ilk kez gelen öğrenci kitap kapaklarını burada görür */
+const bitti = x => (HA.al(`kt-${x[1]}-${x[2]}`)?.best || {}).test != null && x[4].every(v => (HA.al('kv-' + v) || {}).y >= 90);
+const ciz = () => { const s = HA.al('ha-son'), i0 = s ? DERS.findIndex(x => x[0] === s.yol) : -1; let i = i0; while (i >= 0 && i < DERS.length - 1 && bitti(DERS[i])) i++;
+const x = DERS[i], yeni = i !== i0;
+document.getElementById('son').innerHTML = x ? `<a class="kal" data-kitap="${x[1]}" href="${x[0]}"><img src="${KAPAK[x[1]]}" width="600" height="780" alt=""><span class="or"><small>${yeni ? 'Sıradaki ders' : 'Kaldığın yer'}</small><b>${esc(x[3])}</b><span>${x[1]}. kitap, ${x[2]}. ders</span><em>${yeni ? 'Başla' : 'Devam et'}</em></span></a>` : '';
+document.getElementById('ilk').hidden = !!x; };   /* ilk kez gelen öğrenci kitap kapaklarını burada görür */
 ciz(); addEventListener('ha-geldi', ciz);
 }
 </script>

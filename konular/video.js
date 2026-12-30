@@ -51,7 +51,7 @@ window.KonuVideo = (() => {
   addEventListener('pagehide', () => { if (BIRAK) BIRAK(); }); document.addEventListener('visibilitychange', () => { if (document.hidden && BIRAK && O) O.durdur(); });
   /* yer: Konu bölümünün başı; sec: doğrudan açılacak video */
   function kur(yer, L, sec) {
-    kapat(); const s = mk('section', 'gk vlar'), h = mk('h3', '', 'Konu anlatımı'); s.append(h);
+    kapat(); const s = mk('section', 'vlar'); s.setAttribute('aria-label', 'Konu anlatımı');
     L.forEach(v => {
       const b = mk('button', 'str vsat'), o = mk('span', 'or'); b.type = 'button'; b.setAttribute('aria-expanded', 'false');
       const u = mk('span', 'voy'); u.setAttribute('aria-hidden', 'true'); u.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
