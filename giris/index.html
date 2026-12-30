@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giriş · Hazırlık Arapça</title>
+<meta name="description" content="Hazırlık Arapça sitesine giriş ve üyelik.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="../uye.js?v=a9136531"></script>
+<link rel="stylesheet" href="../ortak.css?v=528081e9">
+<link rel="stylesheet" href="../yeni.css?v=19c1fd66">
+<link rel="stylesheet" href="../menu.css?v=c959cfbe">
+</head>
+<body>
+<main class="yw grs"><h1>Hazırlık Arapça</h1><p id="ack">Devam etmek için giriş yap.</p>
+<form novalidate>
+<label>Kullanıcı adı<input name="kadi" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20"></label>
+<label data-kip="uye sifre" hidden>E-posta<input name="eposta" type="email" autocomplete="email" autocapitalize="none" maxlength="120"><small data-kip="uye">Şifreni unutursan bununla yenilersin.</small></label>
+<label><span id="sy">Şifre</span><span class="sfr"><input name="sifre" type="password" autocomplete="current-password" maxlength="60"><button type="button">Göster</button></span><small data-kip="uye sifre" hidden>En az 4 harf ya da rakam.</small></label>
+<label class="hat"><input type="checkbox" name="hatirla" checked>Beni hatırla</label>
+<p class="hta" role="alert"></p>
+<button class="ana">Giriş yap</button>
+</form>
+<nav aria-label="Diğer seçenekler"><button type="button" data-git="gir" hidden>Hesabım var, giriş yap</button><button type="button" data-git="uye">Hesabım yok, üye ol</button><button type="button" data-git="sifre">Şifremi unuttum</button></nav></main>
+<footer class="yw"><div class="yalt">Bilgilerin ve puanların öğretmeninin kayıt tablosunda durur. Şifren orada okunamaz.</div></footer>
+<script src="../giris.js?v=b5b69653"></script>
+</body>
+</html>

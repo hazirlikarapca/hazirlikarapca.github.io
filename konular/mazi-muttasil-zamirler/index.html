@@ -193,6 +193,7 @@ footer{position:relative;z-index:1;padding:20px 0 34px;color:var(--mute);font-si
 </style>
 <link rel="stylesheet" href="../../ortak.css">
 <script src="../../ortak.js"></script>
+<!--ek--><script src="../../uye.js?v=a9136531"></script><link rel="stylesheet" href="../../menu.css?v=c959cfbe"><!--/ek-->
 </head>
 <body>
 <header class="top"><div class="wrap hrow">
@@ -223,6 +224,7 @@ footer{position:relative;z-index:1;padding:20px 0 34px;color:var(--mute);font-si
 
 <footer><div class="wrap">Konu anlatımı: öğretmen sesi. Etkinliklerdeki Arapça okuyuşlar: yapay zekâ sesi. Fâil ekleri <b class="cf">mavi</b>, mef'ûl ekleri <b class="cm">turuncu</b>.</div></footer>
 
+<!--ek--><nav class="altm" aria-label="Menü"><div><a href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Ana sayfa</a><a href="../../kitaplar/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11"/></svg>Kitaplar</a><a href="../../konular/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM12 16v4M8 20h8M10.5 8.2v4.6l4-2.3z"/></svg>Konular</a><a href="../../ilerlemem/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>İlerlemem</a></div></nav><script src="../../ilerleme.js?v=821168c4"></script><script>{const e = () => document.body.classList.toggle("etkn", !/^#?(etkinlikler)?$/.test(location.hash)); e(); addEventListener("hashchange", e);}</script><!--/ek-->
 <script src="veri.js"></script>
 <script>
 {
@@ -348,7 +350,7 @@ function shell(name, inner, prog) {
     ${prog ? `<div class="pbar"><i style="width:${(prog[0] - 1) / prog[1] * 100}%"></i></div>` : ''}${A.done ? '' : howto(name)}<div class="box">${inner}</div>`;
 }
 function endScreen() {
-  A.done = true;
+/*ek*/HA.deneme({b: 4, m: "Mâzi fiilde muttasıl zamirler", e: A.name, a: TITLES[A.name] || A.name, y: "konular/mazi-muttasil-zamirler/#" + A.name, o: A.ok, n: A.endless ? A.answered : A.list.length});/*/ek*/  A.done = true;
   shell(A.name, `<div class="end"><svg viewBox="0 0 110 90" fill="none" stroke="#2f9e44" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M10 50 L40 78 L100 12"/></svg><b>${A.ok}/${A.list.length}</b><p>${A.list.length} sorunun ${A.ok} tanesini ilk denemede doğru yaptın.</p>
     <div class="brow"><button class="btn pri" data-again>Yeniden</button>${A.more ? `<button class="btn" data-more>${A.more}</button>` : ''}<button class="btn" data-home>Ana sayfa</button></div></div>`);
 }

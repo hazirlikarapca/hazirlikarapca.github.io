@@ -8,11 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="../uye.js?v=a9136531"></script>
 <link rel="stylesheet" href="../ortak.css?v=528081e9">
-<link rel="stylesheet" href="../yeni.css?v=9d675af7">
+<link rel="stylesheet" href="../yeni.css?v=19c1fd66">
+<link rel="stylesheet" href="../menu.css?v=c959cfbe">
 </head>
 <body>
-<header class="yw"><a class="geri" href="../">Kitaplar</a><div class="ybas"><div class="bs1"><h1>Bütün konular</h1><p class="ar">مُرَاجَعَةُ الْقَوَاعِدِ</p></div><p>Kitap sırasıyla. Yeni konular eklenir.</p></div></header>
+<header class="yw"><div class="ybas"><div class="bs1"><h1>Konular</h1><p class="ar">مُرَاجَعَةُ الْقَوَاعِدِ</p></div><p>Kitap sırasıyla. Yeni konular eklenir.</p></div></header>
 <main class="yw" id="list"></main>
 <footer class="yw"><div class="yalt">Kaynak: Silsiletü'l-Lisân.</div></footer>
 <script>
@@ -72,5 +74,6 @@ document.getElementById('list').innerHTML = [...new Set([...KONULAR.map(k => k.k
   `<a class="str" href="${esc(k.yol)}"><span class="or"><b>${esc(k.baslik)}</b><small>${esc(k.etkinlik)} · ${esc(k.video)}</small><span class="kitler">${[`${k.kitap}. kitap s.${k.sayfa}`, ...(k.ek || [])].map(s => `<span class="kit k${s[0]}">${esc(s)}</span>`).join('')}</span></span></a>`).join('')}</div></section>`).join('');
 }
 </script>
+<nav class="altm" aria-label="Menü"><div><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Ana sayfa</a><a href="../kitaplar/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11"/></svg>Kitaplar</a><a href="../konular/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM12 16v4M8 20h8M10.5 8.2v4.6l4-2.3z"/></svg>Konular</a><a href="../ilerlemem/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>İlerlemem</a></div></nav>
 </body>
 </html>

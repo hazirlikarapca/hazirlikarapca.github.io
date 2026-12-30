@@ -105,6 +105,22 @@ function isle(kok, metin, ar, kayit) {
   });
 }
 
+/* mp3'ün süresi: çerçeveler sayılır (dosyalar değişken hızlı, boyuttan hesaplanmaz) */
+function sesSure(b64) {
+  if (!b64) return 0;
+  const b = atob(b64), n = b.length, c = i => b.charCodeAt(i), BR1 = [0,32,40,48,56,64,80,96,112,128,160,192,224,256,320], BR2 = [0,8,16,24,32,40,48,56,64,80,96,112,128,144,160], HZ = [44100, 48000, 32000];
+  let i = 0, t = 0; if (b.slice(0, 3) === "ID3") i = 10 + (c(6) << 21 | c(7) << 14 | c(8) << 7 | c(9));
+  /* ilk çerçeve bilgi çerçevesiyse (Xing/Info) sayılmaz; baştaki ve sondaki boşluk (LAME) düşülür */
+  const x = b.slice(i, i + 60).search(/Xing|Info/); let ilk = x >= 0, bos = 0;
+  if (ilk) { const q = i + x + 8, f = c(i + x + 7), l = q + (f & 1 ? 4 : 0) + (f & 2 ? 4 : 0) + (f & 4 ? 100 : 0) + (f & 8 ? 4 : 0); if (/^La/i.test(b.slice(l, l + 2))) bos = (c(l + 21) << 4 | c(l + 22) >> 4) + ((c(l + 22) & 15) << 8 | c(l + 23)); }
+  while (i + 4 < n) {
+    if (c(i) !== 255 || (c(i + 1) & 224) !== 224) { i++; continue; }
+    const v = c(i + 1) >> 3 & 3, br = c(i + 2) >> 4, h = c(i + 2) >> 2 & 3; if (v === 1 || !br || br === 15 || h === 3) { i++; continue; }
+    const hz = HZ[h] / (v === 3 ? 1 : v === 2 ? 2 : 4), or = v === 3 ? 1152 : 576;
+    if (ilk) { ilk = false; t -= bos / hz; } else t += or / hz; i += Math.floor(or / 8 * (v === 3 ? BR1 : BR2)[br] * 1000 / hz) + (c(i + 2) >> 1 & 1);
+  }
+  return Math.max(0, t);
+}
 window.KonuOynatici = function (yer, konu, secenek = {}) {
   if (!cssVar) { const s = document.createElement("style"); s.textContent = CSS; document.head.append(s); cssVar = true; }
   tohum = 7;
@@ -149,7 +165,11 @@ window.KonuOynatici = function (yer, konu, secenek = {}) {
   const A = konu.adimlar, ses = new Audio(), url = {};
   ses.preload = "auto";
   const sesUrl = k => { if (url[k]) return url[k]; const v = konu.sesler[k]; if (!v) return ""; const b = atob(v), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return (url[k] = URL.createObjectURL(new Blob([u], { type: "audio/mpeg" }))); };
-  let adim = 0, parca = 0, oynuyor = false, bekle = null;
+  let adim = 0, parca = 0, oynuyor = false, bekle = null, ofs = 0;   /* ofs: parçanın içinde başlanacak saniye */
+  /* zaman çizgisi: her parçanın başlangıcı ve süresi (ses + ara) */
+  const araSn = p => (p.ara || (p.cap ? 120 : p.t === "ar" ? 550 : 400)) / 1000;
+  const Z = []; let TOPLAM = 0; A.forEach((a, i) => a.p.forEach((p, j) => { const s = sesSure(konu.sesler[p.f]), u = s + araSn(p); Z.push({ i, j, b: TOPLAM, s, u }); TOPLAM += u; }));
+  const simdi = () => { if (adim >= A.length) return TOPLAM; const z = Z.find(x => x.i === adim && x.j === parca); return z.b + (ses.getAttribute("src") && ses.currentTime > 0 ? Math.min(ses.currentTime, z.s) : ofs); };
   const bildir = () => secenek.durum && secenek.durum({ adim, parca, oynuyor, ad: (A[adim] || A[A.length - 1]).ad, bitti: adim >= A.length });
   const sondur = () => st.querySelectorAll(".isik").forEach(e => e.classList.remove("isik"));
   function uygula(p, hizli) {
@@ -158,8 +178,8 @@ window.KonuOynatici = function (yer, konu, secenek = {}) {
     coz(p.off).forEach(e => e.classList.remove("on")); coz(p.on).forEach(e => e.classList.add("on"));
     if (!hizli) coz(p.isik).forEach(e => e.classList.add("isik"));
   }
-  function git(k, pk = 0) {
-    clearTimeout(bekle); ses.pause(); st.classList.add("ka-hiz");
+  function git(k, pk = 0, of = 0) {
+    clearTimeout(bekle); ses.onended = ses.onerror = null; ses.pause(); ofs = of; st.classList.add("ka-hiz");
     st.querySelectorAll(".on,.isik").forEach(e => e.classList.remove("on", "isik"));
     for (let i = 0; i <= k && i < A.length; i++) A[i].p.forEach((p, j) => { if (i < k || j < pk) uygula(p, true); });
     if (k === 0 && pk === 0) SAYFA[konu.sayfalar[0].id].classList.add("on");
@@ -169,8 +189,9 @@ window.KonuOynatici = function (yer, konu, secenek = {}) {
     if (!oynuyor) return;
     if (adim >= A.length) { oynuyor = false; bildir(); return; }
     const p = A[adim].p[parca]; uygula(p); altyazi(p); bildir();
-    const sonra = () => { ses.onended = ses.onerror = null; bekle = setTimeout(() => { parca++; if (parca >= A[adim].p.length) { adim++; parca = 0; } calis(); }, p.ara || (p.cap ? 120 : p.t === "ar" ? 550 : 400)); };
+    const sonra = () => { ses.onended = ses.onerror = null; bekle = setTimeout(() => { parca++; if (parca >= A[adim].p.length) { adim++; parca = 0; } calis(); }, araSn(p) * 1000); };
     ses.onended = sonra; ses.onerror = sonra; ses.src = sesUrl(p.f);
+    if (ofs > .15) { const of = ofs, src = ses.src; const kur = () => { if (ses.src === src) ses.currentTime = of; }; ses.addEventListener("loadedmetadata", kur, { once: true }); } ofs = 0;
     ses.play().catch(e => { if (e.name === "NotAllowedError") { oynuyor = false; bildir(); } });
   }
   function oynat() {
@@ -179,10 +200,16 @@ window.KonuOynatici = function (yer, konu, secenek = {}) {
     oynuyor = !oynuyor; bildir();
     if (oynuyor) { if (ses.getAttribute("src") && !ses.ended && ses.currentTime > 0) ses.play(); else calis(); } else { ses.pause(); clearTimeout(bekle); }
   }
+  /* saniyeye git: o anın tahtası çizilir; oynuyorsa oradan sürer */
+  function gitSn(sn) {
+    sn = Math.max(0, Math.min(TOPLAM - .05, sn)); perde.style.display = "none";
+    const z = Z.filter(x => x.b <= sn).pop(), of = Math.min(sn - z.b, Math.max(0, z.s - .05)); git(z.i, z.j, of);
+    if (!oynuyor) { const p = A[z.i].p[z.j]; uygula(p, true); altyazi(p); }
+  }
   perde.onclick = oynat; cer.addEventListener("click", e => { if (e.target.closest(".ka-perde")) return; oynat(); });
   SAYFA[konu.sayfalar[0].id].classList.add("on"); bildir();
   return {
-    oynat, hazir, durdur() { if (oynuyor) oynat(); },
+    oynat, hazir, sure: TOPLAM, simdi, gitSn, bolumler: A.map((a, i) => Z.find(z => z.i === i).b), durdur() { if (oynuyor) oynat(); },
     git(k) { perde.style.display = "none"; oynuyor = true; git(k); },
     geri() { perde.style.display = "none"; git(Math.max(0, adim - (parca > 1 ? 0 : 1))); },
     ileri() { perde.style.display = "none"; git(Math.min(A.length - 1, adim + 1)); },

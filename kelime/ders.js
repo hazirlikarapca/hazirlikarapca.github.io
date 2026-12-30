@@ -244,6 +244,7 @@ function endScreen() {
   const n = A.total || A.list.length;
   const once = P.best[A.name] ? +String(P.best[A.name]).split('/')[0] : -1;
   if (!TKR && A.ok >= once) P.best[A.name] = A.ok + '/' + n;
+  HA.deneme(TKR ? {b: 0, m: 'Tekrar zamanı', e: 'tekrar', a: 'Karışık tekrar', y: 'kelime/tekrar/', o: A.ok, n} : {b: V.kitap, d: V.ders, m: V.baslik, e: A.name, a: TITLE(A.name), y: `kelime/kitap${V.kitap}/ders${String(V.ders).padStart(2, '0')}/#${A.name}`, o: A.ok, n});
   kaydet();
   const s = !TKR && A.name !== 'gk' && siradaki(A.name);
   shell(`<div class="end"><svg viewBox="0 0 110 90" fill="none" stroke="#2f9e44" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M10 50 L40 78 L100 12"/></svg><b>${A.ok}/${n}</b>
