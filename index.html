@@ -2,9 +2,18 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f1f4f8">
+<link rel="manifest" href="uygulama.webmanifest">
+<link rel="icon" href="simge/192.png">
+<link rel="apple-touch-icon" href="simge/180.png">
+<meta name="apple-mobile-web-app-title" content="Hazırlık">
 <title>Hazırlık Arapça · Konu ve kelime tekrarı</title>
 <meta name="description" content="Arapça hazırlık sınıfı için konu ve kelime tekrarı: kitabını ve dersini seç, kelimeleri ve konuyu çalış.">
+<meta property="og:title" content="Hazırlık Arapça · Konu ve kelime tekrarı">
+<meta property="og:description" content="Arapça hazırlık sınıfı için konu ve kelime tekrarı: kitabını ve dersini seç, kelimeleri ve konuyu çalış.">
+<meta property="og:image" content="https://hazirlikarapca.github.io/simge/paylas.jpg">
+<meta property="og:locale" content="tr_TR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
@@ -36,19 +45,21 @@
   setTimeout(function () { if (document.readyState === 'loading' && bos()) uyar(); }, 20000);
 })();
 </script>
-<script src="ayar.js?v=b839b638"></script>
+<script src="ayar.js?v=c234c5ee"></script>
 <script src="uye.js?v=b8dca90b"></script>
-<link rel="stylesheet" href="ortak.css?v=528081e9">
-<link rel="stylesheet" href="yeni.css?v=e3099577">
+<link rel="stylesheet" href="ortak.css?v=ca7a064c">
+<link rel="stylesheet" href="yeni.css?v=9e5c3595">
 <link rel="stylesheet" href="menu.css?v=9740d045">
+<link rel="stylesheet" href="mobil.css?v=a88d95ec">
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body class="mn">
 <header class="yw"><div class="ybas"><div class="bs1"><h1 class="ely">Hazırlık Arapça</h1><p class="ar">مُرَاجَعَةُ الدُّرُوسِ</p></div></div></header>
 <main class="yw">
 <div id="son"></div>
-<script src="ilerleme.js?v=abc6e898"></script>
-<script src="yol-veri.js?v=07f3a814"></script>
-<script src="yol.js?v=d4e49651"></script>
+<script src="ilerleme.js?v=0c27b74e"></script>
+<script src="yol-veri.js?v=3afc35b5"></script>
+<script src="yol.js?v=eadf570a"></script>
 <script>
 (() => {
 /* ders yolu kartı (Ö, 2026-12-31): 'Kaldığın yer' satırının yerinde, sıradaki adım */
@@ -64,14 +75,14 @@ ciz(); document.addEventListener('DOMContentLoaded', cizgi); addEventListener('h
 </script>
 <h2 class="ara">Kitabını seç</h2>
 <div class="kpk">
-<a data-kitap="1" href="kelime/kitap1/" aria-label="1. kitap: Arapçaya giriş 1"><img src="kapak/1.webp?v=201e8d1e" width="600" height="780" alt="" loading="lazy"><span><b>1. kitap</b><em>13 ders</em></span></a>
-<a data-kitap="2" href="kelime/kitap2/" aria-label="2. kitap: Arapçaya giriş 2"><img src="kapak/2.webp?v=dc1061e3" width="600" height="780" alt="" loading="lazy"><span><b>2. kitap</b><em>15 ders</em></span></a>
-<a data-kitap="3" href="kelime/kitap3/" aria-label="3. kitap: Başlangıç 1"><img src="kapak/3.webp?v=b3eb2d99" width="600" height="780" alt="" loading="lazy"><span><b>3. kitap</b><em>10 ders</em></span></a>
-<a data-kitap="4" href="kelime/kitap4/" aria-label="4. kitap: Başlangıç 2"><img src="kapak/4.webp?v=e93ba044" width="600" height="780" alt="" loading="lazy"><span><b>4. kitap</b><em>10 ders</em></span></a>
-<a data-kitap="5" href="kelime/kitap5/" aria-label="5. kitap: Orta 1, birinci bölüm"><img src="kapak/5.webp?v=b0ce0ef8" width="600" height="780" alt="" loading="lazy"><span><b>5. kitap</b><em>3 ders</em></span></a>
-<div class="yakin" data-kitap="6"><img src="kapak/6.webp?v=c33fb96a" width="600" height="780" alt="" loading="lazy"><span><b>6. kitap</b>Yakında</span></div>
-<div class="yakin" data-kitap="7"><img src="kapak/7.webp?v=3fb3f636" width="600" height="780" alt="" loading="lazy"><span><b>7. kitap</b>Yakında</span></div>
-<div class="yakin" data-kitap="8"><img src="kapak/8.webp?v=c1b33831" width="600" height="780" alt="" loading="lazy"><span><b>8. kitap</b>Yakında</span></div>
+<a data-kitap="1" href="kelime/kitap1/" aria-label="1. kitap: Arapçaya giriş 1"><img src="kapak/1.webp?v=201e8d1e" srcset="kapak/orta/1.webp?v=5c3dd059 400w, kapak/1.webp?v=201e8d1e 600w" sizes="(max-width:700px) 45vw, 200px" width="600" height="780" alt="" loading="lazy"><span><b>1. kitap</b><em>13 ders</em></span></a>
+<a data-kitap="2" href="kelime/kitap2/" aria-label="2. kitap: Arapçaya giriş 2"><img src="kapak/2.webp?v=dc1061e3" srcset="kapak/orta/2.webp?v=505cd639 400w, kapak/2.webp?v=dc1061e3 600w" sizes="(max-width:700px) 45vw, 200px" width="600" height="780" alt="" loading="lazy"><span><b>2. kitap</b><em>15 ders</em></span></a>
+<a data-kitap="3" href="kelime/kitap3/" aria-label="3. kitap: Başlangıç 1"><img src="kapak/3.webp?v=b3eb2d99" srcset="kapak/orta/3.webp?v=2db0a9eb 400w, kapak/3.webp?v=b3eb2d99 600w" sizes="(max-width:700px) 45vw, 200px" width="600" height="780" alt="" loading="lazy"><span><b>3. kitap</b><em>10 ders</em></span></a>
+<a data-kitap="4" href="kelime/kitap4/" aria-label="4. kitap: Başlangıç 2"><img src="kapak/4.webp?v=e93ba044" srcset="kapak/orta/4.webp?v=4abb3ce2 400w, kapak/4.webp?v=e93ba044 600w" sizes="(max-width:700px) 45vw, 200px" width="600" height="780" alt="" loading="lazy"><span><b>4. kitap</b><em>10 ders</em></span></a>
+<a data-kitap="5" href="kelime/kitap5/" aria-label="5. kitap: Orta 1, birinci bölüm"><img src="kapak/5.webp?v=b0ce0ef8" srcset="kapak/orta/5.webp?v=3dc5605f 400w, kapak/5.webp?v=b0ce0ef8 600w" sizes="(max-width:700px) 45vw, 200px" width="600" height="780" alt="" loading="lazy"><span><b>5. kitap</b><em>3 ders</em></span></a>
+<div class="yakin" data-kitap="6"><img src="kapak/6.webp?v=c33fb96a" srcset="kapak/orta/6.webp?v=15ae0e14 400w, kapak/6.webp?v=c33fb96a 600w" sizes="(max-width:700px) 45vw, 200px" width="600" height="780" alt="" loading="lazy"><span><b>6. kitap</b>Yakında</span></div>
+<div class="yakin" data-kitap="7"><img src="kapak/7.webp?v=3fb3f636" srcset="kapak/orta/7.webp?v=024f66bf 400w, kapak/7.webp?v=3fb3f636 600w" sizes="(max-width:700px) 45vw, 200px" width="600" height="780" alt="" loading="lazy"><span><b>7. kitap</b>Yakında</span></div>
+<div class="yakin" data-kitap="8"><img src="kapak/8.webp?v=c1b33831" srcset="kapak/orta/8.webp?v=9059d555 400w, kapak/8.webp?v=c1b33831 600w" sizes="(max-width:700px) 45vw, 200px" width="600" height="780" alt="" loading="lazy"><span><b>8. kitap</b>Yakında</span></div>
 </div>
 </main>
 <footer class="yw"><div class="yalt">Kitap serimiz: Silsiletü'l-Lisân. Kitabın altında bitirdiğin dersler ve ne kadar ilerlediğin görünür.</div></footer>

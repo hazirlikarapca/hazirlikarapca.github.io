@@ -91,8 +91,13 @@ window.HA = (() => {
   const zorlar = P => [...new Set([...Object.keys(P.w).filter(k => P.w[k].z), ...P.zor])];
   /* dersin alıştırmaları: et ders.js'te yazılır; ders yeni düzende hiç açılmadıysa çoğu derste bulunanlar sayılır. Kaldırılanlar sayılmaz. */
   const alistirma = P => (P.et && P.et.length ? P.et : ['kart', 'anlam', 'harf', 'esles', 'bosluk', 'sirala', 'test']).filter(k => k !== 'cemi' && k !== 'muennes');
+  /* yapıldı mı: ders testi, soruların yarısı doğruysa geçilir (Ö, 2026-12-31). Barajdan önce yolda geçilmiş test geçilmiş kalır. */
+  const baraj = n => Math.ceil(n / 2), puan = s => { const [o, n] = String(s).split('/'); return [+o, +n]; };
+  const gecti = (P, k) => { const s = (P.best || {})[k]; if (s == null) return false; if (k !== 'test' || (P.yl || {}).test || P.yb) return true; const [o, n] = puan(s); return o >= baraj(n); };
+  /* geçilemeyen testin çembere giren payı */
+  const eksik = (P, k) => { const s = (P.best || {})[k]; if (s == null) return 0; const [o, n] = puan(s); return n ? o / n : 0; };
   /* yüzdesi: biten tam, yarıda kalan yapıldığı kadar sayılır. %100 yalnız hepsi bitince görünür. */
-  const yapilan = P => { if (!P) return 0; const E = alistirma(P), t = E.reduce((t, k) => { const y = (P.sur || {})[k]; return t + ((P.best || {})[k] != null || y && y.tur ? 1 : y && y.s ? y.s[0] / y.s[1] : y && y.q.length ? y.i / y.q.length : 0); }, 0);
+  const yapilan = P => { if (!P) return 0; const E = alistirma(P), t = E.reduce((t, k) => { const y = (P.sur || {})[k]; return t + (gecti(P, k) || y && y.tur ? 1 : y && y.s ? y.s[0] / y.s[1] : y && y.q.length ? y.i / y.q.length : eksik(P, k)); }, 0);
     return Math.floor(t / E.length * 100 + 1e-9); };
   const ogrenilen = P => Object.values(P.w).filter(w => w.d >= 2).length;
   function dersler() {
@@ -110,5 +115,5 @@ window.HA = (() => {
     /* tarayıcı yer açarken ilerlemeyi silmesin (Firefox soru sorduğu için orada istenmez) */
     try { if (!/Firefox/.test(navigator.userAgent)) navigator.storage?.persist?.().catch(() => {}); } catch (e) {}
   }
-  return {deneme, al, koy, ders, yaz, zor, zorlar, tasi: KAYIT.tasi, cevir: KAYIT.cevir, bir: KAYIT.bir, ayni: KAYIT.ayni, kelime, ogrenilen, yapilan, alistirma, dersler, kelimeler, vakti, bugun};
+  return {gecti, eksik, baraj, deneme, al, koy, ders, yaz, zor, zorlar, tasi: KAYIT.tasi, cevir: KAYIT.cevir, bir: KAYIT.bir, ayni: KAYIT.ayni, kelime, ogrenilen, yapilan, alistirma, dersler, kelimeler, vakti, bugun};
 })();

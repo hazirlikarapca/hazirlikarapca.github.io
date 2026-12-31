@@ -142,7 +142,7 @@ const IKON = {
   konu: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="26" rx="4" fill="var(--kagit)" stroke="var(--ink)" stroke-width="2.4"/><path d="M14 17h20M14 24h12" stroke="var(--kr)" stroke-width="3.4" stroke-linecap="round"/><path d="M24 34v5M15 42l9-4 9 4" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/></svg>'
 };
 function giris() {
-  bas('../', V.kitap + '. kitap', V.baslik, V.ar);
+  bas(...nereden('ders').slice(0, 2), V.baslik, V.ar);
   const og = ogrenilen(), n = K.length;
   $('#ana').innerHTML = `<p class="nrd"><b>${DNO}</b> <span class="kit k${V.kitap}">${KT}${esc(V.sayfa)}</span></p>
     <div class="kpl">
@@ -155,9 +155,23 @@ function giris() {
     ${DR.once || DR.sonra ? `<nav class="yan" aria-label="Öbür dersler">${DR.once ? `<a href="${DR.once.yol}"><small>Önceki ders</small>${esc(DR.once.ad)}</a>` : ''}${DR.sonra ? `<a class="sg" href="${DR.sonra.yol}"><small>Sonraki ders</small>${esc(DR.sonra.ad)}</a>` : ''}</nav>` : ''}`;
 }
 /* ========== 1. KELİMELER: defter (Ö, 2026-12-30). Türkçesi solda, Arapçası sağda; bir taraf gizlenebilir. Satıra dokununca ayrıntısı açılır. */
-let GIZLI = '', DERSTEN = false;   /* DERSTEN: listeye dersin girişinden gelindi, geri tuşu oraya döner */
+let GIZLI = '';
+/* Nereden gelindi (Ö, 2026-12-31): öğrenci hangi bölümden girdiyse geri düğmesi oraya çıkar, alt menüde de o bölüm açık durur.
+   k: Konu, m: Kelimeler, d: dersin girişi. Değer: ders (dersin girişinden), konular, kelime (o bölümün listesinden), ilerlemem, zorlandigim. */
+const GELAD = 'gel:' + location.pathname, GEL = YER.al(GELAD) || {}; let ONCE = null;
+const YERI = {ders: ['#ders', DNO, 0], konular: ['../../../konular/', 'Konular', 2], kelime: ['../../', 'Kelimeler', 1], ilerlemem: ['../../../ilerlemem/', 'İlerlemem', 3], zorlandigim: ['../../../zorlandigim/', 'Zorlandığım kelimeler', 3], kitap: ['../', V.kitap + '. kitap', 0]};
+const bolumu = h => h === 'ders' ? 'd' : h === 'dilbilgisi' || PKN[h] || /^konu-/.test(h) ? 'k' : 'm', liste = {k: 'konular', m: 'kelime', d: 'kitap'};
+const nereden = h => YERI[GEL[bolumu(h)]] || YERI[liste[bolumu(h)]];
+function gelis(h) {
+  const b = bolumu(h), menu = YER.al('menu'); YER.koy('menu', 0);
+  if (menu) GEL[b] = liste[b];
+  else if (ONCE === null) { const r = (/\/(konular|kelime|ilerlemem|zorlandigim)\/$/.exec(document.referrer.split(/[?#]/)[0]) || /\/kelime\/(kitap)\d\/$/.exec(document.referrer.split(/[?#]/)[0]) || [])[1]; if (r) GEL[b] = r; }
+  else if (ONCE === 'ders' && b !== 'd') GEL[b] = 'ders';
+  else if (ONCE !== 'ders' && b === 'd' && GEL.d === undefined) GEL.d = 'kitap';
+  ONCE = h; YER.koy(GELAD, GEL);
+}
 function kelimeler() {
-  $('#bas').innerHTML = `<div class="lbas"><a class="geri" href="${YOLDA ? YOLA : DERSTEN ? '#ders' : '../../'}">${esc(V.baslik)}</a></div>`;
+  $('#bas').innerHTML = `<div class="lbas"><a class="geri" href="${YOLDA ? YOLA : nereden('kelimeler')[0]}">${esc(V.baslik)}</a></div>`;
   const cift = k => k.length > 22 ? 'cft' : '';
   $('#ana').innerHTML = `<div class="gz"><button data-gz="ar"></button><button data-gz="tr"></button></div><p class="ac" id="gza"></p>
     <div class="dft" id="dft">${K.map(e => `<div class="kr" data-kr="${e.i}">
@@ -214,11 +228,11 @@ window.DERSADIM = SIRA.map(k => [k, ETK[k].t, ETK[k].d]);   /* kur.py yol-veri.j
 /* konu etkinlikleri: pk-<video kimliği>. Kelime yüzdesine (P.et) girmez. */
 const PKN = {}; (DR.vid || []).forEach(w => { if (w.n && window.PEK && PEK[w.id]) { PKN['pk-' + w.id] = PEK[w.id]; ETK['pk-' + w.id] = {t: 'Etkinlik: ' + w.ad.split(':')[0], d: w.n + ' soru'}; } });
 const PK = () => PKN[A.name];
-const siradaki = haric => SIRA.find(k => k !== haric && (P.sur[k] || P.best[k] == null));
+const siradaki = haric => SIRA.find(k => k !== haric && (P.sur[k] || !HA.gecti(P, k)));
 /* defter (Ö, 2026-12-30, 1. örnek): çember alıştırmanın yapılan kısmı, altta karışık 10 soru */
 function satir(k) {
-  const y = P.sur[k], [a, b] = y ? y.s || [y.i, y.q.length] : [0, 1], p = P.best[k] != null || y && y.tur ? 100 : Math.round(a / b * 100);
-  return `<button class="sr e" data-go="${k}">${k === 'zor' ? '<span></span>' : `<span class="cmb ${p === 100 ? 'tam' : ''}" style="--p:${p}" role="img" aria-label="Yüzde ${p}’i yapıldı"></span>`}<span>${esc(ETK[k].t)}</span><small>${k === 'zor' && !a ? ZOR().length + ' kelime' : y && (a || y.tur) ? (y.tur ? 'tekrar turu' : `${a} / ${b}`) : esc(ETK[k].d)}</small></button>`;
+  const y = P.sur[k], [a, b] = y ? y.s || [y.i, y.q.length] : [0, 1], p = HA.gecti(P, k) || y && y.tur ? 100 : Math.round((y ? a / b : HA.eksik(P, k)) * 100);
+  return `<button class="sr e" data-go="${k}">${k === 'zor' ? '<span></span>' : `<span class="cmb ${p === 100 ? 'tam' : ''}" style="--p:${p}" role="img" aria-label="Yüzde ${p}’i yapıldı"></span>`}<span>${esc(ETK[k].t)}</span><small>${k === 'zor' && !a ? ZOR().length + ' kelime' : y && (a || y.tur) ? (y.tur ? 'tekrar turu' : `${a} / ${b}`) : k === 'test' && P.best[k] ? P.best[k].replace('/', ' / ') : esc(ETK[k].d)}</small></button>`;
 }
 function alistirma() {
   $('#bas').innerHTML = `<div class="lbas"><a class="geri" href="#kelimeler">${esc(V.baslik)}</a></div>`;
@@ -308,12 +322,15 @@ function endScreen() {
   if (!TKR && A.name !== 'karma' && A.ok >= once) P.best[A.name] = A.ok + '/' + n;
   HA.deneme(TKR ? {b: 0, m: 'Tekrar zamanı', e: 'tekrar', a: 'Karışık tekrar', y: 'kelime/tekrar/', o: A.ok, n} : {b: V.kitap, d: V.ders, m: V.baslik, e: A.name, a: TITLE(A.name), y: `kelime/kitap${V.kitap}/ders${String(V.ders).padStart(2, '0')}/#${A.name}`, o: A.ok, n});
   kaydet();
-  const s = !TKR && !PK() && siradaki(A.name), yr = TKR || A.name === 'karma' || A.name === 'zor' ? '' : yolGec(A.name); TEKRAR = '';
+  const s = !TKR && !PK() && siradaki(A.name), yr = TKR || A.name === 'karma' || A.name === 'zor' || !HA.gecti(P, A.name) ? '' : yolGec(A.name); TEKRAR = '';
   const yan = [...(A.yan || [])].filter(e => e.k), bt = (c, a, t) => `<button class="btn ${c}" ${a}>${t}</button>`;
-  shell(`<div class="end"><b>${A.ok} / ${n}</b><p>${A.name === 'kart' ? 'ilk seferde bildiğin kelimeler' : 'ilk denemede doğru'}</p></div>
+  const tst = A.name === 'test', yz = n ? A.ok / n : 0, kal = tst && A.ok < HA.baraj(n);
+  shell(`<div class="end"><div class="snc ${kal || yz < .5 ? 'az' : ''}" style="--p:${Math.round(yz * 100)}"><b>${A.ok}<small> / ${n}</small></b></div>
+      <div><h1>${tst ? (kal ? 'Biraz daha çalış' : 'Testi geçtin') : yz >= .8 ? 'Çok iyi' : yz >= .5 ? 'Güzel' : 'Biraz daha çalış'}</h1><p>${kal ? `Geçmek için en az ${HA.baraj(n)} doğru gerekir.` : A.name === 'kart' ? 'ilk seferde bildiğin kelimeler' : 'ilk denemede doğru'}</p></div></div>
     ${yan.length ? `<div class="bdb"><h2 class="ara">Bir daha bak</h2><div class="dft ${PK() ? 'pky' : ''}">${yan.map(e => `<button class="sr" data-say="${esc(e.au)}"><span>${esc(e.a)}</span>${KW(e.k)}</button>`).join('')}</div></div>` : ''}
-    ${YOLDA && A.name !== 'karma' && A.name !== 'zor' ? `<div class="alt yalti"><small>${YOL.sayi(YX, P)} / ${YX.a.length} adım yapıldı</small>${YOL.cubuk(YX, P)}${yolDevam(yr)}<div class="yik"><button data-again>Yeniden</button><a href="${YOLA}">Ders yolu</a></div></div></div>` : `<div class="brow alt son">${TKR ? bt('pri', 'data-yeni', 'Yeni tur') + bt('', 'data-home', 'Ana sayfa')
+    ${YOLDA && A.name !== 'karma' && A.name !== 'zor' ? `<div class="alt yalti"><small>${YOL.sayi(YX, P)} / ${YX.a.length} adım yapıldı</small>${YOL.cubuk(YX, P)}${kal ? '<button class="ydv" data-again><b>Yeniden dene</b></button>' : yolDevam(yr)}<div class="yik"${kal ? ' style="grid-template-columns:1fr"' : ''}>${kal ? '' : '<button data-again>Yeniden</button>'}<a href="${YOLA}">Ders yolu</a></div></div></div>` : `<div class="brow alt son">${TKR ? bt('pri', 'data-yeni', 'Yeni tur') + bt('', 'data-home', 'Ana sayfa')
       : A.name === 'karma' ? bt('pri', 'data-again', '10 soru daha') + bt('', 'data-home', 'Bitir')
+      : kal ? bt('pri', 'data-again', 'Yeniden dene') + bt('', 'data-home', 'Bitir')
       : (s ? bt('pri', `data-go="${s}"`, 'Sıradaki: ' + esc(ETK[s].t)) : '') + bt(s ? '' : 'pri', 'data-again', 'Yeniden') + bt('', 'data-home', 'Bitir')}</div>`}`, false);
 }
 const cur = () => A.list[A.i];
@@ -332,7 +349,10 @@ function done(okFirst, src, delay = 300, e) {
 function sigdir() { const d = document.documentElement; if ($('#ana .opts.sk:not(.ktu) .opt.good') && d.scrollHeight > d.clientHeight) $('#ana .box').classList.add('dar'); }
 function miss() { A.first = false; A.tries++; sakla(); beep(false); }
 const nxBtn = () => `<div class="brow alt"><button class="btn pri" id="nx" hidden>${A.i + 1 < A.list.length ? (A.round ? 'Sonraki tur' : 'Sonraki soru') : 'Sonucu gör'}</button></div>`;
-const fb = (cls, html) => { const f = $('#fb'); f.className = 'fb ' + (f.classList.contains('kisa') ? 'kisa ' : '') + cls; if (!html) { f.innerHTML = ''; return; } f.innerHTML = `<div class="fbk">${html}</div>`; };
+/* bildirim büyüyünce şıklar yukarı sıçramaz, yumuşakça kayar */
+const fb = (cls, html) => { const o = $('#ana .box > .opts, #ana .box > .prc, #ana .box > .match, #ana .box > .dok'), y = o && o.getBoundingClientRect().top; fbYaz(cls, html);
+  const d = o ? y - o.getBoundingClientRect().top : 0; if (Math.abs(d) > 2 && o.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) o.animate([{transform: `translateY(${d}px)`}, {transform: 'none'}], {duration: 200, easing: 'ease-out'}); };
+const fbYaz = (cls, html) => { const f = $('#fb'); f.className = 'fb ' + (f.classList.contains('kisa') ? 'kisa ' : '') + cls; if (!html) { f.innerHTML = ''; return; } f.innerHTML = `<div class="fbk">${html}</div>`; };
 /* bildirim parçaları (KURAL §3): başlık, kelime–anlam çifti, her cümle ayrı satırda, ipucu kutusu */
 const BS = t => `<span class="bs">${t}</span>`;
 const CF = (ar, tr) => `<span class="cf">${ar}<span>“${esc(tr)}”</span></span>`;
@@ -549,7 +569,7 @@ Object.keys(PKN).forEach(n => { HOWTO[n] = PKN[n].n; });
 /* videonun altında etkinliği */
 const konuEtk = () => $$('.vsat').forEach((b, i) => { const k = 'pk-' + DR.vid[i].id; if (!PKN[k]) return; const y = P.sur[k], s = P.best[k];
   b.insertAdjacentHTML('afterend', `<button class="str vetk" data-go="${k}"><span class="cmb ${s ? 'tam' : ''}" style="--p:${s ? 100 : y && y.s ? Math.round(y.s[0] / y.s[1] * 100) : 0}"></span><span class="or"><b>Etkinlik</b><small>${y && y.s && y.s[0] ? `${y.s[0]} / ${y.s[1]} yapıldı` : s ? 'En iyi sonucun: ' + s.replace('/', ' / ') : ETK[k].d}</small></span></button>`); });
-function konu(id) { bas(YOLDA ? YOLA : '#ders', YOLDA ? 'Ders yolu' : DNO, 'Konu', V.ar); $('#ana').innerHTML = YOLDA && id ? '<div id="yvd"></div>' : ''; }
+function konu(id) { const [y, a] = YOLDA ? [YOLA, 'Ders yolu'] : nereden('dilbilgisi'); bas(y, a, 'Konu', V.ar); $('#ana').innerHTML = YOLDA && id ? '<div id="yvd"></div>' : ''; }
 
 /* ---------- başlatıcılar ve yönlendirme */
 /* önce daha az bilinen kelimeler sorulur */
@@ -579,7 +599,7 @@ const START = {
 };
 const STEP = {ders: giris, kelimeler, alistirma, ...(DR.vid ? {dilbilgisi: konu} : {})};
 /* alt menüde açık olan bölüm; menü bu dosyadan sonra geldiği için sayfa yüklenince bir kez daha */
-const menuIsaret = h => $$('.altm a').forEach((a, i) => { i === (YOLDA ? 0 : h === 'dilbilgisi' || PKN[h] ? 2 : h === 'ders' || TKR ? 0 : 1) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }) || YER.sekme();
+const menuIsaret = h => $$('.altm a').forEach((a, i) => { i === (YOLDA || TKR ? 0 : (nereden(h) === YERI.ders ? nereden('ders') : nereden(h))[2]) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }) || YER.sekme();
 document.addEventListener('DOMContentLoaded', () => { const h = location.hash.slice(1) || 'ders'; menuIsaret(/^konu-/.test(h) ? 'dilbilgisi' : h); });
 function route() {
   if (TKR) { document.body.classList.add('soru'); START.tekrar(); return; }
@@ -590,11 +610,10 @@ function route() {
   /* kelimeler öğretmenin tablosundan değişip bir etkinlik düştüyse yol orada takılmaz */
   if (YOLDA && YX.a.some(a => a[0] === ya) && (vs ? !DR.vid.some(v => v.id === vs) : !STEP[h] && !SIRA.includes(h) && !PKN[h])) { yolAtla(ya); return; }
   if (yolSor(ya)) { stopAudio(); menuIsaret(h); YER.git(true); return; }
-  const soru = !STEP[h] && !!START[h];
+  if (!YOLDA) gelis(h); const soru = !STEP[h] && !!START[h];
   stopAudio(); document.body.classList.toggle('soru', soru);
   if (soru && /^(harf|sirala|bosluk|esles|esanlam\d*)$/.test(h) && !SIRA.includes(h)) { location.replace('#alistirma'); return; }
-  if (h === 'ders') DERSTEN = true;
-  menuIsaret(h);
+  menuIsaret(h); document.body.classList.toggle('konuda', bolumu(h) === 'k');
   if (STEP[h]) STEP[h](vs); else if (START[h]) START[h](); else { location.replace('#ders'); return; }
   if (h === 'dilbilgisi' && DR.vid && window.KonuVideo) { KonuVideo.kur($('#ana'), YOLDA && vs ? DR.vid.filter(v => v.id === vs) : DR.vid, vs, vidSon); if (!YOLDA) konuEtk(); if (vs) yolVideo(vs); }
   YER.git(soru || !!vs);

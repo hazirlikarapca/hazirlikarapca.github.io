@@ -54,7 +54,13 @@ html.vkilit,html.vkilit body{overflow:hidden;overscroll-behavior:none}html.vkili
 .vtam .valt{position:absolute;z-index:6;left:0;right:0;bottom:0;padding:18px max(12px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:linear-gradient(#1b274000,#1b2740e6 40%);opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s}
 .vtam.vuy .valt{opacity:1;visibility:visible}
 .vtam .vbol{left:auto;width:min(340px,62%)}
-.vtam .ka-cap:not(:empty){display:block;transition:transform .18s}.vtam.vuy .ka-cap{transform:translate(-50%,var(--cy,-150px))}
+/* alt yazı: videonun içinde, altta; sağ üstteki düğmeyle açılıp kapanır (Ö, 2026-12-31) */
+.vtah .ka-cap,.vpl:not(.vay) .ka-alt,.vtah .ka-alt:empty{display:none!important}
+.vtah .ka-alt{display:block;position:absolute;z-index:1;left:50%;bottom:2.4%;transform:translateX(-50%);width:max-content;max-width:95%;min-height:0!important;margin:0;padding:.15em .6em .2em;border-radius:6px;background:#141c30d9;color:#fff;font-weight:600;line-height:1.36;pointer-events:none}
+.vtah .ka-alt .ar{font-size:1.32em;line-height:1.5;color:inherit}
+.vtam .ka-alt{transition:transform .18s}.vtam.vuy .ka-alt{transform:translate(-50%,calc(-1*var(--ay,0px)))}
+.vcc{position:absolute;z-index:4;top:0;right:0;width:46px;height:46px;border:6px solid transparent;border-radius:50%;background:#1b2740d9;background-clip:padding-box;color:#fff;opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s}.vcc svg{width:21px;height:21px}.vuy .vcc{opacity:1;visibility:visible}@media(hover:hover) and (pointer:fine){.vpl:hover .vcc{opacity:1;visibility:visible}}
+.vtam .vcc{width:52px;height:52px;position:fixed;top:max(12px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right))}
 /* sitenin genel .ar kuralı kalındır; anlatım tahtası kendi kalınlığını kullanır */
 .ka-st .ar,.ka-alt .ar{font-weight:400;text-align:inherit;max-width:none}.ka-st .ka-e.ar{font-weight:500}.ka-st .cv .ar{font-weight:700}
 @media(max-width:560px){.vsat .ar{display:none}.vpl{border-radius:8px}}

@@ -10,7 +10,8 @@ window.KonuVideo = (() => {
   const IZ = id => HA.al('kv-' + id) || {}, IZLENDI = 90;   /* kv-<id> = {t: kaldığı saniye, y: izlenen yüzde, g: izlenen saniyeler (hex), e: ilk izlemede vardığı saniye, n: kaç kez bitti} */
   const OK = '<path d="M12 5a7.5 7.5 0 1 1-7.1 5.1"/><path d="M12.6 1.8 9.2 5l3.4 3.2"/>', BES = '<text x="12" y="15.9" text-anchor="middle">5</text>';
   const SMG = {geri: OK + BES, ileri: `<g transform="matrix(-1 0 0 1 24 0)">${OK}</g>${BES}`, oynat: '<path class="d" d="M8.5 5.6v12.8L19 12z"/>', dur: '<path class="d" d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z"/>', bastan: OK,
-    buyut: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>', kucult: '<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>', kilit: '<path d="M7 11V8a5 5 0 0 1 10 0v3"/><path class="d" d="M5.5 11h13v9h-13z"/>', kapat: '<path d="M6 6l12 12M18 6 6 18"/>', tik: '<path d="M5 12.5l4.5 4.5L19 7.5"/>'};
+    buyut: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>', kucult: '<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>', kilit: '<path d="M7 11V8a5 5 0 0 1 10 0v3"/><path class="d" d="M5.5 11h13v9h-13z"/>', kapat: '<path d="M6 6l12 12M18 6 6 18"/>', tik: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    yaz1: '<rect x="3" y="5" width="18" height="14" rx="2.6"/><path d="M6.8 11.6h4M13.4 11.6h3.8M6.8 15.2h6.6M16 15.2h1.2"/>', yaz0: '<rect x="3" y="5" width="18" height="14" rx="2.6"/><path d="M6.8 15.2h6.6M16 15.2h1.2M4 21 20 3"/>'};
   const svg = s => `<svg viewBox="0 0 24 24" aria-hidden="true">${SMG[s]}</svg>`;
   const simge = (b, s, ad) => { if (b.dataset.s === s) return; b.dataset.s = s; b.setAttribute('aria-label', ad); b.title = ad; b.innerHTML = svg(s); }, dug = (c, s, ad, f) => { const b = mk('button', c); simge(b, s, ad); b.onclick = f; return b; };
   let motor = null;
@@ -21,7 +22,8 @@ window.KonuVideo = (() => {
   let tamda = false, oto = false;
   const TE = () => document.fullscreenElement || document.webkitFullscreenElement;
   /* telefon dik tutuluyorsa ve ekran dönmüyorsa görüntü kendisi yan döner */
-  const olcu = () => { const o = acik && acik.oyn; if (!o) return; const g = innerWidth, y = innerHeight, d = tamda && y > g && g < 700 && !TE(); o.classList.toggle('vdon', d); o.style.setProperty('--g', (d ? y : g) + 'px'); o.style.setProperty('--b', (d ? g : y) + 'px'); o.style.setProperty('--cy', -66 * 1920 / Math.min(d ? y : g, (d ? g : y) * 16 / 9) + 'px'); };
+  const olcu = () => { const o = acik && acik.oyn; if (!o) return; const g = innerWidth, y = innerHeight, d = tamda && y > g && g < 700 && !TE(); o.classList.toggle('vdon', d); o.style.setProperty('--g', (d ? y : g) + 'px'); o.style.setProperty('--b', (d ? g : y) + 'px');
+    const w = d ? y : g, h = d ? g : y; o.style.setProperty('--ay', Math.max(0, 80 - (h - Math.min(h, w * 9 / 16)) / 2) + 'px'); };   /* --ay: tam ekranda düğmeler görünürken alt yazı onların üstüne çıkar */
   function tam(ac, kendi) {
     const o = acik && acik.oyn; if (!o || ac === tamda) return; tamda = ac; oto = ac && !!kendi;
     o.classList.toggle('vtam', ac); document.documentElement.classList.toggle('vkilit', ac); if (acik.tamD) simge(acik.tamD, ac ? 'kucult' : 'buyut', ac ? 'Küçült' : 'Tam ekran'); olcu(); if (ac && acik.uyan) acik.uyan();
@@ -47,9 +49,12 @@ window.KonuVideo = (() => {
     try {
       const [k] = await Promise.all([fetch(`${KOK}${v.id}.json?v=${v.v}`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), motorAl()]);
       if (n !== istek) return;
-      yuk.remove(); kurOynatici(v, k, kutu, oyn, dugme);
+      yuk.remove(); kurOynatici(v, k, kutu, oyn, dugme); gorun();
     } catch (e) { if (n === istek) { yuk.textContent = 'Anlatım açılamadı. İnternet bağlantını kontrol edip yeniden dokun.'; if (!yuk.isConnected) kutu.append(yuk); } }
   }
+
+  /* açılan oynatıcı alt menünün altında yarım kalmaz: sığmıyorsa videonun satırı üste gelir */
+  function gorun() { if (!acik || tamda) return; const m = document.querySelector('.altm'), alt = innerHeight - (m ? m.offsetHeight : 0), b = document.querySelector('header>.geri'), ust = b && /sticky|fixed/.test(getComputedStyle(b).position) ? b.offsetHeight : 0, p = acik.oyn.getBoundingClientRect(), s = acik.dugme.getBoundingClientRect(); if (p.bottom <= alt && p.top >= ust) return; scrollBy(0, (p.bottom - s.top <= alt - ust - 6 ? s.top : p.top) - ust - 6); }
 
   function kurOynatici(v, k, kutu, oyn, dugme) {
     const iz = IZ(v.id); let kilit = !(iz.y >= IZLENDI || iz.n), oynuyor = false, cek = false, adim = 0, S = null, e = 0, uyku = null, basla = true;
@@ -66,7 +71,11 @@ window.KonuVideo = (() => {
       const dur = oynuyor && !s.oynuyor, degisti = oynuyor !== s.oynuyor; oynuyor = s.oynuyor; oyn.classList.toggle('voy1', oynuyor); if (dur && S) yaz(s.bitti); if (s.bitti && dur) bitti(); if (degisti) ekran(oynuyor); if (S && degisti) uyan(!dur || tamda);
     }});
     acik.tamD = tD; acik.oy = oy; acik.uyan = () => uyan(); acik.oynuyor = () => oynuyor;
-    const yazi = tahta.querySelector('.ka-alt'); tahta.append(dok, orta, not, son); oyn.append(alt, bol); kutu.append(yazi);
+    const yazi = tahta.querySelector('.ka-alt'); tahta.append(dok, orta, not, son); oyn.append(alt, bol);
+    /* alt yazı (Ö, 2026-12-31): videonun içinde, altta. Sağ üstteki düğme açıp kapatır; seçim bu cihazda kalır */
+    const aD = mk('button', 'vk vcc'), altyazi = () => AYAR.al().altyazi !== false, altKur = () => { const a = altyazi(); oyn.classList.toggle('vay', a); simge(aD, a ? 'yaz1' : 'yaz0', a ? 'Alt yazıyı kapat' : 'Alt yazıyı aç'); };
+    const altGec = () => { AYAR.koy('altyazi', !altyazi()); altKur(); uyar(altyazi() ? 'Alt yazı açık' : 'Alt yazı kapalı'); uyan(); }; aD.onclick = altGec; altKur(); tahta.append(aD);
+    const boy = new ResizeObserver(() => { yazi.style.fontSize = Math.max(13.5, Math.min(34, 8 + tahta.clientWidth * .0155)) + 'px'; }); boy.observe(tahta);
 
     /* izlenen saniyeler: yalnız gerçekten oynayan yer sayılır. e: ilk izlemede varılan yer; eskiden ileri atlamış öğrencide ilk izlenmemiş yer */
     const N = Math.ceil(O.sure); S = new Uint8Array(N); if (iz.g) for (let i = 0; i < N; i++) S[i] = parseInt(iz.g[i >> 2] || '0', 16) >> (i & 3) & 1;
@@ -109,9 +118,9 @@ window.KonuVideo = (() => {
     function bitti() { bolum(false); son.innerHTML = `<p>${svg('tik')} Anlatım bitti</p>${SON ? SON(v.id) : ''}`; const b = mk('button', 'vbs', 'Baştan izle'); b.onclick = oy; son.append(b); son.hidden = false; if (tamda) uyan(); }
 
     const tus = x => { if (!kutu.isConnected || x.ctrlKey || x.metaKey || x.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(x.target.tagName) && x.key !== 'Escape') return; const d = x.target.closest('button,a');
-      if (x.key === 'Escape') { if (!bol.hidden) bolum(false); else if (tamda) tam(false); } else if (x.key === 'ArrowLeft') git(O.simdi() - 5); else if (x.key === 'ArrowRight') git(O.simdi() + 5); else if (x.key === ' ' && !d || x.key === 'k') oy(); else if (x.key === 'f') tam(!tamda); else return; x.preventDefault(); uyan(); };
+      if (x.key === 'Escape') { if (!bol.hidden) bolum(false); else if (tamda) tam(false); } else if (x.key === 'ArrowLeft') git(O.simdi() - 5); else if (x.key === 'ArrowRight') git(O.simdi() + 5); else if (x.key === ' ' && !d || x.key === 'k') oy(); else if (x.key === 'f') tam(!tamda); else if (x.key === 'c') altGec(); else return; x.preventDefault(); uyan(); };
     document.addEventListener('keydown', tus); const sayac = setInterval(goster, 200);
-    BIRAK = () => { clearInterval(sayac); clearTimeout(uyku); document.removeEventListener('keydown', tus); if (S && (oynuyor || O.simdi() > 1)) yaz(false); };
+    BIRAK = () => { boy.disconnect(); clearInterval(sayac); clearTimeout(uyku); document.removeEventListener('keydown', tus); if (S && (oynuyor || O.simdi() > 1)) yaz(false); };
     acik.sakla = () => { if (S && (oynuyor || O.simdi() > 1)) yaz(false); };
     oyn.classList.toggle('vklt', kilit); { const t = kilit ? Math.min(iz.t || e, e, O.sure - 1) : iz.t; if (t > 5 && (kilit || t < O.sure - 5)) { O.gitSn(t); uyar(`Kaldığın yerden sürüyor: ${sr(t)}`); } }
     goster(); uyan(); if (YAN.matches) tam(true, true);

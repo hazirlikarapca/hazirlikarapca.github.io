@@ -8,7 +8,7 @@
     let bolum = '';
     const sat = x.a.map(([k, ad, d]) => {
       const y = YOL.yapildi(x, k, P), su = s && s.x === x && s.k === k, z = P.sur[k], v = YOL.vid(k), b = k === 'kelimeler' ? 'Kelimeler' : v ? 'Konu' : k === 'test' ? 'Ders sonu' : bolum;
-      const sag = z && (z.tur || (z.s || [z.i])[0]) ? (z.tur ? 'tekrar turu' : `${(z.s || [z.i])[0]} / ${(z.s || [0, z.q.length])[1]}`) : y ? (v ? 'izlendi' : P.best[k] ? P.best[k].replace('/', ' / ') : d) : v && v.y ? `%${v.y}` : bitti && !(P.yl || {})[k] ? 'yeni' : d;
+      const sag = z && (z.tur || (z.s || [z.i])[0]) ? (z.tur ? 'tekrar turu' : `${(z.s || [z.i])[0]} / ${(z.s || [0, z.q.length])[1]}`) : y ? (v ? 'izlendi' : P.best[k] ? P.best[k].replace('/', ' / ') : d) : v && v.y ? `%${v.y}` : P.best[k] ? P.best[k].replace('/', ' / ') : bitti && !(P.yl || {})[k] ? 'yeni' : d;
       const h = b !== bolum ? `<h2>${b}</h2>` : ''; bolum = b;
       return `${h}<a class="yad${su ? ' su' : ''}" href="${E(YOL.url(x, k))}"${su ? ' aria-current="step"' : ''}><i class="ynk${y ? ' tam' : ''}" role="img" aria-label="${y ? 'Yapıldı' : su ? 'Sıradaki adım' : 'Yapılmadı'}"></i><span>${YOL.adi(ad)}</span><small>${E(sag)}</small></a>`;
     }).join('');

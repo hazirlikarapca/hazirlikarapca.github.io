@@ -43,10 +43,10 @@ body { overflow-x: clip; }
 
 /* 10. Kitap etiketi: konu, etkinlik ya da bölüm hangi kitapta geçiyor? Öğrenci henüz gelmediği kitabı tanısın.
    Kullanım: <span class="kit k4">4. kitap s.17</span> — renk kitap numarasına göre. */
-.kit { display: inline-block; font: 800 12px/1 Nunito, sans-serif; padding: 4px 9px 3px; border-radius: 999px;
+.kit { display: inline-block; font: 800 12.5px/1 Nunito, sans-serif; padding: 4px 9px 3px; border-radius: 999px;
   border: 2px solid currentColor; background: #fff; white-space: nowrap; vertical-align: middle;
   letter-spacing: 0; text-transform: none; direction: ltr; }
-.kit.k1, .kit.k2 { color: #c92a2a; } .kit.k3, .kit.k4 { color: #d9480f; } .kit.k5, .kit.k6 { color: #2b8a3e; } .kit.k7, .kit.k8 { color: #1971c2; }
+.kit.k1, .kit.k2 { color: #c92a2a; } .kit.k3, .kit.k4 { color: #c8420c; } .kit.k5, .kit.k6 { color: #27803a; } .kit.k7, .kit.k8 { color: #1971c2; }
 .kitler { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0 0; font-weight: 700; font-size: 14px; }
 .card b .kit, h3 .kit { margin-inline-start: 6px; }
 .card .kits { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }

@@ -41,7 +41,7 @@ window.TABLO = {1: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQLaEVhl0lqj
         const y = d.concat((e.d || []).filter(x => x[0] === 'sıfatı'));
         if (an(JSON.stringify(y)) !== an(JSON.stringify(e.d || []))) e.d = y;   /* yalnız hareke sırası farklıysa değişiklik sayılmaz */
       }
-      if ('ct' in r && e.c) { if (!r.ct) delete e.ct; else if (r.ct !== an(e.ct || '')) e.ct = r.ct; }
+      if ('ct' in r && e.c) { if (!r.ct) delete e.ct; else if (r.ct !== an(e.ct || '') && r.ct !== e.ce) e.ct = r.ct; }   /* ce: cümle bütünlenirken tabloda yazan eski çeviri; tabloda hâlâ o duruyorsa yenisi kalır */
       if (r.g && /^(h|yok)/i.test(r.g)) e.tk = 1;
     });
     /* anlamı değişen kelimeyle aynı ya da yakın anlamlı yanlış şık elenir */

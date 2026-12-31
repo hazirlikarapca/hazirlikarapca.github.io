@@ -3,8 +3,8 @@
 :root{color-scheme:light;--ink:#23324a;--mute:#5d6b82;--paper:#fdfdfa;--paper0:#fdfdfa00;--grid:#e9eff7;--margin:#f3b7b7;--soft:#d3dbe7;--ok:#2f9e44;--okbg:#e3f5e7;
 --kr:#23324a;--krbg:#eef2f8;--kagit:#fff;--cukur:#e2e8f0;--cizgi:#b9c5d6;--inkust:#fff;--krust:#fff;--yesil:#1f7a34;--turnc:#a33f08;--sk:255px 12px 225px 14px/14px 225px 12px 255px}
 [data-kitap="1"],[data-kitap="2"]{--kr:#c92a2a;--krbg:#fff0ef}
-[data-kitap="3"],[data-kitap="4"]{--kr:#d9480f;--krbg:#fff3ea}
-[data-kitap="5"],[data-kitap="6"]{--kr:#2b8a3e;--krbg:#ebfaee}
+[data-kitap="3"],[data-kitap="4"]{--kr:#c8420c;--krbg:#fff3ea}
+[data-kitap="5"],[data-kitap="6"]{--kr:#27803a;--krbg:#ebfaee}
 [data-kitap="7"],[data-kitap="8"]{--kr:#1971c2;--krbg:#e9f4ff}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}

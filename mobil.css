@@ -1,0 +1,56 @@
+/* Sade zemin ve telefonda uygulama hissi (Ö, 2026-12-31, KURAL §4.8). Her sayfada en son yüklenir. */
+:root{--paper:#f1f4f8;--paper0:#f1f4f800}
+:root[data-tema=koyu]{--paper:#111827;--paper0:#11182700}
+/* kareli kâğıt yalnız konu anlatımı tahtasında kalır */
+body{background-image:none}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--paper)}
+/* aşağı çekince sayfa yenilenmesin, liste sonunda arkadaki sayfa oynamasın */
+html,body{overscroll-behavior-y:none}
+/* dokunma: çift dokunuşta yakınlaşma, mavi parlama, basılı tutunca menü yok */
+a,button,summary,label,input,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a,button,summary,.altm,.ust{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.yw{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+/* kartlar: gri zeminde beyaz, ince çizgili */
+.str,.ayr,.pd,.yan a,.yoz span,.yik>*,.yw .yik>*{border-width:1px}
+.kp{border:1px solid var(--soft);border-radius:18px;box-shadow:0 1px 3px #23324a14}
+.str{box-shadow:0 1px 2px #23324a0d}
+.dft{border-radius:12px;overflow:hidden}
+.yalt{border-top:0;margin-top:22px;padding-top:0}
+.ttr{font-size:13px;opacity:1}
+/* alt menü */
+.altm{border-top:1px solid var(--soft)}
+.altm a{transition:color .15s}
+/* basınca karşılık */
+.str,.kp,.dg,.bg,.ydv,.yik>*,.opt,.mi,.pr,.btn,.kpt,.cip button,.gz button,.yan a,.altm svg{transition:transform .12s,background .15s,border-color .15s}
+:is(.dg,.bg,.ydv,.btn,.kpt,.kp,.kpk a,.pr,.opt,.mi,.cip button,.gz button,.yan a,.yik>*):active:not(:disabled){transform:scale(.97)}
+.altm a:active svg{transform:scale(.86)}
+:is(.str,.dft .sr,.yad,.pe,.ayr .ys):active{background:var(--krbg)}
+/* dokunmatik ekranda üstüne gelme rengi takılı kalmasın */
+@media(hover:none){
+ .kp:hover,.kt:hover,.kpk a:hover img{transform:none}
+ .str:not(.vurgu):not(.tkr):not(.yok):not([aria-expanded=true]):not(:active):hover{border-color:var(--soft);background:var(--kagit)}
+ .dft .sr:not(:active):hover,.yad:not(.su):not(:active):hover,.yw a.pe:not(:active):hover,.ayr .ys:not(:active):hover{background:none}
+ .yan a:hover,.yik>:hover{border-color:var(--soft)}
+}
+/* telefonda üst çubuk: geri düğmesi hep elin altında, başlık kayınca çubuğa çıkar (ayar.js) */
+@media(max-width:700px){
+ header.yw{display:contents}
+ header.yw>.ybas{padding:10px 16px 16px}
+ header.yw>.ybas:first-child{padding-top:18px}
+ header.yw>.geri,header.yw>.lbas{position:sticky;top:0;z-index:30;box-sizing:border-box;width:100%;min-height:50px;padding:0 16px;background:var(--paper);border-bottom:1px solid transparent;transition:border-color .15s}
+ header.yw>.geri{display:flex;color:var(--ink)}
+ header.yw>.lbas>.geri{min-height:49px}
+ .kay header.yw>.geri,.kay header.yw>.lbas{border-color:var(--soft)}
+ header.yw>.geri[data-bas]::after{content:attr(data-bas);margin-inline-start:auto;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;color:var(--ink);opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s}
+ .bsk header.yw>.geri[data-bas]::after{opacity:1;transform:none}
+ .cip{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none}.cip::-webkit-scrollbar{display:none}
+ .cip button{flex:1 0 60px;font-size:14px}
+ .alt{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+}
+@media(max-width:350px){.cip{gap:4px}.cip button{flex-basis:52px;min-width:0;padding:4px 0;font-size:13px}}
+/* sayfadan sayfaya beyaz parlama yerine yumuşak geçiş; alt menü yerinde durur. Geçişi ayar.js yalnız Chrome türü tarayıcıda açar: Safari motorunda sayfayı çökertti (2026-12-31) */
+.altm{view-transition-name:altm}
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.16s}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/* Hesabım: ana ekrana ekle */
+.ekl p{margin:0;padding:0 16px 14px 50px;font-size:15.5px;line-height:1.45}

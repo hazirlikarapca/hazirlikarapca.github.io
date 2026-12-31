@@ -7,7 +7,7 @@
 window.YOL = (() => {
   const an = x => `kt-${x.b}-${x.d}`, bul = (b, d) => YOLD.find(x => x.b === +b && x.d === +d), kayit = x => HA.ders(an(x));
   const IZL = 90, vid = k => k.startsWith('konu-') ? HA.al('kv-' + k.slice(5)) || {} : null;
-  const yapildi = (x, k, P = kayit(x)) => k === 'kelimeler' ? !!P.bak : vid(k) ? vid(k).y >= IZL : P.best[k] != null;
+  const yapildi = (x, k, P = kayit(x)) => k === 'kelimeler' ? !!P.bak : vid(k) ? vid(k).y >= IZL : HA.gecti(P, k);
   const bitti = (x, P = kayit(x)) => !!P.yb || x.a.every(a => (P.yl || {})[a[0]]);
   const url = (x, k) => `${UYE.KOK}kelime/kitap${x.b}/ders${String(x.d).padStart(2, '0')}/?yol#${k}`;
   /* sıradaki adım: bitmemiş ilk dersin sırası geçmemiş ilk adımı; yol bittiyse null */
@@ -29,7 +29,7 @@ window.YOL = (() => {
   /* adım adındaki Arapça kendi yazısıyla, bölünmeden */
   const adi = t => esc(t).replace(/[\u0600-\u06ff](?:[\u0600-\u06ff ]*[\u0600-\u06ff])?/g, '<bdi>$&</bdi>');
   /* adımın yapılan payı, 0-1: yarıda kalan etkinlik ve izlenen video da sayılır */
-  const pay = (x, k, P = kayit(x)) => { const y = P.sur[k]; return yapildi(x, k, P) || y && y.tur ? 1 : y ? (y.s ? y.s[0] / y.s[1] : y.i / y.q.length) : vid(k) ? (vid(k).y || 0) / 100 : 0; };
+  const pay = (x, k, P = kayit(x)) => { const y = P.sur[k]; return yapildi(x, k, P) || y && y.tur ? 1 : y ? (y.s ? y.s[0] / y.s[1] : y.i / y.q.length) : vid(k) ? (vid(k).y || 0) / 100 : HA.eksik(P, k); };
   /* dersin ilerlemesi (Ö, 2026-12-31): kelime etkinlikleri, konu anlatımı, konu etkinliği ve ders testi. Kelime listesine bakmak sayılmaz.
      Yoldan ya da serbest yapılmış olması fark etmez; yolda bitmiş derse sonradan etkinlik eklenirse ders bitmiş kalır. */
   const isler = x => x.a.map(a => a[0]).filter(k => k !== 'kelimeler'), konumu = k => /^(konu|pk)-/.test(k);
