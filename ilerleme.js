@@ -4,6 +4,7 @@
      w: {kelime: {d: ilk denemede doğru sayısı, b: tekrar basamağı, t: yeniden sorulacağı gün, g: son çalışıldığı an (sn), z: 1 zorlandığı kelime}}
      bt: etkinliğin en son bittiği an; sur: yarıda kalanlar; kl: kayıt yazılırken dersin kelime listesi (sıra numaraları buna göredir); z: son yazım anı
      zor: 2026-12-30 öncesinin sıra numaralı listesi, ders açılınca w.z'ye taşınır
+   kt- içinde bak, yl, yb: ders yolu (yol.js). ha-yol = {s, y}: yoldaki yeri, öğretmenin tablosu için
    ha-son = {yol, ad} en son açılan ders */
 /* ORTAK-BAS: aynı blok uretim/kayit/Kod.gs içinde de durur, ikisi birlikte değişir (dene_saglam.py karşılaştırır) */
 const KAYIT = (() => {
@@ -12,7 +13,7 @@ const KAYIT = (() => {
   /* bozuk ya da eksik kayıt sayfayı durdurmaz: tanınmayan parça atılır, kalanı kullanılır */
   function duz(x) {
     const P = {...nes(x)}; P.best = nes(P.best); P.bt = nes(P.bt); P.zor = dz(P.zor); P.sur = {...nes(P.sur)}; P.w = {...nes(P.w)};
-    if (!dz(P.kl).length || P.kl.some(k => typeof k !== 'string')) delete P.kl; if (!Array.isArray(P.et)) delete P.et;
+    if (!dz(P.kl).length || P.kl.some(k => typeof k !== 'string')) delete P.kl; if (!Array.isArray(P.et)) delete P.et; if (P.yl !== undefined) P.yl = nes(P.yl);
     Object.keys(P.best).forEach(k => { if (!/^\d+\/\d+$/.test(P.best[k])) delete P.best[k]; });
     Object.keys(P.w).forEach(k => { const w = nes(P.w[k]); if (Number.isFinite(w.t)) P.w[k] = {...w, d: say(w.d), b: say(w.b)}; else delete P.w[k]; });
     Object.keys(P.sur).forEach(k => { const y = nes(P.sur[k]); if (!dz(y.q).length || !(y.i >= 0 && y.i <= y.q.length)) { delete P.sur[k]; return; } P.sur[k] = {...y, ok: say(y.ok)}; if (!(dz(y.s).length === 2 && y.s[1] > 0)) delete P.sur[k].s; });
@@ -48,6 +49,7 @@ const KAYIT = (() => {
     Object.entries(ye[0].best).forEach(([k, s]) => { if (P.best[k] == null || yuz(s) >= yuz(P.best[k])) P.best[k] = s; });
     Object.entries(ye[0].bt).forEach(([k, t]) => { P.bt[k] = Math.max(say(P.bt[k]), say(t)); });
     Object.entries(ye[0].w).forEach(([k, w]) => { const v = P.w[k]; if (!v || (say(w.g) - say(v.g) || w.b - v.b || w.d - v.d) >= 0) P.w[k] = w; });
+    if (ye[0].yl || ye[1].yl) P.yl = {...ye[1].yl, ...ye[0].yl};   /* ders yolu: iki cihazda geçilen adımlar birleşir */
     ye.forEach(x => Object.entries(x.sur).forEach(([k, y]) => { if (P.bt[k] && say(y.z) <= P.bt[k]) return; if (!P.sur[k] || say(y.z) > say(P.sur[k].z)) P.sur[k] = y; }));
     P.z = Math.max(say(a.z), say(b.z)); if (!P.z) delete P.z; return P;
   }
@@ -58,7 +60,7 @@ const KAYIT = (() => {
     return {...y, ...x, y: Math.max(say(x.y), say(y.y)), n: Math.max(say(x.n), say(y.n)), g: G};
   }
   /* a: elimizdeki, b: gelen */
-  const bir = (k, a, b) => a == null ? b : b == null ? a : /^kt-/.test(k) ? birlestir(a, b) : /^kv-/.test(k) ? video(a, b) : a;
+  const bir = (k, a, b) => a == null ? b : b == null ? a : /^kt-/.test(k) ? birlestir(a, b) : /^kv-/.test(k) ? video(a, b) : k === 'ha-yol' ? (say(nes(b).s) > say(nes(a).s) ? b : a) : a;
   const sirali = x => Array.isArray(x) ? x.map(sirali) : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map(k => [k, sirali(x[k])])) : x;
   const ayni = (a, b) => JSON.stringify(sirali(a)) === JSON.stringify(sirali(b));
   return {duz, cevir, tasi, birlestir, bir, ayni};
@@ -70,7 +72,7 @@ window.HA = (() => {
   const al = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   const koy = (k, v) => { const y = JSON.stringify(v); try { if (localStorage.getItem(k) === y) return; localStorage.setItem(k, y); }
     /* cihazda yer kalmadıysa eski deneme kayıtları kısaltılır, dersteki ilerleme yazılır */
-    catch (e) { try { const p = al('ha-puan'); if (Array.isArray(p) && p.length > 300) localStorage.setItem('ha-puan', JSON.stringify(p.slice(-300))); localStorage.setItem(k, y); } catch (e2) {} } if (window.UYE && /^(kt-|kv-|ha-son)/.test(k)) UYE.kirli(k); };
+    catch (e) { try { const p = al('ha-puan'); if (Array.isArray(p) && p.length > 300) localStorage.setItem('ha-puan', JSON.stringify(p.slice(-300))); localStorage.setItem(k, y); } catch (e2) {} } if (window.UYE && /^(kt-|kv-|ha-son|ha-yol)/.test(k)) UYE.kirli(k); };
   const ders = an => KAYIT.duz(al(an));
   /* dersi yazar. Kayıt bu sayfa açıldıktan sonra başka yerde (öbür sekme, öbür cihaz) değiştiyse önce birleştirilir, kimse kimsenin çalışmasını silmez. */
   function yaz(an, P) {

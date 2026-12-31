@@ -3,7 +3,7 @@
    ha-uye = {kadi, uni, jeton}; ha-sahip = cihazdaki ilerlemenin sahibi; ha-kuyruk = gönderilmeyi bekleyen denemeler; ha-kirli = değişen ilerleme anahtarları */
 window.UYE = (() => {
   const ADRES = '';   /* Apps Script web uygulamasının adresi: https://script.google.com/macros/s/…/exec */
-  const KOK = new URL('./', document.currentScript.src).href, acik = !!ADRES, BENIM = /^(kt-\d+-\d+|kv-.+|ha-son|ha-puan|ha-kuyruk|ha-kirli|ha-sahip)$/;
+  const KOK = new URL('./', document.currentScript.src).href, acik = !!ADRES, BENIM = /^(kt-\d+-\d+|kv-.+|ha-son|ha-yol|ha-puan|ha-kuyruk|ha-kirli|ha-sahip)$/;
   const al = (k, d = localStorage) => { try { return JSON.parse(d.getItem(k)); } catch (e) { return null; } };
   const koy = (k, v, d = localStorage) => { try { d.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
   const ben = () => al('ha-uye') || al('ha-uye', sessionStorage), giriste = location.href.startsWith(KOK + 'giris/');
@@ -28,7 +28,7 @@ window.UYE = (() => {
     const u = {kadi: r.kadi, uni: r.uni, jeton: r.jeton}; try { localStorage.removeItem('ha-uye'); sessionStorage.removeItem('ha-uye'); } catch (e) {}
     const ilk = al('ha-sahip') !== r.kadi;
     if (is !== 'uye') { const v = await iste({is: 'oku', jeton: r.jeton}); if (v.hata) return v; yerlestir(v); }
-    if (ilk) { koy('ha-kirli', Object.keys(localStorage).filter(k => /^(kt-|kv-)/.test(k) || k === 'ha-son')); koy('ha-kuyruk', birlestir(dizi('ha-kuyruk'), dizi('ha-puan').filter(p => !p.g))); }
+    if (ilk) { koy('ha-kirli', Object.keys(localStorage).filter(k => /^(kt-|kv-)/.test(k) || k === 'ha-son' || k === 'ha-yol')); koy('ha-kuyruk', birlestir(dizi('ha-kuyruk'), dizi('ha-puan').filter(p => !p.g))); }
     koy('ha-sahip', r.kadi); koy('ha-uye', u, hatirla ? localStorage : sessionStorage); koy('ha-cekildi', Date.now(), sessionStorage); await gonder(); return r;
   }
   function yerlestir(v) { const K = new Set(dizi('ha-kirli'));

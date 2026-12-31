@@ -104,6 +104,32 @@ function bas(geriYol, geriAd, ad, ar) {
 }
 const DNO = V.ders + '. ders';
 
+/* ---------- ders yolu (yol.js, Ö 2026-12-31): adreste ?yol varsa öğrenci yoldan gelmiştir; bitişte sıradaki adım çıkar */
+const YX = !TKR && window.YOL ? YOL.bul(V.kitap, V.ders) : null, YOLDA = !!YX && new URLSearchParams(location.search).has('yol'), YOLA = YX && `../../../yol/#${V.kitap}-${V.ders}`;
+const yolGec = k => YX ? YOL.gec(YX, k, P) : '';
+/* adım bitince: r = yolGec sonucu */
+function yolDevam(r) {
+  if (r === 'ders') return YOL.dugme(`../../../yol/#bitti-${V.kitap}-${V.ders}`, 'Dersi bitir', '');
+  const s = YOL.sira(); return s ? YOL.dugme(s.url, 'Devam et', (s.x === YX ? 'Sıradaki: ' : `${s.x.b}. kitap ${s.x.d}. ders: `) + s.ad) : '';
+}
+/* sıra bu adımda ama öğrenci onu daha önce yapmış: atla ya da tekrar et (Ö) */
+let TEKRAR = '';
+function yolSor(k) {
+  const s = YOL.sira(); if (!YOLDA || TEKRAR === k || !s || s.x !== YX || s.k !== k || P.sur[k] || !YOL.yapildi(YX, k, P)) return false;
+  const n = YX.a[s.i + 1], b = P.best[k]; A = {name: k, done: true}; document.body.classList.add('soru');
+  $('#bas').innerHTML = ''; $('#ana').innerHTML = `<div class="ust"><a class="kpt" href="${YOLA}" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></a></div><div class="box"><div class="ybt"><i class="ynk tam"></i><h1>${YOL.adi(s.ad)}</h1><p>${k.startsWith('konu-') ? 'Bu anlatımı daha önce izledin.' : k === 'kelimeler' ? 'Bu kelimelere daha önce baktın.' : 'Bunu daha önce yaptın.'}${b ? `<br>En iyi sonucun: <span class="nw">${b.replace('/', ' / ')}</span>` : ''}</p></div>
+    <div class="alt yalti"><button class="ydv" data-atla="${k}"><b>Atla</b><small>${n ? 'Sıradaki: ' + YOL.adi(n[1]) : 'Dersi bitir'}</small></button><div class="yik" style="grid-template-columns:1fr"><button data-tekrarla="${k}">Tekrar et</button></div></div></div>`;
+  return true;
+}
+function yolAtla(k) { const r = yolGec(k), s = YOL.sira(); location.href = r === 'ders' || !s ? `../../../yol/#bitti-${V.kitap}-${V.ders}` : s.url; }
+/* konu anlatımının altı: izlenince devam düğmesi */
+function yolVideo(id) {
+  if (!YOLDA) { if ((HA.al('kv-' + id) || {}).y >= 90) yolGec('konu-' + id); return; }
+  const y = $('#yvd'); if (!y) return; const r = (HA.al('kv-' + id) || {}).y >= 90 ? yolGec('konu-' + id) || y.dataset.r || 'adim' : ''; y.dataset.r = r;
+  y.className = r ? 'alt srb' : ''; y.innerHTML = r ? yolDevam(r) : '<p class="ysy">Anlatım bitince sonraki adım burada çıkar.</p>';
+}
+addEventListener('ha-video', e => { if (YX) yolVideo(e.detail); });
+
 /* ========== 0. DERSİN GİRİŞİ: Kelime ve Konu */
 const IKON = {
   kelime: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="12" width="20" height="26" rx="4" fill="var(--ybg,#fff3b0)" stroke="var(--ink)" stroke-width="2.2" transform="rotate(-16 17 25)"/><g transform="rotate(6 28 24)"><rect x="16" y="9" width="24" height="30" rx="4.5" fill="var(--kr)" stroke="var(--ink)" stroke-width="2.2"/><text x="28" y="29" text-anchor="middle" font-family="Noto Naskh Arabic,serif" font-weight="700" font-size="22" fill="var(--krust)">ض</text></g></svg>',
@@ -125,7 +151,7 @@ function giris() {
 /* ========== 1. KELİMELER: defter (Ö, 2026-12-30). Türkçesi solda, Arapçası sağda; bir taraf gizlenebilir. Satıra dokununca ayrıntısı açılır. */
 let GIZLI = '', DERSTEN = false;   /* DERSTEN: listeye dersin girişinden gelindi, geri tuşu oraya döner */
 function kelimeler() {
-  $('#bas').innerHTML = `<div class="lbas"><a class="geri" href="${DERSTEN ? '#ders' : '../../'}">${esc(V.baslik)}</a></div>`;
+  $('#bas').innerHTML = `<div class="lbas"><a class="geri" href="${YOLDA ? YOLA : DERSTEN ? '#ders' : '../../'}">${esc(V.baslik)}</a></div>`;
   const cift = k => k.length > 22 ? 'cft' : '';
   $('#ana').innerHTML = `<div class="gz"><button data-gz="ar"></button><button data-gz="tr"></button></div><p class="ac" id="gza"></p>
     <div class="dft" id="dft">${K.map(e => `<div class="kr" data-kr="${e.i}">
@@ -134,7 +160,7 @@ function kelimeler() {
         ${e.h && e.h !== e.k.replace(/\s*\([^)]*\)/, '') ? `<span class="dgr">Kitapta: ${AR(esc(e.h))}${e.ka ? ` "${esc(e.ka)}"` : ''}</span>` : ''}
         ${e.c ? `<div class="cm">${spk(e.cau, 'sm')}<div class="cmi"><span class="ar">${cumleHl(e)}</span>${ceviri(e)}</div></div>` : ''}
       </div></div>`).join('')}</div>
-    <div class="alt srb"><a class="dg" href="#alistirma">Bu kelimelerle soru çöz</a></div>`;
+    <div class="alt srb">${YOLDA ? '<button class="ydv" data-bakti><b>Devam et</b><small>Kelimelere baktım</small></button>' : '<a class="dg" href="#alistirma" data-bakti>Bu kelimelerle soru çöz</a>'}</div>`;
   /* gizleme ve açık satır, sayfadan çıkıp dönünce olduğu gibi kalır */
   const s = YER.al('liste:' + AN) || {}, r = i => $(`.kr[data-kr="${i}"]`); gizle(s.g ?? 'tr');   /* Türkçesi gizli gelir (Ö, 2026-12-30) */
    (s.r || []).forEach(i => r(i)?.classList.add('gor')); if (r(s.o)) satirAc(r(s.o), true); lisSakla();
@@ -178,6 +204,7 @@ const ETK = {   /* t: ad, d: sağdaki sayı */
   karma: {t: 'Karışık sorular', d: ''}
 };
 const SIRA = ['kart', 'anlam', KHARF.length >= 4 && 'harf', KE.length >= 3 && 'esles', ...ESN, KC.length && 'bosluk', KSIRA.length >= 3 && 'sirala', 'test'].filter(Boolean);
+window.DERSADIM = SIRA.map(k => [k, ETK[k].t, ETK[k].d]);   /* kur.py yol-veri.js'i bundan üretir */
 const siradaki = haric => SIRA.find(k => k !== haric && (P.sur[k] || P.best[k] == null));
 /* defter (Ö, 2026-12-30, 1. örnek): çember alıştırmanın yapılan kısmı, altta karışık 10 soru */
 function satir(k) {
@@ -271,13 +298,13 @@ function endScreen() {
   if (!TKR && A.name !== 'karma' && A.ok >= once) P.best[A.name] = A.ok + '/' + n;
   HA.deneme(TKR ? {b: 0, m: 'Tekrar zamanı', e: 'tekrar', a: 'Karışık tekrar', y: 'kelime/tekrar/', o: A.ok, n} : {b: V.kitap, d: V.ders, m: V.baslik, e: A.name, a: TITLE(A.name), y: `kelime/kitap${V.kitap}/ders${String(V.ders).padStart(2, '0')}/#${A.name}`, o: A.ok, n});
   kaydet();
-  const s = !TKR && siradaki(A.name);
+  const s = !TKR && siradaki(A.name), yr = TKR || A.name === 'karma' || A.name === 'zor' ? '' : yolGec(A.name); TEKRAR = '';
   const yan = [...(A.yan || [])], bt = (c, a, t) => `<button class="btn ${c}" ${a}>${t}</button>`;
   shell(`<div class="end"><b>${A.ok} / ${n}</b><p>${A.name === 'kart' ? 'ilk seferde bildiğin kelimeler' : 'ilk denemede doğru'}</p></div>
     ${yan.length ? `<div class="bdb"><h2 class="ara">Bir daha bak</h2><div class="dft">${yan.map(e => `<button class="sr" data-say="${esc(e.au)}"><span>${esc(e.a)}</span>${KW(e.k)}</button>`).join('')}</div></div>` : ''}
-    <div class="brow alt son">${TKR ? bt('pri', 'data-yeni', 'Yeni tur') + bt('', 'data-home', 'Ana sayfa')
+    ${YOLDA && A.name !== 'karma' && A.name !== 'zor' ? `<div class="alt yalti"><small>${YOL.sayi(YX, P)} / ${YX.a.length} adım yapıldı</small>${YOL.cubuk(YX, P)}${yolDevam(yr)}<div class="yik"><button data-again>Yeniden</button><a href="${YOLA}">Ders yolu</a></div></div></div>` : `<div class="brow alt son">${TKR ? bt('pri', 'data-yeni', 'Yeni tur') + bt('', 'data-home', 'Ana sayfa')
       : A.name === 'karma' ? bt('pri', 'data-again', '10 soru daha') + bt('', 'data-home', 'Bitir')
-      : (s ? bt('pri', `data-go="${s}"`, 'Sıradaki: ' + esc(ETK[s].t)) : '') + bt(s ? '' : 'pri', 'data-again', 'Yeniden') + bt('', 'data-home', 'Bitir')}</div>`, false);
+      : (s ? bt('pri', `data-go="${s}"`, 'Sıradaki: ' + esc(ETK[s].t)) : '') + bt(s ? '' : 'pri', 'data-again', 'Yeniden') + bt('', 'data-home', 'Bitir')}</div>`}`, false);
 }
 const cur = () => A.list[A.i];
 function render() { A.first = true; A.tries = 0; const q = cur(); (KARMA() ? R[q.tip] : R[A.name])(q); }
@@ -468,7 +495,7 @@ function boslukCevap(b) {
 }
 
 /* ========== 3. KONU: yalnız konu anlatımı videoları (Ö, 2026-12-30). Yazılı anlatım ve kısa kontrol arsiv/yazili-anlatim içinde. */
-function konu() { bas('#ders', DNO, 'Konu', V.ar); $('#ana').innerHTML = ''; }
+function konu(id) { bas(YOLDA ? YOLA : '#ders', YOLDA ? 'Ders yolu' : DNO, 'Konu', V.ar); $('#ana').innerHTML = YOLDA && id ? '<div id="yvd"></div>' : ''; }
 
 /* ---------- başlatıcılar ve yönlendirme */
 /* önce daha az bilinen kelimeler sorulur */
@@ -497,26 +524,33 @@ const START = {
 };
 const STEP = {ders: giris, kelimeler, alistirma, ...(DR.vid ? {dilbilgisi: konu} : {})};
 /* alt menüde açık olan bölüm; menü bu dosyadan sonra geldiği için sayfa yüklenince bir kez daha */
-const menuIsaret = h => $$('.altm a').forEach((a, i) => { i === (h === 'dilbilgisi' ? 2 : h === 'ders' || TKR ? 0 : 1) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }) || YER.sekme();
+const menuIsaret = h => $$('.altm a').forEach((a, i) => { i === (YOLDA ? 0 : h === 'dilbilgisi' ? 2 : h === 'ders' || TKR ? 0 : 1) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }) || YER.sekme();
 document.addEventListener('DOMContentLoaded', () => { const h = location.hash.slice(1) || 'ders'; menuIsaret(/^konu-/.test(h) ? 'dilbilgisi' : h); });
 function route() {
   if (TKR) { document.body.classList.add('soru'); START.tekrar(); return; }
   let h = location.hash.slice(1) || 'ders'; const vs = DR.vid && /^konu-/.test(h) ? h.slice(5) : ''; if (vs) h = 'dilbilgisi';   /* #konu-<id>: konu anlatımı açık gelir */
   if (window.KonuVideo) KonuVideo.kapat();
   if (h === 'cemi' || h === 'muennes') { location.replace('#alistirma'); return; }   /* kaldırılan etkinliklerin eski adresi */
+  const ya = vs ? 'konu-' + vs : h;
+  /* kelimeler öğretmenin tablosundan değişip bir etkinlik düştüyse yol orada takılmaz */
+  if (YOLDA && YX.a.some(a => a[0] === ya) && (vs ? !DR.vid.some(v => v.id === vs) : !STEP[h] && !SIRA.includes(h))) { yolAtla(ya); return; }
+  if (yolSor(ya)) { stopAudio(); menuIsaret(h); YER.git(true); return; }
   const soru = !STEP[h] && !!START[h];
   stopAudio(); document.body.classList.toggle('soru', soru);
   if (soru && /^(harf|sirala|bosluk|esles|esanlam\d*)$/.test(h) && !SIRA.includes(h)) { location.replace('#alistirma'); return; }
   if (h === 'ders') DERSTEN = true;
   menuIsaret(h);
-  if (STEP[h]) STEP[h](); else if (START[h]) START[h](); else { location.replace('#ders'); return; }
-  if (h === 'dilbilgisi' && DR.vid && window.KonuVideo) KonuVideo.kur($('#ana'), DR.vid, vs);
+  if (STEP[h]) STEP[h](vs); else if (START[h]) START[h](); else { location.replace('#ders'); return; }
+  if (h === 'dilbilgisi' && DR.vid && window.KonuVideo) { KonuVideo.kur($('#ana'), YOLDA && vs ? DR.vid.filter(v => v.id === vs) : DR.vid, vs); if (vs) yolVideo(vs); }
   YER.git(soru || !!vs);
 }
 document.addEventListener('click', e => {
   const st = e.target.closest('[data-step]'); if (st) { location.hash = st.dataset.step; return; }
+  const at = e.target.closest('[data-atla]'); if (at) { yolAtla(at.dataset.atla); return; }
+  const te = e.target.closest('[data-tekrarla]'); if (te) { TEKRAR = te.dataset.tekrarla; route(); return; }
+  if (e.target.closest('[data-bakti]')) { if (!P.bak) P.bak = Date.now(); kaydet(); yolGec('kelimeler'); if (YOLDA) { const s = YOL.sira(); location.href = s ? s.url : YOLA; } return; }
   const g = e.target.closest('[data-go]'); if (g) { if (location.hash === '#' + g.dataset.go) route(); else location.hash = g.dataset.go; return; }
-  if (e.target.closest('[data-home]')) { if (TKR) location.href = '../../'; else location.hash = 'alistirma'; return; }
+  if (e.target.closest('[data-home]')) { if (TKR) location.href = '../../'; else if (YOLDA) location.href = YOLA; else location.hash = 'alistirma'; return; }
   if (e.target.closest('[data-yeni]')) { location.reload(); return; }
   if (e.target.closest('#dvm')) { A.done = false; render(); window.scrollTo(0, 0); return; }
   const yr = e.target.closest('#yrd'); if (yr) { const y = $('#yard'); y.hidden = !y.hidden; yr.setAttribute('aria-expanded', !y.hidden); return; }

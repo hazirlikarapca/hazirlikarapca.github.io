@@ -33,7 +33,7 @@ window.KonuVideo = (() => {
       const yuzde = () => Math.round(S.reduce((a, b) => a + b, 0) / N * 100); let bildi = iz.y >= IZLENDI;
       function yaz(bitti) { let g = ''; for (let i = 0; i < N; i += 4) g += (S[i] | S[i + 1] << 1 | S[i + 2] << 2 | S[i + 3] << 3).toString(16); let y = yuzde(), n2 = iz.n || 0;
         if (y >= IZLENDI && !bildi || bitti && bildi && y >= IZLENDI) { n2++; bildi = true; HA.deneme({b: v.k, d: window.VERI.ders, m: v.ad, e: 'video', a: 'Konu anlatımı', y: `${location.pathname.slice(location.pathname.indexOf('kelime/'))}#konu-${v.id}`, o: 1, n: 1, s: N}); if (bitti) { S.fill(0); bildi = false; g = ''; } }
-        Object.assign(iz, {t: bitti ? 0 : Math.floor(O.simdi()), y: Math.max(y, iz.y || 0), g, n: n2, z: Date.now()}); HA.koy('kv-' + v.id, iz); isaret(dugme, v); }
+        Object.assign(iz, {t: bitti ? 0 : Math.floor(O.simdi()), y: Math.max(y, iz.y || 0), g, n: n2, z: Date.now()}); HA.koy('kv-' + v.id, iz); isaret(dugme, v); dispatchEvent(new CustomEvent('ha-video', {detail: v.id})); }
       const goster = () => { const t = O.simdi(); if (!cek) im.value = Math.round(t); im.style.setProperty('--y', im.value / im.max * 100 + '%'); gec.textContent = sr(cek ? +im.value : t); im.setAttribute('aria-valuetext', `${sr(+im.value)}, toplam ${sr(O.sure)}`); if (oynuyor && t < N) S[Math.floor(t)] = 1; };
       im.max = Math.floor(O.sure); top.textContent = sr(O.sure); O.bolumler.slice(1).forEach(b => { const i = mk('i'); i.style.left = b / O.sure * 100 + '%'; yer.append(i); }); cz.append(im, yer); su_.append(gec, top);
       im.oninput = () => { cek = true; goster(); }; im.onchange = () => { cek = false; O.gitSn(+im.value); goster(); };

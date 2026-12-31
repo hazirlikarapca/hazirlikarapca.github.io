@@ -102,10 +102,6 @@ body{color:var(--ink);font:600 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:c
 .pe b{font-weight:800;font-size:15.5px}.pe em{font-style:normal;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}.pe small{color:var(--mute);font-size:13px;grid-column:1/-1}
 .sut{grid-column:1/-1;display:flex;align-items:flex-end;gap:4px;height:34px;border-bottom:2px solid var(--soft)}.sut i{flex:0 1 16px;min-width:4px;min-height:3px;border-radius:4px 4px 0 0;background:var(--pr)}
 /* ana sayfa: kaldığın yer, kitapların üstünde tek küçük satır (Ö, 2026-12-30) */
-.kal{display:flex;align-items:center;gap:10px;min-height:56px;padding:7px 14px;border-radius:14px;background:var(--krbg)}
-.kal .or{flex:1;display:grid}.kal small{font-size:13px;font-weight:800;line-height:1.3;color:var(--kr)}.kal b{font-weight:800;font-size:16.5px;line-height:1.25}
-.kal .yr{flex:none;font-size:13.5px;color:var(--mute)}.kal::after{content:"";flex:none;width:9px;height:9px;border:solid var(--kr);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
-.kal:hover{outline:2px solid var(--kr)}
 /* kelime defteri (Ö, 2026-12-30): Kelimeler sayfası, dersin kelime listesi, zorlandığım kelimeler. Türkçesi solda, Arapçası sağda */
 .cip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}.cip button,.gz button{flex:1;min-height:46px;padding:4px 2px;border:2px solid var(--soft);border-radius:12px;background:var(--kagit);color:var(--ink);font:800 15px/1.2 Nunito,sans-serif;cursor:pointer}
 .cip button{color:var(--mute)}.cip [aria-pressed=true],.gz [aria-pressed=true]{border-color:var(--kr);background:var(--krbg);color:var(--kr)}
@@ -152,3 +148,20 @@ p.yr{margin:-6px 0 10px;font-size:14px;color:var(--mute)}section>.dg{margin-top:
 [data-tema=koyu] .kpk img{background:linear-gradient(#f6f4ee,#f6f4ee) center/86% 90% no-repeat}   /* kapağın saydam yerleri kararmasın */
 /* konu anlatımı tahtası karanlıkta da defter kâğıdıdır */
 .voyn{--ink:#23324a;--mute:#5d6b82;color:#23324a;background:#fdfdfa!important}[data-tema=koyu] .voyn{border-color:#4a5b78}
+/* ders yolu (Ö, 2026-12-31): ana sayfadaki kart, yol sayfası, adım ve ders bitişi */
+.ykr{background:var(--kagit);border:2px solid var(--kr);border-radius:16px;padding:12px 14px 4px}.ykr .yus{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute)}.ykr>b{display:block;font-weight:800;font-size:21px;line-height:1.3}
+.ycz{display:flex;gap:4px;margin:9px 0 12px;width:100%}.ycz i{flex:1;height:9px;border-radius:5px;background:linear-gradient(90deg,var(--ok) var(--p,0%),var(--cukur) 0)}
+.ydv,.yw a.ydv{border:0;font-family:inherit;cursor:pointer;display:grid;align-content:center;justify-items:center;width:100%;min-height:58px;padding:6px 14px;border-radius:14px;background:var(--kr);color:var(--krust);text-align:center;line-height:1.25}.ydv b{font-weight:800;font-size:18px}.ydv small{font-size:14.5px;font-weight:700}
+.ytm,.yw a.ytm{display:grid;place-items:center;min-height:46px;font-size:15px;font-weight:800;color:var(--kr)}
+.yalt1{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.yls{position:relative}.yls::before{content:"";position:absolute;left:15px;top:20px;bottom:24px;width:3px;background:var(--soft)}.yls h2{font:800 14.5px/1.2 Nunito,sans-serif;color:var(--kr);margin:0;padding:12px 0 4px 48px}
+.yad{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:50px;font-weight:700;font-size:16.5px;line-height:1.3;border-radius:12px;padding-right:8px}.yad small{font-size:14px;color:var(--mute)}.yad:hover,.yad.su{background:var(--krbg)}.yad.su{font-weight:800}
+.ynk{position:relative;display:grid;place-items:center;width:28px;height:28px;margin:0 3px;border-radius:50%;background:var(--kagit);border:3px solid var(--soft)}.su .ynk{border-color:var(--kr)}.su .ynk:not(.tam)::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--kr)}
+.ynk.tam{background:var(--ok)}.ynk.tam{border-color:var(--ok)}.ynk.tam::after{content:"";width:7px;height:12px;border:solid var(--krust);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.ysr{margin:14px 0 0;font-size:15px;font-weight:800;text-align:center}.yw .ysr a{display:grid;place-items:center;min-height:46px;color:var(--kr)}
+.ybt{text-align:center;padding-top:26px}.ybt>.ynk{width:72px;height:72px;margin:0 auto}.ybt>.ynk::after{width:18px;height:32px;border-width:0 6px 6px 0}.ybt h1{font:800 32px/1.2 Nunito,sans-serif;margin:12px 0 0}.ybt p{margin:2px 0 12px;color:var(--mute)}
+.yoz{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:18px 0 14px}.yoz span{background:var(--kagit);border:2px solid var(--soft);border-radius:12px;padding:10px 4px;font-size:14px;line-height:1.25;color:var(--mute)}.yoz b{display:block;font-weight:800;font-size:22px;line-height:1.3;color:var(--ink)}
+.ynt{display:block;padding:12px 14px;border-radius:12px;background:var(--krbg);font-size:15.5px;line-height:1.4;text-align:start}
+.yalti{padding:22px 0 12px;width:100%}.yalti>small{display:block;font-size:14.5px;font-weight:700;color:var(--mute)}.yik{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.yik>*,.yw .yik>*{display:grid;place-items:center;min-height:50px;padding:4px 8px;border:2px solid var(--soft);border-radius:14px;background:var(--kagit);color:var(--ink);font:800 15.5px/1.2 Nunito,sans-serif;text-align:center}
+.alt.yalti{background:linear-gradient(var(--paper0),var(--paper) 20px)}.yad bdi,.ykr bdi,.ydv bdi,.ybt bdi,.ysr bdi{font-family:"Noto Naskh Arabic",serif;white-space:nowrap}.ybt .nw{white-space:nowrap}.yik>*{cursor:pointer}
+.yik>:hover{border-color:var(--kr)}.ysy{margin:8px 0;font-size:15px;color:var(--mute);text-align:center}

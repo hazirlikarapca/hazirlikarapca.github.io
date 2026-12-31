@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ders yolu · Hazırlık Arapça</title>
+<meta name="description" content="Dersin adımları sırayla: kelimeler, etkinlikler, konu anlatımı ve ders testi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+/* Boş ekran koruması (2026-12-31): kur.py her sayfanın başına gömer. Dosya eksik inerse ya da kod hata verirse sayfa bir kez dosyaları tazeleyip
+   kendisi yeniden açılır; yine olmazsa uyarı ve sebep gösterilir. Eski telefonda da çalışsın diye bilerek eski yazımla (var, function) yazıldı. */
+(function () {
+  var H = [], AN = 'ha-yeniden:' + location.pathname, bitti = false;
+  addEventListener('error', function (e) { var t = e.target;
+    if (t && t.tagName === 'SCRIPT') H.push('inmedi: ' + t.src.replace(/^.*\/\/[^\/]*\//, '')); else if (e.message) H.push(e.message + ' (' + String(e.filename || '').split('/').pop().split('?')[0] + ':' + e.lineno + ')'); }, true);
+  function oku() { try { return sessionStorage.getItem(AN); } catch (e) { return '1'; } }
+  function yaz(v) { try { if (v) sessionStorage.setItem(AN, v); else sessionStorage.removeItem(AN); return true; } catch (e) { return false; } }
+  /* içerik geldi mi: main boş, yalnız bekleme yazısı var ya da bütün listeler gizli kaldıysa gelmedi */
+  function bos() { var m = document.querySelector('main'), d; if (!m) return false; if (!m.children.length) return true;
+    if (m.querySelector('.bekle')) return m.querySelector('.bekle').className.indexOf('uzun') < 0 || H.length > 0;
+    d = m.querySelectorAll('.dft'); return d.length > 0 && !m.querySelector('.dft:not([hidden])'); }
+  function uyar() { var m = document.querySelector('main'), v = /OS (\d+[_\d]*) like Mac/.exec(navigator.userAgent), k = document.createElement('div'), p, b;
+    if (document.getElementById('acilmadi')) return; k.id = 'acilmadi'; k.setAttribute('role', 'alert'); k.style.cssText = 'padding:28px 4px;text-align:center';
+    p = document.createElement('p'); p.textContent = 'Sayfa açılamadı. İnternet bağlantını kontrol edip yeniden dene.'; k.appendChild(p);
+    b = document.createElement('button'); b.textContent = 'Yeniden dene'; b.style.cssText = 'min-height:48px;padding:8px 22px;border:0;border-radius:12px;background:#c92a2a;color:#fff;font:inherit;font-weight:800'; b.onclick = function () { b.disabled = true; tazele(); }; k.appendChild(b);
+    p = document.createElement('p'); p.style.cssText = 'font-size:13px;opacity:.75;word-break:break-word'; p.textContent = 'Açılmıyorsa bu ekranın resmini öğretmenine gönder. ' + (v ? 'iOS ' + v[1].replace(/_/g, '.') + '. ' : '') + (H.slice(0, 3).join(' · ') || 'kod çalışmadı'); k.appendChild(p);
+    if (m.querySelector('.bekle')) m.innerHTML = ''; m.insertBefore(k, m.firstChild); }
+  /* dosyalar tarayıcının sakladığı kopyadan değil, yeniden siteden alınır */
+  function tazele() { var L = [], i, s = document.scripts, n, git = function () { if (!bitti) { bitti = true; location.reload(); } };
+    for (i = 0; i < s.length; i++) if (s[i].src) L.push(s[i].src); n = L.length; setTimeout(git, 8000); if (!n || !window.fetch) return git();
+    L.forEach(function (u) { var son = function () { if (!--n) git(); }; fetch(u, {cache: 'reload'}).then(function (r) { return r.text(); }).then(son, son); }); }
+  function bak() { if (!bos()) { yaz(''); return; } if (!oku() && yaz('1')) tazele(); else uyar(); }
+  document.addEventListener('DOMContentLoaded', function () { setTimeout(bak, 300); });
+  setTimeout(function () { if (document.readyState === 'loading' && bos()) uyar(); }, 20000);
+})();
+</script>
+<script src="../ayar.js?v=b839b638"></script>
+<script src="../uye.js?v=b8dca90b"></script>
+<link rel="stylesheet" href="../ortak.css?v=528081e9">
+<link rel="stylesheet" href="../yeni.css?v=e75bb288">
+<link rel="stylesheet" href="../menu.css?v=9740d045">
+</head>
+<body class="mn">
+<header class="yw" id="bas"></header>
+<main class="yw" id="ana"><p class="bekle">Ders yolu açılıyor…</p></main>
+<footer class="yw"><div class="yalt">Adımları sırayla yap ya da istediğine dokun. Yaptıkların her yerde işaretlenir.</div></footer>
+<script src="../ilerleme.js?v=1c1060c1"></script>
+<script src="../yol-veri.js?v=8fd111e9"></script>
+<script src="../yol.js?v=2e784322"></script>
+<script src="../yol-sayfa.js?v=d1d79fb0"></script>
+<nav class="altm" aria-label="Menü"><div><a href="../" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Ana sayfa</a><a href="../kelime/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12v14H4zM8 6V3.5h12V17h-4M7.5 11h5M7.5 15h5"/></svg>Kelimeler</a><a href="../konular/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM12 16v4M8 20h8M10.5 8.2v4.6l4-2.3z"/></svg>Konular</a><a href="../hesabim/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4.5 20.5c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/></svg>Hesabım</a></div></nav>
+</body>
+</html>

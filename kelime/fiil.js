@@ -26,7 +26,8 @@ window.FIIL = (() => {
     'konuşur': 'konuşmak', 'konuşur, bahseder': 'konuşmak, bahsetmek', 'yürür, ilerler': 'yürümek, ilerlemek', 'yürür': 'yürümek', 'bilir, tanır': 'bilmek, tanımak', 'bilir': 'bilmek',
     'kullanır': 'kullanmak', 'gücü yeter': 'gücü yetmek', 'yapabilir, gücü yeter': 'yapabilmek, gücü yetmek', 'oturur': 'oturmak', 'bakar': 'bakmak', 'seyreder, izler': 'seyretmek, izlemek',
     'iner': 'inmek', 'havalanır, kalkar': 'havalanmak, kalkmak', 'kazanır': 'kazanmak', 'kazanır, galip gelir': 'kazanmak, galip gelmek', 'tercih eder': 'tercih etmek',
-    'buluşur': 'buluşmak', 'görüşür': 'görüşmek', 'zarar verir': 'zarar vermek', 'fayda verir': 'fayda vermek'};
+    'buluşur': 'buluşmak', 'görüşür': 'görüşmek', 'zarar verir': 'zarar vermek', 'fayda verir': 'fayda vermek',
+    'görünür, ortaya çıkar': 'görünmek, ortaya çıkmak', 'görünür': 'görünmek', 'yağar': 'yağmak', 'düşer, yağar': 'düşmek, yağmak', 'uçar': 'uçmak', 'havada süzülür, uçar': 'havada süzülmek, uçmak', 'hayal eder': 'hayal etmek', 'tasavvur eder': 'tasavvur etmek'};
   return {gecmis: a => cek(a, gecmis), simdi: a => cek(a, simdi),
     mastar: a => MASTAR[a] || a,
     /* kelimenin gösterilecek anlamı */

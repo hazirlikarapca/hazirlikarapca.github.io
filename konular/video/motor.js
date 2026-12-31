@@ -4,7 +4,7 @@
 "use strict";
 const NS = "http://www.w3.org/2000/svg", W = 1920, H = 1080;
 const RENK = { n: "#23324a", h: "#7048e8", f: "#1a73e8", i: "#e8590c", y: "#2f9e44", p: "#d6336c", t: "#0c8599", g: "#6b7890", s: "#b8860b" };
-const KIT = { 1: "#2f9e44", 2: "#1a73e8", 3: "#e8590c", 4: "#7048e8" };
+const KIT = { 1: "#2f9e44", 2: "#1a73e8", 3: "#e8590c", 4: "#7048e8", 5: "#0c8599" };
 const CSS = `
 .ka-cer{position:relative;overflow:hidden;aspect-ratio:16/9;width:100%;background:#fdfdfa;color:#23324a}
 .ka-st{position:absolute;left:0;top:0;width:${W}px;height:${H}px;transform-origin:0 0;overflow:hidden;direction:ltr;text-align:left;
