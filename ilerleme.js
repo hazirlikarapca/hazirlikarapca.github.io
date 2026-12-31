@@ -21,7 +21,7 @@ const KAYIT = (() => {
   }
   /* yarıda kalan etkinliğin sorularını f'ye göre çevirir (f: kelime sırası → yeni sıra ya da null). Düşen soru sayıdan da düşer. */
   function cevir(n, y, f) {
-    if (/^esanlam/.test(n)) return y; const g = i => { const j = f(i); return j == null ? null : j; }, L = a => dz(a).map(i => g(+i)).filter(i => i != null);
+    if (/^(esanlam|pk-)/.test(n)) return y; const g = i => { const j = f(i); return j == null ? null : j; }, L = a => dz(a).map(i => g(+i)).filter(i => i != null);
     const q = y.q.map(c => { if (n === 'esles') { const e = L(c); return e.length ? e : null; } if (Array.isArray(c)) { const j = f(c[1], c[0]); return j == null ? null : [c[0], j]; } return g(c); });
     const i = y.i - q.slice(0, y.i).filter(c => c == null).length, Q = q.filter(c => c != null); if (!Q.length) return null;
     const o = {...y, q: Q, i, yan: L(y.yan)}; if (y.eksik) o.eksik = L(y.eksik);

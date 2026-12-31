@@ -205,6 +205,9 @@ const ETK = {   /* t: ad, d: sağdaki sayı */
 };
 const SIRA = ['kart', 'anlam', KHARF.length >= 4 && 'harf', KE.length >= 3 && 'esles', ...ESN, KC.length && 'bosluk', KSIRA.length >= 3 && 'sirala', 'test'].filter(Boolean);
 window.DERSADIM = SIRA.map(k => [k, ETK[k].t, ETK[k].d]);   /* kur.py yol-veri.js'i bundan üretir */
+/* konu etkinlikleri: pk-<video kimliği>. Kelime yüzdesine (P.et) girmez. */
+const PKN = {}; (DR.vid || []).forEach(w => { if (w.n && window.PEK && PEK[w.id]) { PKN['pk-' + w.id] = PEK[w.id]; ETK['pk-' + w.id] = {t: 'Etkinlik: ' + w.ad.split(':')[0], d: w.n + ' soru'}; } });
+const PK = () => PKN[A.name];
 const siradaki = haric => SIRA.find(k => k !== haric && (P.sur[k] || P.best[k] == null));
 /* defter (Ö, 2026-12-30, 1. örnek): çember alıştırmanın yapılan kısmı, altta karışık 10 soru */
 function satir(k) {
@@ -249,28 +252,29 @@ function shell(inner, withProg = true) {
 }
 /* Yarıda kalan etkinlik cihazda saklanır (Ö, 2026-12-30: bütün etkinlikler). Her cevapta yazılır; cevaplanan soru, "Sonraki soru"ya basılmasa da sayılır.
    P.sur[ad] = {q: sorular, i: sıra, ok, z: yazıldığı an, s: [yapılan, toplam], yn: sıradaki soruda yanlış yapıldı, yan: yanlış kelimeler, m/b: eşleşenler / yanlış eşleşenler, kartta tur…} */
-const kod = x => A.name === 'kart' ? x.i : ESO(A.name) ? 0 : x.el ? x.el.map(e => e.i) : KARMA() ? [x.tip, x.e.i] : x.e.i;
+const kod = x => A.name === 'kart' || PK() ? x.i : ESO(A.name) ? 0 : x.el ? x.el.map(e => e.i) : KARMA() ? [x.tip, x.e.i] : x.e.i;
 function sakla(cevap) {
   if (TKR || !A.name) return;
   const i = A.i + (cevap ? 1 : 0), es = A.m;
   P.sur[A.name] = {q: A.list.map(kod), i, ok: A.ok, z: Date.now(), s: es ? [A.mTop, A.total] : [i, A.list.length], yan: [...(A.yan || [])].map(e => e.i),
-    ...(!cevap && !es && A.first === false ? {yn: 1} : {}), ...(es ? {m: cevap ? [] : [...A.m], b: cevap ? [] : [...A.mBad]} : {}),
+    ...(PK() ? {v: PK().v} : {}), ...(!cevap && !es && A.first === false ? {yn: 1} : {}), ...(es ? {m: cevap ? [] : [...A.m], b: cevap ? [] : [...A.mBad]} : {}),
     ...(A.name === 'kart' ? {tur: A.tur, ogr: A.ogr, N: A.N, eksik: A.eksik.map(x => x.i)} : {})};
   kaydet();
 }
 /* saklanan soru yeniden kurulur; dersten çıkan ya da artık o etkinliğe uymayan kelimenin sorusu düşer, kalanı sürer */
 const uyar = (n, i) => { const e = KH[i]; return !!e && !e.tk && (n === 'esles' ? KE : n === 'bosluk' ? KC : n === 'harf' ? KHARF : n === 'sirala' ? KSIRA : K).includes(e); };
 function soruKur(n, c) {
-  if (ESO(n)) return 0;
+  if (ESO(n)) return 0; if (PKN[n]) return pkSoru(n, c);
   if (n === 'esles') { const el = c.map(i => KH[i]); return el.length && el.every(e => KE.includes(e)) ? {el} : null; }
   const [tip, i] = Array.isArray(c) ? c : [n, c], e = KH[i]; if (!e || e.tk) return null;
   return tip === 'kart' ? e : tip === 'anlam' ? anlamQ(e) : tip === 'bosluk' ? (KC.includes(e) ? boslukQ(e) : null) : tip === 'harf' ? (KHARF.includes(e) ? harfQ(e) : null) : tip === 'sirala' ? (KSIRA.includes(e) ? siraQ(e) : null) : null;
 }
 function surdur(n) {
   const z = !TKR && P.sur[n]; if (!z) return null;
+  if (PKN[n] && z.v !== PKN[n].v) { surSil(n); kaydet(); return null; }   /* sorular yenilenmiş */
   const s = HA.cevir(n, z, (i, tip) => uyar(tip || n, i) ? i : null), list = s ? s.q.map(c => soruKur(n, c)) : [null];
   if (list.includes(null) || n === 'kart' && s.i >= list.length && !s.eksik?.length) { surSil(n); kaydet(); return null; }
-  return {...s, list, yan: new Set((s.yan || []).map(i => KH[i]).filter(Boolean))};
+  return {...s, list, yan: new Set((s.yan || []).map(i => PKN[n] ? pkSoru(n, i) : KH[i]).filter(Boolean))};
 }
 /* etkinliği kaldığı yerden ya da baştan başlatır */
 function basla(name, yeni, ek = {}) {
@@ -298,16 +302,16 @@ function endScreen() {
   if (!TKR && A.name !== 'karma' && A.ok >= once) P.best[A.name] = A.ok + '/' + n;
   HA.deneme(TKR ? {b: 0, m: 'Tekrar zamanı', e: 'tekrar', a: 'Karışık tekrar', y: 'kelime/tekrar/', o: A.ok, n} : {b: V.kitap, d: V.ders, m: V.baslik, e: A.name, a: TITLE(A.name), y: `kelime/kitap${V.kitap}/ders${String(V.ders).padStart(2, '0')}/#${A.name}`, o: A.ok, n});
   kaydet();
-  const s = !TKR && siradaki(A.name), yr = TKR || A.name === 'karma' || A.name === 'zor' ? '' : yolGec(A.name); TEKRAR = '';
-  const yan = [...(A.yan || [])], bt = (c, a, t) => `<button class="btn ${c}" ${a}>${t}</button>`;
+  const s = !TKR && !PK() && siradaki(A.name), yr = TKR || A.name === 'karma' || A.name === 'zor' ? '' : yolGec(A.name); TEKRAR = '';
+  const yan = [...(A.yan || [])].filter(e => e.k), bt = (c, a, t) => `<button class="btn ${c}" ${a}>${t}</button>`;
   shell(`<div class="end"><b>${A.ok} / ${n}</b><p>${A.name === 'kart' ? 'ilk seferde bildiğin kelimeler' : 'ilk denemede doğru'}</p></div>
-    ${yan.length ? `<div class="bdb"><h2 class="ara">Bir daha bak</h2><div class="dft">${yan.map(e => `<button class="sr" data-say="${esc(e.au)}"><span>${esc(e.a)}</span>${KW(e.k)}</button>`).join('')}</div></div>` : ''}
+    ${yan.length ? `<div class="bdb"><h2 class="ara">Bir daha bak</h2><div class="dft ${PK() ? 'pky' : ''}">${yan.map(e => `<button class="sr" data-say="${esc(e.au)}"><span>${esc(e.a)}</span>${KW(e.k)}</button>`).join('')}</div></div>` : ''}
     ${YOLDA && A.name !== 'karma' && A.name !== 'zor' ? `<div class="alt yalti"><small>${YOL.sayi(YX, P)} / ${YX.a.length} adım yapıldı</small>${YOL.cubuk(YX, P)}${yolDevam(yr)}<div class="yik"><button data-again>Yeniden</button><a href="${YOLA}">Ders yolu</a></div></div></div>` : `<div class="brow alt son">${TKR ? bt('pri', 'data-yeni', 'Yeni tur') + bt('', 'data-home', 'Ana sayfa')
       : A.name === 'karma' ? bt('pri', 'data-again', '10 soru daha') + bt('', 'data-home', 'Bitir')
       : (s ? bt('pri', `data-go="${s}"`, 'Sıradaki: ' + esc(ETK[s].t)) : '') + bt(s ? '' : 'pri', 'data-again', 'Yeniden') + bt('', 'data-home', 'Bitir')}</div>`}`, false);
 }
 const cur = () => A.list[A.i];
-function render() { A.first = true; A.tries = 0; const q = cur(); (KARMA() ? R[q.tip] : R[A.name])(q); }
+function render() { A.first = true; A.tries = 0; const q = cur(); (PK() ? R.pk : KARMA() ? R[q.tip] : R[A.name])(q); }
 const KARMA = () => A.name === 'test' || A.name === 'zor' || A.name === 'tekrar' || A.name === 'karma';
 function nextQ() { A.i++; A.first = true; if (A.i >= A.list.length) { endScreen(); return; } sakla(); if (araVakti()) ara(); else render(); }
 function showNext() { const n = $('#nx'); if (n) { n.hidden = false; n.focus({preventScroll: true}); } }
@@ -319,7 +323,7 @@ function done(okFirst, src, delay = 300, e) {
   beep(true); if (src) setTimeout(() => oto(src), delay); showNext(); sigdir();
 }
 /* cevap küçük ekrana sığmazsa yanlış şıklar kapanır, bildirim yukarı gelir (yalnız taşınca) */
-function sigdir() { const d = document.documentElement; if ($('#ana .opt.good') && d.scrollHeight > d.clientHeight) $('#ana .box').classList.add('dar'); }
+function sigdir() { const d = document.documentElement; if ($('#ana .opts.sk:not(.ktu) .opt.good') && d.scrollHeight > d.clientHeight) $('#ana .box').classList.add('dar'); }
 function miss() { A.first = false; A.tries++; sakla(); beep(false); }
 const nxBtn = () => `<div class="brow alt"><button class="btn pri" id="nx" hidden>${A.i + 1 < A.list.length ? (A.round ? 'Sonraki tur' : 'Sonraki soru') : 'Sonucu gör'}</button></div>`;
 const fb = (cls, html) => { const f = $('#fb'); f.className = 'fb ' + (f.classList.contains('kisa') ? 'kisa ' : '') + cls; if (!html) { f.innerHTML = ''; return; } f.innerHTML = `<div class="fbk">${html}</div>`; };
@@ -494,7 +498,51 @@ function boslukCevap(b) {
     fb('no', BS('Seçtiğin kelime boşluğa uymuyor.') + CF(AR(esc(s.h)), s.a) + (q.e.n ? IPC('İpucu', SAT(q.e.n)) : '') + (A.tries >= 2 ? IPC('Aranan kelimenin anlamı', `<span>“${esc(q.e.a)}”</span>`) : '')); }
 }
 
+/* ---------- konu etkinlikleri (Ö, 2026-12-31, KURAL §5.6): konu anlatımının pekiştirmesi, kitaptaki etkinlikler örnek alınır.
+   Veri: konular/etkinlik/<video kimliği>.js, uretim/yeni-duzen/etkinlik/ üretir ve denetler. PEK[id] = {v: sürüm, b: [{t, y: yönerge, kr: 1 ise karışık sorulur, q: [soru, …]}]}
+   soru: o: [[şık, seçilirse çıkan ipucu], …], doğrusu d'nci (yoksa ilk); c: boşluklu cümle (…), w: üstte büyük yazı, tw: üstte Türkçe, m: soruda görünen anlam, ot: şıklar Türkçe,
+   ip: ikinci yanlışta ipucu, a: doğruda açıklama, k / an: sorunun tam Arapçası ve anlamı, au: sesi, s: kitap sayfası, sa: çizilecek saat, rk: gösterilecek renk; p: eşleştirme çiftleri [[a, b, ipucu, doğruda yazı], …], pa: onların sesleri; şıkkın üçüncü öğesi sesi; dn: 1 ise kelime baştan dinletilir */
+const PKA = a => a ? '../../../konular/etkinlik/ses/' + a + '.mp3' : null;
+const pkSoru = (n, id) => { const [i, j] = String(id).split('.'), b = PKN[n].b[i], q = b && b.q[j]; return q ? {t: b.t, y: b.y, kt: b.kt, ...q, au: PKA(q.au), i: id, bi: +i} : null; };
+const pkList = n => PKN[n].b.flatMap((b, i) => { const L = b.q.map((q, j) => pkSoru(n, i + '.' + j)); return b.kr ? shuffle(L) : L; });
+const saatCiz = s => { const [h, m] = s.split(':').map(Number), ibre = (a, r, w, c) => { const x = a * Math.PI / 180; return `<line x1="${60 - Math.sin(x) * 8}" y1="${60 + Math.cos(x) * 8}" x2="${60 + Math.sin(x) * r}" y2="${60 - Math.cos(x) * r}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`; };
+  return `<svg class="pks" viewBox="0 0 120 120" role="img" aria-label="Saat ${s}"><circle cx="60" cy="60" r="56" fill="var(--kagit)" stroke="var(--kr)" stroke-width="6"/>${[...Array(60)].map((_, i) => { const x = i * Math.PI / 30, r = i % 5 ? 49.5 : 47; return `<line x1="${60 + Math.sin(x) * r}" y1="${60 - Math.cos(x) * r}" x2="${60 + Math.sin(x) * 52}" y2="${60 - Math.cos(x) * 52}" stroke="var(--ink)" stroke-width="${i % 5 ? .7 : 1.8}"/>`; }).join('')}${[...Array(12)].map((_, i) => { const x = (i + 1) * Math.PI / 6; return `<text x="${60 + Math.sin(x) * 39}" y="${64 - Math.cos(x) * 39}" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)" font-family="Nunito,sans-serif">${i + 1}</text>`; }).join('')}${ibre((h % 12 + m / 60) * 30, 23, 5.5, 'var(--ink)')}${ibre(m * 6, 41, 3.2, 'var(--no)')}<circle cx="60" cy="60" r="4" fill="var(--ink)"/></svg>`; };
+R.pk = q => {
+  const n = q.kt ? q.kt.length : 0, ust = `<p class="ins">${arMix(q.y)}</p>${q.s ? `<p style="margin:0"><span class="kit k${q.s[0]}">${q.s[0]}. kitap s.${q.s[1]}</span></p>` : ''}${q.sa ? saatCiz(q.sa) : ''}${q.rk ? `<span class="pkr" style="background:${q.rk}" role="img" aria-label="renk"></span>` : ''}`
+    + (q.dn ? spk(q.au, 'big') : '') + (q.w ? `<div class="word pkw ${q.w.length > 13 ? 'uz' : ''}">${AR(esc(q.w))}</div>` : '') + (q.tw ? `<div class="mean pkw">${esc(q.tw)}</div>` : '')
+    + (q.c ? `<p class="snt ar">${esc(q.c).replace('…', '<span class="blank" id="bl">……</span>')}</p>` : '') + (q.m ? `<p class="pkm">${arMix(q.m)}</p>` : '');
+  let orta;
+  if (q.t === 'esles') { A.sel = {}; A.eOk = 0; const L = shuffle(q.p.map((p, i) => i)), S = shuffle(L), kt = (i, y) => `<button class="mi" data-side="${'LR'[y]}" data-id="${i}">${/[؀-ۿ]/.test(q.p[i][y]) ? AR(esc(q.p[i][y])) : esc(q.p[i][y])}</button>`;
+    orta = `<div class="match pkes"><div class="mcol">${S.map(i => kt(i, 1)).join('')}</div><div class="mcol">${L.map(i => kt(i, 0)).join('')}</div></div>`; }
+  else if (q.t === 'dok') orta = `<div class="dok">${q.o.map((o, i) => `<button class="opt" data-o="${i}">${AR(esc(o[0]))}</button>`).join('')}</div>`;
+  else if (q.t === 'kutu') orta = `<div class="opts sk ktu n${n}">${q.kt.map((k, i) => `<button class="opt" data-o="${i}"><span class="ktb">${arMix(k)}</span><span class="kti ar">${A.list.slice(0, A.i).filter(x => x.bi === q.bi && x.d === i).map(x => `<span>${esc(x.w)}</span>`).join('')}</span></button>`).join('')}</div>`;
+  else orta = optBtns(q.o.map((o, i) => ({id: i, t: o[0]})), !q.ot);
+  shell(`${ust}${orta}<div class="fb" id="fb"></div>${nxBtn()}`); if (q.t === 'sec') sikSigdir(); if (q.dn) setTimeout(() => oto(q.au), 300);
+};
+const pkBitti = (q, bas) => { fb('ok', BS(bas) + (q.k ? CF(AR(esc(q.k)), q.an) : '') + (q.a ? SAT(q.a) : '')); if (!A.first) yanEkle(q); done(A.first, q.au, 250); };
+const pkYanlis = (q, ipucu) => fb('no', SAT(ipucu) + (A.tries >= 2 && q.ip ? IPC('İpucu', SAT(q.ip)) : '<span>Tekrar dene.</span>'));
+function pkCevap(b) {
+  const q = cur(), i = +b.dataset.o;
+  if (i !== (q.d || 0)) { miss(); bump(b); if (q.t !== 'dok') b.disabled = true; if (q.o[i][2]) play(PKA(q.o[i][2])); pkYanlis(q, q.o[i][1]); return; }
+  $$('#ana .opt').forEach(x => { x.disabled = true; x.classList.remove('bad'); }); b.classList.add('good');
+  const bl = $('#bl'); if (bl) { bl.textContent = q.o[i][0]; bl.classList.add('fill'); }
+  if (q.t === 'kutu') b.querySelector('.kti').insertAdjacentHTML('beforeend', `<span class="yni">${esc(q.w)}</span>`);
+  pkBitti(q, 'Doğru!');
+}
+function pkEsles(b) {
+  const q = cur(), y = b.dataset.side, s = q.pa && q.pa[+b.dataset.id][y === 'L' ? 0 : 1]; if (s) play(PKA(s)); if (A.sel[y]) A.sel[y].classList.remove('sel'); A.sel[y] = b; b.classList.add('sel');
+  if (!A.sel.L || !A.sel.R) return;
+  const l = A.sel.L, r = A.sel.R, p = q.p[+l.dataset.id]; A.sel = {}; [l, r].forEach(x => x.classList.remove('sel'));
+  if (l.dataset.id !== r.dataset.id) { miss(); [l, r].forEach(bump); setTimeout(() => [l, r].forEach(x => x.classList.remove('bad')), 900); fb('no', BS('Eşleşmedi.') + SAT(p[2]) + '<span>Tekrar dene.</span>'); return; }
+  [l, r].forEach(x => { x.classList.remove('bad'); x.classList.add('good'); x.disabled = true; });
+  if (++A.eOk < q.p.length) { beep(true); fb('ok', BS('Doğru!') + SAT(p[3] || p[2])); } else pkBitti(q, 'Hepsi eşleşti!');
+}
+Object.keys(PKN).forEach(n => { HOWTO[n] = PKN[n].n; });
+
 /* ========== 3. KONU: yalnız konu anlatımı videoları (Ö, 2026-12-30). Yazılı anlatım ve kısa kontrol arsiv/yazili-anlatim içinde. */
+/* videonun altında etkinliği */
+const konuEtk = () => $$('.vsat').forEach((b, i) => { const k = 'pk-' + DR.vid[i].id; if (!PKN[k]) return; const y = P.sur[k], s = P.best[k];
+  b.insertAdjacentHTML('afterend', `<button class="str vetk" data-go="${k}"><span class="cmb ${s ? 'tam' : ''}" style="--p:${s ? 100 : y && y.s ? Math.round(y.s[0] / y.s[1] * 100) : 0}"></span><span class="or"><b>Etkinlik</b><small>${y && y.s && y.s[0] ? `${y.s[0]} / ${y.s[1]} yapıldı` : s ? 'En iyi sonucun: ' + s.replace('/', ' / ') : ETK[k].d}</small></span></button>`); });
 function konu(id) { bas(YOLDA ? YOLA : '#ders', YOLDA ? 'Ders yolu' : DNO, 'Konu', V.ar); $('#ana').innerHTML = YOLDA && id ? '<div id="yvd"></div>' : ''; }
 
 /* ---------- başlatıcılar ve yönlendirme */
@@ -520,11 +568,12 @@ const START = {
   test: () => basla('test', () => { const b = pick(KC, 7).map(boslukQ); return shuffle([...pick(K, 15 - b.length).map(anlamQ), ...b]); }),
   karma: () => basla('karma', karmaList),
   zor: () => { const z = ZOR(); if (!z.length && !P.sur.zor) { location.hash = 'alistirma'; return; } basla('zor', () => shuffle(z).map(anlamQ)); },
+  ...Object.fromEntries(Object.keys(PKN).map(n => [n, () => basla(n, () => pkList(n))])),
   tekrar: () => { A = {name: 'tekrar', list: K.map(e => e.b >= 2 && KHARF.includes(e) ? harfQ(e) : anlamQ(e)), i: 0, ok: 0}; render(); }
 };
 const STEP = {ders: giris, kelimeler, alistirma, ...(DR.vid ? {dilbilgisi: konu} : {})};
 /* alt menüde açık olan bölüm; menü bu dosyadan sonra geldiği için sayfa yüklenince bir kez daha */
-const menuIsaret = h => $$('.altm a').forEach((a, i) => { i === (YOLDA ? 0 : h === 'dilbilgisi' ? 2 : h === 'ders' || TKR ? 0 : 1) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }) || YER.sekme();
+const menuIsaret = h => $$('.altm a').forEach((a, i) => { i === (YOLDA ? 0 : h === 'dilbilgisi' || PKN[h] ? 2 : h === 'ders' || TKR ? 0 : 1) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }) || YER.sekme();
 document.addEventListener('DOMContentLoaded', () => { const h = location.hash.slice(1) || 'ders'; menuIsaret(/^konu-/.test(h) ? 'dilbilgisi' : h); });
 function route() {
   if (TKR) { document.body.classList.add('soru'); START.tekrar(); return; }
@@ -533,7 +582,7 @@ function route() {
   if (h === 'cemi' || h === 'muennes') { location.replace('#alistirma'); return; }   /* kaldırılan etkinliklerin eski adresi */
   const ya = vs ? 'konu-' + vs : h;
   /* kelimeler öğretmenin tablosundan değişip bir etkinlik düştüyse yol orada takılmaz */
-  if (YOLDA && YX.a.some(a => a[0] === ya) && (vs ? !DR.vid.some(v => v.id === vs) : !STEP[h] && !SIRA.includes(h))) { yolAtla(ya); return; }
+  if (YOLDA && YX.a.some(a => a[0] === ya) && (vs ? !DR.vid.some(v => v.id === vs) : !STEP[h] && !SIRA.includes(h) && !PKN[h])) { yolAtla(ya); return; }
   if (yolSor(ya)) { stopAudio(); menuIsaret(h); YER.git(true); return; }
   const soru = !STEP[h] && !!START[h];
   stopAudio(); document.body.classList.toggle('soru', soru);
@@ -541,7 +590,7 @@ function route() {
   if (h === 'ders') DERSTEN = true;
   menuIsaret(h);
   if (STEP[h]) STEP[h](vs); else if (START[h]) START[h](); else { location.replace('#ders'); return; }
-  if (h === 'dilbilgisi' && DR.vid && window.KonuVideo) { KonuVideo.kur($('#ana'), YOLDA && vs ? DR.vid.filter(v => v.id === vs) : DR.vid, vs); if (vs) yolVideo(vs); }
+  if (h === 'dilbilgisi' && DR.vid && window.KonuVideo) { KonuVideo.kur($('#ana'), YOLDA && vs ? DR.vid.filter(v => v.id === vs) : DR.vid, vs); if (!YOLDA) konuEtk(); if (vs) yolVideo(vs); }
   YER.git(soru || !!vs);
 }
 document.addEventListener('click', e => {
@@ -550,7 +599,7 @@ document.addEventListener('click', e => {
   const te = e.target.closest('[data-tekrarla]'); if (te) { TEKRAR = te.dataset.tekrarla; route(); return; }
   if (e.target.closest('[data-bakti]')) { if (!P.bak) P.bak = Date.now(); kaydet(); yolGec('kelimeler'); if (YOLDA) { const s = YOL.sira(); location.href = s ? s.url : YOLA; } return; }
   const g = e.target.closest('[data-go]'); if (g) { if (location.hash === '#' + g.dataset.go) route(); else location.hash = g.dataset.go; return; }
-  if (e.target.closest('[data-home]')) { if (TKR) location.href = '../../'; else if (YOLDA) location.href = YOLA; else location.hash = 'alistirma'; return; }
+  if (e.target.closest('[data-home]')) { if (TKR) location.href = '../../'; else if (YOLDA) location.href = YOLA; else location.hash = PK() ? 'dilbilgisi' : 'alistirma'; return; }
   if (e.target.closest('[data-yeni]')) { location.reload(); return; }
   if (e.target.closest('#dvm')) { A.done = false; render(); window.scrollTo(0, 0); return; }
   const yr = e.target.closest('#yrd'); if (yr) { const y = $('#yard'); y.hidden = !y.hidden; yr.setAttribute('aria-expanded', !y.hidden); return; }
@@ -563,8 +612,9 @@ document.addEventListener('click', e => {
   const kb = e.target.closest('[data-kart]'); if (kb) { kartKarar(kb.dataset.kart === '1'); return; }
   if (e.target.closest('[data-tekrar]')) { tekrarBasla(); return; }
   if (e.target.closest('#nx')) { const y0 = $('#ana .box')?.getBoundingClientRect().top; nextQ(); const b1 = $('#ana .box'); if (b1 && y0 != null) window.scrollBy(0, b1.getBoundingClientRect().top - Math.max(y0, 8)); return; }
-  const mi = e.target.closest('.mi'); if (mi && !mi.disabled) { eslesTik(mi); return; }
+  const mi = e.target.closest('.mi'); if (mi && !mi.disabled) { (PK() ? pkEsles : eslesTik)(mi); return; }
   const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  if (PK()) { pkCevap(b); return; }
   const tip = KARMA() ? cur().tip : A.name;
   ({anlam: anlamCevap, bosluk: boslukCevap})[tip]?.(b);
 });
