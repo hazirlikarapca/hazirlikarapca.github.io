@@ -112,6 +112,8 @@ body{color:var(--ink);font:600 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:c
 .dft .sr:hover{background:var(--krbg)}.dft .sr .ar{font-size:23px;line-height:1.55;font-weight:700;text-align:right}
 .dft>:last-child,.dft>:last-child>.sr:last-child{border-bottom:0}
 .ders .sr{grid-template-columns:22px 1.3em minmax(0,1.1fr) minmax(0,1fr)}.ders .sr i{font:800 16px/1 Nunito,sans-serif;color:var(--kr)}.ders .sr .ar{font-size:20px}
+.konu .gb{display:flex;align-items:baseline;gap:10px;margin:0;padding:9px 14px 8px;background:var(--krbg);font:800 16px/1.3 Nunito,sans-serif}.konu .gb b{flex:none;color:var(--kr)}.konu .sr{grid-template-columns:22px minmax(0,1.15fr) minmax(0,1fr)}.konu .gr .sr:last-child{border-bottom:0}
+.asl,.drs,.kpr{display:none}   /* yalnız bilgisayarda (genis.css) */
 .konu .sr small{display:block;font-size:13.5px;font-weight:600;color:var(--mute);margin-top:2px}.konu .sr bdi{display:inline-block}
 .dg{display:grid;place-items:center;width:100%;min-height:52px;border-radius:14px;background:var(--kr);font-weight:800;font-size:17px;text-align:center}.yw a.dg{color:var(--krust)}
 p.yr{margin:-6px 0 10px;font-size:14px;color:var(--mute)}section>.dg{margin-top:12px}

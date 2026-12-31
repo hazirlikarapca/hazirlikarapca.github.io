@@ -54,7 +54,7 @@ window.KonuVideo = (() => {
   }
 
   /* açılan oynatıcı alt menünün altında yarım kalmaz: sığmıyorsa videonun satırı üste gelir */
-  function gorun() { if (!acik || tamda) return; const m = document.querySelector('.altm'), alt = innerHeight - (m ? m.offsetHeight : 0), b = document.querySelector('header>.geri'), ust = b && /sticky|fixed/.test(getComputedStyle(b).position) ? b.offsetHeight : 0, p = acik.oyn.getBoundingClientRect(), s = acik.dugme.getBoundingClientRect(); if (p.bottom <= alt && p.top >= ust) return; scrollBy(0, (p.bottom - s.top <= alt - ust - 6 ? s.top : p.top) - ust - 6); }
+  function gorun() { if (!acik || tamda) return; const m = document.querySelector('.altm'), alt = m && m.getBoundingClientRect().top || innerHeight, /* bilgisayarda menü solda, altta yer tutmaz */ b = document.querySelector('header>.geri'), ust = b && /sticky|fixed/.test(getComputedStyle(b).position) ? b.offsetHeight : 0, p = acik.oyn.getBoundingClientRect(), s = acik.dugme.getBoundingClientRect(); if (p.bottom <= alt && p.top >= ust) return; scrollBy(0, (p.bottom - s.top <= alt - ust - 6 ? s.top : p.top) - ust - 6); }
 
   function kurOynatici(v, k, kutu, oyn, dugme) {
     const iz = IZ(v.id); let kilit = !(iz.y >= IZLENDI || iz.n), oynuyor = false, cek = false, adim = 0, S = null, e = 0, uyku = null, basla = true;

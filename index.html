@@ -48,12 +48,13 @@
 <script src="ayar.js?v=c234c5ee"></script>
 <script src="uye.js?v=b8dca90b"></script>
 <link rel="stylesheet" href="ortak.css?v=ca7a064c">
-<link rel="stylesheet" href="yeni.css?v=9e5c3595">
+<link rel="stylesheet" href="yeni.css?v=04eb2b2e">
 <link rel="stylesheet" href="menu.css?v=9740d045">
 <link rel="stylesheet" href="mobil.css?v=a88d95ec">
+<link rel="stylesheet" href="genis.css?v=1b3ffc59">
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
-<body class="mn">
+<body class="mn g-ana">
 <header class="yw"><div class="ybas"><div class="bs1"><h1 class="ely">Hazırlık Arapça</h1><p class="ar">مُرَاجَعَةُ الدُّرُوسِ</p></div></div></header>
 <main class="yw">
 <div id="son"></div>
@@ -65,7 +66,8 @@
 /* ders yolu kartı (Ö, 2026-12-31): 'Kaldığın yer' satırının yerinde, sıradaki adım */
 const ciz = () => { const s = YOL.sira(), k = document.getElementById('son'); YOL.yer();
 if (!s) k.innerHTML = `<div class="ykr"><b>Şimdilik son derstesin.</b><p class="ysy">Yeni dersler eklenince buradan devam edeceksin.</p><a class="ytm" href="yol/">Ders yolu</a></div>`;
-else { const n = YOL.sayi(s.x, s.P), bas = s.i === 0 && !n && s.x === YOLD[0]; k.innerHTML = `<div class="ykr" data-kitap="${s.x.b}"><span class="yus"><span>${s.x.b}. kitap, ${s.x.d}. ders</span><span>${n} / ${s.x.a.length} adım</span></span><b>${YOL.esc(s.x.t)}</b>${YOL.cubuk(s.x, s.P)}${YOL.dugme(s.url, bas ? 'Başla' : 'Devam et', s.ad)}<a class="ytm" href="yol/">Dersin bütün adımları</a></div>`; }
+else { const n = YOL.sayi(s.x, s.P), bas = s.i === 0 && !n && s.x === YOLD[0]; k.innerHTML = `<div class="ykr" data-kitap="${s.x.b}"><span class="yus"><span>${s.x.b}. kitap, ${s.x.d}. ders</span><span>${n} / ${s.x.a.length} adım</span></span><b>${YOL.esc(s.x.t)}</b>${YOL.cubuk(s.x, s.P)}${YOL.dugme(s.url, bas ? 'Başla' : 'Devam et', s.ad)}<a class="ytm" href="yol/">Dersin bütün adımları</a>
+  <div class="asl">${s.x.a.map(([a, ad, sag]) => { const y = YOL.yapildi(s.x, a, s.P); return `<a${a === s.k ? ' class="su" aria-current="step"' : ''} href="${YOL.esc(YOL.url(s.x, a))}"><i class="${y ? 'tam' : ''}" role="img" aria-label="${y ? 'Yapıldı' : 'Yapılmadı'}"></i><span>${YOL.adi(ad)}</span><small>${YOL.esc(sag)}</small></a>`; }).join('')}</div></div>`; }   /* .asl: yalnız bilgisayarda görünür (genis.css) */
 };
 /* kitabın altında biten ders sayısı ve ilerleme çizgisi (Ö, 2026-12-31) */
 const cizgi = () => document.querySelectorAll('.kpk a').forEach(a => { const k = YOL.kitap(a.dataset.kitap); a.querySelector('.cbk')?.remove(); a.querySelector('em').textContent = k.y || k.b ? `${k.b} / ${k.n} ders` : `${k.n} ders`; if (k.y) a.insertAdjacentHTML('beforeend', `<span class="cbk"><i style="width:${k.y}%"></i></span>`); });

@@ -600,6 +600,9 @@ const START = {
 const STEP = {ders: giris, kelimeler, alistirma, ...(DR.vid ? {dilbilgisi: konu} : {})};
 /* alt menüde açık olan bölüm; menü bu dosyadan sonra geldiği için sayfa yüklenince bir kez daha */
 const menuIsaret = h => $$('.altm a').forEach((a, i) => { i === (YOLDA || TKR ? 0 : (nereden(h) === YERI.ders ? nereden('ders') : nereden(h))[2]) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }) || YER.sekme();
+/* bilgisayarda soldaki ders listesi (genis.css) bulunulan bölümü açar: kelimeden kelimeye, konudan konuya */
+const drsYol = h => { const b = bolumu(h), kok = h === 'ders' ? '' : b === 'k' ? 'dilbilgisi' : 'kelimeler'; $$('.drs a').forEach(a => { a.hash = kok === 'dilbilgisi' && a.dataset.v === undefined ? '' : kok; });
+  const n = $('.drs'), a = $('.drs [aria-current]'); if (n && a && n.scrollHeight > n.clientHeight) n.scrollTop = a.offsetTop - n.clientHeight / 2; };
 document.addEventListener('DOMContentLoaded', () => { const h = location.hash.slice(1) || 'ders'; menuIsaret(/^konu-/.test(h) ? 'dilbilgisi' : h); });
 function route() {
   if (TKR) { document.body.classList.add('soru'); START.tekrar(); return; }
@@ -613,7 +616,7 @@ function route() {
   if (!YOLDA) gelis(h); const soru = !STEP[h] && !!START[h];
   stopAudio(); document.body.classList.toggle('soru', soru);
   if (soru && /^(harf|sirala|bosluk|esles|esanlam\d*)$/.test(h) && !SIRA.includes(h)) { location.replace('#alistirma'); return; }
-  menuIsaret(h); document.body.classList.toggle('konuda', bolumu(h) === 'k');
+  menuIsaret(h); drsYol(h); document.body.classList.toggle('konuda', bolumu(h) === 'k');
   if (STEP[h]) STEP[h](vs); else if (START[h]) START[h](); else { location.replace('#ders'); return; }
   if (h === 'dilbilgisi' && DR.vid && window.KonuVideo) { KonuVideo.kur($('#ana'), YOLDA && vs ? DR.vid.filter(v => v.id === vs) : DR.vid, vs, vidSon); if (!YOLDA) konuEtk(); if (vs) yolVideo(vs); }
   YER.git(soru || !!vs);
