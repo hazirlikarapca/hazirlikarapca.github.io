@@ -39,7 +39,7 @@
 <script src="ayar.js?v=b839b638"></script>
 <script src="uye.js?v=b8dca90b"></script>
 <link rel="stylesheet" href="ortak.css?v=528081e9">
-<link rel="stylesheet" href="yeni.css?v=e75bb288">
+<link rel="stylesheet" href="yeni.css?v=e3099577">
 <link rel="stylesheet" href="menu.css?v=9740d045">
 </head>
 <body class="mn">
@@ -48,7 +48,7 @@
 <div id="son"></div>
 <script src="ilerleme.js?v=abc6e898"></script>
 <script src="yol-veri.js?v=53f693eb"></script>
-<script src="yol.js?v=2e784322"></script>
+<script src="yol.js?v=d4e49651"></script>
 <script>
 (() => {
 /* ders yolu kartı (Ö, 2026-12-31): 'Kaldığın yer' satırının yerinde, sıradaki adım */
@@ -56,24 +56,25 @@ const ciz = () => { const s = YOL.sira(), k = document.getElementById('son'); YO
 if (!s) k.innerHTML = `<div class="ykr"><b>Şimdilik son derstesin.</b><p class="ysy">Yeni dersler eklenince buradan devam edeceksin.</p><a class="ytm" href="yol/">Ders yolu</a></div>`;
 else { const n = YOL.sayi(s.x, s.P), bas = s.i === 0 && !n && s.x === YOLD[0]; k.innerHTML = `<div class="ykr" data-kitap="${s.x.b}"><span class="yus"><span>${s.x.b}. kitap, ${s.x.d}. ders</span><span>${n} / ${s.x.a.length} adım</span></span><b>${YOL.esc(s.x.t)}</b>${YOL.cubuk(s.x, s.P)}${YOL.dugme(s.url, bas ? 'Başla' : 'Devam et', s.ad)}<a class="ytm" href="yol/">Dersin bütün adımları</a></div>`; }
 };
-const cizgi = () => document.querySelectorAll('.kpk a').forEach(a => { const og = HA.dersler().filter(x => x.kitap === +a.dataset.kitap).reduce((t, x) => t + (x.P.og || 0), 0); a.querySelector('.cbk')?.remove(); if (og) a.insertAdjacentHTML('beforeend', `<span class="cbk"><i style="width:${Math.min(100, og / a.dataset.n * 100)}%"></i></span>`); });
+/* kitabın altında biten ders sayısı ve ilerleme çizgisi (Ö, 2026-12-31) */
+const cizgi = () => document.querySelectorAll('.kpk a').forEach(a => { const k = YOL.kitap(a.dataset.kitap); a.querySelector('.cbk')?.remove(); a.querySelector('em').textContent = k.y || k.b ? `${k.b} / ${k.n} ders` : `${k.n} ders`; if (k.y) a.insertAdjacentHTML('beforeend', `<span class="cbk"><i style="width:${k.y}%"></i></span>`); });
 const hep = () => { ciz(); cizgi(); };
 ciz(); document.addEventListener('DOMContentLoaded', cizgi); addEventListener('ha-geldi', hep); addEventListener('pageshow', e => { if (e.persisted) hep(); });
 })();
 </script>
 <h2 class="ara">Kitabını seç</h2>
 <div class="kpk">
-<a data-kitap="1" data-n="582" href="kelime/kitap1/" aria-label="1. kitap: Arapçaya giriş 1"><img src="kapak/1.webp?v=201e8d1e" width="600" height="780" alt="" loading="lazy"><span><b>1. kitap</b>14 ders</span></a>
-<a data-kitap="2" data-n="383" href="kelime/kitap2/" aria-label="2. kitap: Arapçaya giriş 2"><img src="kapak/2.webp?v=dc1061e3" width="600" height="780" alt="" loading="lazy"><span><b>2. kitap</b>15 ders</span></a>
-<a data-kitap="3" data-n="351" href="kelime/kitap3/" aria-label="3. kitap: Başlangıç 1"><img src="kapak/3.webp?v=b3eb2d99" width="600" height="780" alt="" loading="lazy"><span><b>3. kitap</b>10 ders</span></a>
-<a data-kitap="4" data-n="555" href="kelime/kitap4/" aria-label="4. kitap: Başlangıç 2"><img src="kapak/4.webp?v=e93ba044" width="600" height="780" alt="" loading="lazy"><span><b>4. kitap</b>10 ders</span></a>
-<a data-kitap="5" data-n="192" href="kelime/kitap5/" aria-label="5. kitap: Orta 1, birinci bölüm"><img src="kapak/5.webp?v=b0ce0ef8" width="600" height="780" alt="" loading="lazy"><span><b>5. kitap</b>3 ders</span></a>
+<a data-kitap="1" href="kelime/kitap1/" aria-label="1. kitap: Arapçaya giriş 1"><img src="kapak/1.webp?v=201e8d1e" width="600" height="780" alt="" loading="lazy"><span><b>1. kitap</b><em>13 ders</em></span></a>
+<a data-kitap="2" href="kelime/kitap2/" aria-label="2. kitap: Arapçaya giriş 2"><img src="kapak/2.webp?v=dc1061e3" width="600" height="780" alt="" loading="lazy"><span><b>2. kitap</b><em>15 ders</em></span></a>
+<a data-kitap="3" href="kelime/kitap3/" aria-label="3. kitap: Başlangıç 1"><img src="kapak/3.webp?v=b3eb2d99" width="600" height="780" alt="" loading="lazy"><span><b>3. kitap</b><em>10 ders</em></span></a>
+<a data-kitap="4" href="kelime/kitap4/" aria-label="4. kitap: Başlangıç 2"><img src="kapak/4.webp?v=e93ba044" width="600" height="780" alt="" loading="lazy"><span><b>4. kitap</b><em>10 ders</em></span></a>
+<a data-kitap="5" href="kelime/kitap5/" aria-label="5. kitap: Orta 1, birinci bölüm"><img src="kapak/5.webp?v=b0ce0ef8" width="600" height="780" alt="" loading="lazy"><span><b>5. kitap</b><em>3 ders</em></span></a>
 <div class="yakin" data-kitap="6"><img src="kapak/6.webp?v=c33fb96a" width="600" height="780" alt="" loading="lazy"><span><b>6. kitap</b>Yakında</span></div>
 <div class="yakin" data-kitap="7"><img src="kapak/7.webp?v=3fb3f636" width="600" height="780" alt="" loading="lazy"><span><b>7. kitap</b>Yakında</span></div>
 <div class="yakin" data-kitap="8"><img src="kapak/8.webp?v=c1b33831" width="600" height="780" alt="" loading="lazy"><span><b>8. kitap</b>Yakında</span></div>
 </div>
 </main>
-<footer class="yw"><div class="yalt">Kitap serimiz: Silsiletü'l-Lisân. Kitabın altındaki çizgi, öğrendiğin kelimeleri gösterir.</div></footer>
+<footer class="yw"><div class="yalt">Kitap serimiz: Silsiletü'l-Lisân. Kitabın altında bitirdiğin dersler ve ne kadar ilerlediğin görünür.</div></footer>
 <nav class="altm" aria-label="Menü"><div><a href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Ana sayfa</a><a href="kelime/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12v14H4zM8 6V3.5h12V17h-4M7.5 11h5M7.5 15h5"/></svg>Kelimeler</a><a href="konular/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM12 16v4M8 20h8M10.5 8.2v4.6l4-2.3z"/></svg>Konular</a><a href="hesabim/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4.5 20.5c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/></svg>Hesabım</a></div></nav>
 </body>
 </html>

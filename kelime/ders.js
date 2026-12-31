@@ -112,16 +112,20 @@ function yolDevam(r) {
   if (r === 'ders') return YOL.dugme(`../../../yol/#bitti-${V.kitap}-${V.ders}`, 'Dersi bitir', '');
   const s = YOL.sira(); return s ? YOL.dugme(s.url, 'Devam et', (s.x === YX ? 'Sıradaki: ' : `${s.x.b}. kitap ${s.x.d}. ders: `) + s.ad) : '';
 }
-/* sıra bu adımda ama öğrenci onu daha önce yapmış: atla ya da tekrar et (Ö) */
+/* sıradaki adımdan başlayarak art arda kaç adım zaten yapılmış (yarıda bırakılan tekrar sayılmaz) */
+const yolHazir = s => { let i = s.i; while (i < YX.a.length && YOL.yapildi(YX, YX.a[i][0], P) && !P.sur[YX.a[i][0]]) i++; return i - s.i; };
+/* sıra bu adımda ama öğrenci onu daha önce yapmış: atla ya da tekrar et (Ö); art arda birkaç adım yapılmışsa birden geç (Ö, 2026-12-31) */
 let TEKRAR = '';
 function yolSor(k) {
   const s = YOL.sira(); if (!YOLDA || TEKRAR === k || !s || s.x !== YX || s.k !== k || P.sur[k] || !YOL.yapildi(YX, k, P)) return false;
-  const n = YX.a[s.i + 1], b = P.best[k]; A = {name: k, done: true}; document.body.classList.add('soru');
+  const n = YX.a[s.i + 1], b = P.best[k], H = yolHazir(s), nh = YX.a[s.i + H]; A = {name: k, done: true}; document.body.classList.add('soru');
   $('#bas').innerHTML = ''; $('#ana').innerHTML = `<div class="ust"><a class="kpt" href="${YOLA}" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></a></div><div class="box"><div class="ybt"><i class="ynk tam"></i><h1>${YOL.adi(s.ad)}</h1><p>${k.startsWith('konu-') ? 'Bu anlatımı daha önce izledin.' : k === 'kelimeler' ? 'Bu kelimelere daha önce baktın.' : 'Bunu daha önce yaptın.'}${b ? `<br>En iyi sonucun: <span class="nw">${b.replace('/', ' / ')}</span>` : ''}</p></div>
-    <div class="alt yalti"><button class="ydv" data-atla="${k}"><b>Atla</b><small>${n ? 'Sıradaki: ' + YOL.adi(n[1]) : 'Dersi bitir'}</small></button><div class="yik" style="grid-template-columns:1fr"><button data-tekrarla="${k}">Tekrar et</button></div></div></div>`;
+    <div class="alt yalti"><button class="ydv" data-atla="${k}"><b>Atla</b><small>${n ? 'Sıradaki: ' + YOL.adi(n[1]) : 'Dersi bitir'}</small></button><div class="yik" style="grid-template-columns:1fr"><button data-tekrarla="${k}">Tekrar et</button>${H > 1 ? `<button data-hepatla="${k}">Yaptığın ${H} adımı birden geç<small>${nh ? 'Sıradaki: ' + YOL.adi(nh[1]) : 'Dersi bitir'}</small></button>` : ''}</div></div></div>`;
   return true;
 }
-function yolAtla(k) { const r = yolGec(k), s = YOL.sira(); location.href = r === 'ders' || !s ? `../../../yol/#bitti-${V.kitap}-${V.ders}` : s.url; }
+function yolAtla(k, hep) {
+  if (hep) { const s = YOL.sira(), H = s && s.x === YX && s.k === k ? yolHazir(s) : 0; for (let j = 0; j < H - 1; j++) yolGec(YX.a[s.i + j][0]); if (H) k = YX.a[s.i + H - 1][0]; }
+  const r = yolGec(k), s = YOL.sira(); location.href = r === 'ders' || !s ? `../../../yol/#bitti-${V.kitap}-${V.ders}` : s.url; }
 /* konu anlatımının altı: izlenince devam düğmesi */
 function yolVideo(id) {
   if (!YOLDA) { if ((HA.al('kv-' + id) || {}).y >= 90) yolGec('konu-' + id); return; }
@@ -596,6 +600,7 @@ function route() {
 document.addEventListener('click', e => {
   const st = e.target.closest('[data-step]'); if (st) { location.hash = st.dataset.step; return; }
   const at = e.target.closest('[data-atla]'); if (at) { yolAtla(at.dataset.atla); return; }
+  const ha = e.target.closest('[data-hepatla]'); if (ha) { yolAtla(ha.dataset.hepatla, true); return; }
   const te = e.target.closest('[data-tekrarla]'); if (te) { TEKRAR = te.dataset.tekrarla; route(); return; }
   if (e.target.closest('[data-bakti]')) { if (!P.bak) P.bak = Date.now(); kaydet(); yolGec('kelimeler'); if (YOLDA) { const s = YOL.sira(); location.href = s ? s.url : YOLA; } return; }
   const g = e.target.closest('[data-go]'); if (g) { if (location.hash === '#' + g.dataset.go) route(); else location.hash = g.dataset.go; return; }

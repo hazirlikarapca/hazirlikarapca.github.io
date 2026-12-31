@@ -39,12 +39,12 @@
 <script src="../../ayar.js?v=b839b638"></script>
 <script src="../../uye.js?v=b8dca90b"></script>
 <link rel="stylesheet" href="../../ortak.css?v=528081e9">
-<link rel="stylesheet" href="../../yeni.css?v=e75bb288">
+<link rel="stylesheet" href="../../yeni.css?v=e3099577">
 <link rel="stylesheet" href="../../menu.css?v=9740d045">
 </head>
 <body data-kitap="1" class="mn">
 <header class="yw"><a class="geri" href="../../">Ana sayfa</a><div class="ybas"><div class="bs1"><h1>1. kitap</h1><p class="ar">التَّمْهِيدِيُّ ١</p></div><p>Arapçaya giriş 1. Dersini seç.</p></div></header>
-<main class="yw"><ul class="lst">
+<main class="yw"><div class="kil" id="kil" hidden></div><ul class="lst">
 <li><a class="str" href="ders00/" data-an="kt-1-0"><span class="hlk"><i>0</i></span><span class="or"><b>İlk adım: Harfler</b><small>s.10–25 · 117 kelime</small></span><span class="ar">الْخُطْوَةُ الْأُولَى: الْحُرُوفُ</span></a></li>
 <li><a class="str" href="ders01/" data-an="kt-1-1"><span class="hlk"><i>1</i></span><span class="or"><b>Tanışma</b><small>s.26–35 · 34 kelime</small></span><span class="ar">التَّعَارُفُ</span></a></li>
 <li><a class="str" href="ders02/" data-an="kt-1-2"><span class="hlk"><i>2</i></span><span class="or"><b>Ülkeler ve diller</b><small>s.36–45 · 24 kelime</small></span><span class="ar">الْبُلْدَانُ وَاللُّغَاتُ</span></a></li>
@@ -62,11 +62,16 @@
 </ul></main>
 <footer class="yw"><div class="yalt">Kaynak: Silsiletü'l-Lisân. Sayfa numaraları kitaptaki sayfalardır.</div></footer>
 <script src="../../ilerleme.js?v=abc6e898"></script>
+<script src="../../yol-veri.js?v=53f693eb"></script>
+<script src="../../yol.js?v=d4e49651"></script>
 <script>
-/* numaranın çevresindeki yeşil halka: öğrenilen kelimeler */
-document.querySelectorAll('[data-an]').forEach(a => { const P = HA.al(a.dataset.an); if (!P || !P.n) return;
-  const p = Math.round((P.og || 0) / P.n * 100), h = a.querySelector('.hlk'); h.style.setProperty('--p', p); h.classList.toggle('tam', p === 100);
-  if (P.og) a.querySelector('small').append(` · ${P.og} öğrenildi`); });
+/* numaranın çevresindeki yeşil halka: dersin ilerlemesi (YOL.oran; yolda olmayan 0. ders alıştırmalarına göre). Üstte kitabın biten dersleri (Ö, 2026-12-31) */
+(() => {
+const hepsi = () => { document.querySelectorAll('[data-an]').forEach(a => { const [, b, d] = a.dataset.an.split('-'), x = YOL.bul(b, d), P = HA.ders(a.dataset.an), s = a.querySelector('small'), h = a.querySelector('.hlk');
+  const p = x ? YOL.oran(x, P) : HA.yapilan(P); h.style.setProperty('--p', p); h.classList.toggle('tam', p === 100); s.dataset.m = s.dataset.m || s.textContent; s.textContent = s.dataset.m + (P.og ? ` · ${P.og} öğrenildi` : ''); });
+const k = YOL.kitap(document.body.dataset.kitap), e = document.getElementById('kil'); e.hidden = !k.y; e.innerHTML = `${k.n} dersin ${k.b} tanesi bitti<span class="cbk"><i style="width:${k.y}%"></i></span>`; };
+hepsi(); addEventListener('ha-geldi', hepsi); addEventListener('pageshow', e => { if (e.persisted) hepsi(); });
+})();
 </script>
 <nav class="altm" aria-label="Menü"><div><a href="../../" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Ana sayfa</a><a href="../../kelime/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12v14H4zM8 6V3.5h12V17h-4M7.5 11h5M7.5 15h5"/></svg>Kelimeler</a><a href="../../konular/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM12 16v4M8 20h8M10.5 8.2v4.6l4-2.3z"/></svg>Konular</a><a href="../../hesabim/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4.5 20.5c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/></svg>Hesabım</a></div></nav>
 </body>

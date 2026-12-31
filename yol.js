@@ -28,8 +28,17 @@ window.YOL = (() => {
   const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   /* adım adındaki Arapça kendi yazısıyla, bölünmeden */
   const adi = t => esc(t).replace(/[\u0600-\u06ff](?:[\u0600-\u06ff ]*[\u0600-\u06ff])?/g, '<bdi>$&</bdi>');
+  /* adımın yapılan payı, 0-1: yarıda kalan etkinlik ve izlenen video da sayılır */
+  const pay = (x, k, P = kayit(x)) => { const y = P.sur[k]; return yapildi(x, k, P) || y && y.tur ? 1 : y ? (y.s ? y.s[0] / y.s[1] : y.i / y.q.length) : vid(k) ? (vid(k).y || 0) / 100 : 0; };
+  /* dersin ilerlemesi (Ö, 2026-12-31): kelime etkinlikleri, konu anlatımı, konu etkinliği ve ders testi. Kelime listesine bakmak sayılmaz.
+     Yoldan ya da serbest yapılmış olması fark etmez; yolda bitmiş derse sonradan etkinlik eklenirse ders bitmiş kalır. */
+  const isler = x => x.a.map(a => a[0]).filter(k => k !== 'kelimeler'), konumu = k => /^(konu|pk)-/.test(k);
+  const tamam = (x, P = kayit(x)) => bitti(x, P) || isler(x).every(k => yapildi(x, k, P));
+  const oran = (x, P = kayit(x)) => { if (tamam(x, P)) return 100; const L = isler(x); return Math.min(99, Math.floor(L.reduce((t, k) => t + pay(x, k, P), 0) / L.length * 100 + 1e-9)); };
+  /* kitabın dersleri: n ders, b biten, y yüzde */
+  const kitap = b => { const L = YOLD.filter(x => x.b === +b), y = L.map(x => oran(x)), bt = y.filter(p => p === 100).length; return {n: L.length, b: bt, y: bt === L.length ? 100 : Math.floor(y.reduce((t, p) => t + p, 0) / (L.length || 1))}; };
   /* adımların çubuğu: yapılan yeşil */
-  const cubuk = (x, P = kayit(x)) => `<span class="ycz" role="img" aria-label="${x.a.length} adımdan ${sayi(x, P)} tanesi yapıldı">${x.a.map(a => { const y = P.sur[a[0]], p = yapildi(x, a[0], P) ? 100 : y ? Math.round((y.s ? y.s[0] / y.s[1] : y.i / y.q.length) * 100) : vid(a[0]) ? vid(a[0]).y || 0 : 0; return `<i style="--p:${p}%"></i>`; }).join('')}</span>`;
+  const cubuk = (x, P = kayit(x)) => `<span class="ycz" role="img" aria-label="${x.a.length} adımdan ${sayi(x, P)} tanesi yapıldı">${x.a.map(a => { const p = Math.round(pay(x, a[0], P) * 100); return `<i style="--p:${p}%"></i>`; }).join('')}</span>`;
   const dugme = (u, ust, alt) => `<a class="ydv" href="${esc(u)}"><b>${adi(ust)}</b>${alt ? `<small>${adi(alt)}</small>` : ''}</a>`;
-  return {bul, kayit, yapildi, bitti, url, sira, sayi, yer, gec, cubuk, dugme, esc, adi, vid};
+  return {bul, kayit, yapildi, bitti, url, sira, sayi, yer, gec, isler, konumu, tamam, oran, kitap, cubuk, dugme, esc, adi, vid};
 })();
