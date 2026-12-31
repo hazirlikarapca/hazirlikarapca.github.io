@@ -32,7 +32,7 @@ const TUR = e => `<small class="ttr">(${TURAD[e.t]})</small>`;
 const KW = k => { const m = String(k).match(/^(.*?)\s*\(([^)]*)\)$/); return m ? `<span class="ar">${esc(m[1])} <small class="pn">(${esc(m[2])})</small></span>` : AR(esc(k)); };
 /* Türkçe cümledeki Arapça: yalnız tek kelime/ifade. Arapça virgül (،) ve formül işaretleri yazıya karışmaz;
    formüller ayrı veridir, kendi sağdan sola kutusunda gösterilir (KURAL §3 "Karışık yazı"). */
-const arMix = s => esc(s).replace(/([؀-؋؍-ۿ](?:[؀-؋؍-ۿ]| (?=[؀-؋؍-ۿ]))*)/g, '<span class="ar">$1</span>');
+const arMix = s => esc(s).replace(/([؀-؋؍-ۿ](?:[؀-؋؍-ۿ]| (?=[؀-؋؍-ۿ]))*)/g, '<span class="ar">$1</span>').replace(/([A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû]+-i)(?= )/g, '<span class="nw">$1</span>');
 /* d = [[etiket, Arapça], …]; Arapçası boş olan yalnız etikettir (müennes isim) */
 const DIGER = e => e.d && e.d.length ? `<span class="dh">${e.d.map(([t, a]) => `<span><small>${t}</small>${a ? (HS(a) ? `<button class="hsb" data-say="${esc(HS(a))}">${KW(a)}</button>` : KW(a)) : ''}</span>`).join('')}</span>` : '';
 const ceviri = e => e.ct ? `<span class="ct">${esc(e.ct).replace(/\[([^\]]*)\]/g, '<b>$1</b>')}</span>` : '';
@@ -515,7 +515,7 @@ R.pk = q => {
   if (q.t === 'esles') { A.sel = {}; A.eOk = 0; const L = shuffle(q.p.map((p, i) => i)), S = shuffle(L), kt = (i, y) => `<button class="mi" data-side="${'LR'[y]}" data-id="${i}">${/[؀-ۿ]/.test(q.p[i][y]) ? AR(esc(q.p[i][y])) : esc(q.p[i][y])}</button>`;
     orta = `<div class="match pkes"><div class="mcol">${S.map(i => kt(i, 1)).join('')}</div><div class="mcol">${L.map(i => kt(i, 0)).join('')}</div></div>`; }
   else if (q.t === 'dok') orta = `<div class="dok">${q.o.map((o, i) => `<button class="opt" data-o="${i}">${AR(esc(o[0]))}</button>`).join('')}</div>`;
-  else if (q.t === 'kutu') orta = `<div class="opts sk ktu n${n}">${q.kt.map((k, i) => `<button class="opt" data-o="${i}"><span class="ktb">${arMix(k)}</span><span class="kti ar">${A.list.slice(0, A.i).filter(x => x.bi === q.bi && x.d === i).map(x => `<span>${esc(x.w)}</span>`).join('')}</span></button>`).join('')}</div>`;
+  else if (q.t === 'kutu') orta = `<div class="opts sk ktu n${n}">${q.kt.map((k, i) => `<button class="opt" data-o="${i}"><span class="ktb" dir="auto">${arMix(k)}</span><span class="kti ar">${A.list.slice(0, A.i).filter(x => x.bi === q.bi && x.d === i).map(x => `<span>${esc(x.w)}</span>`).join('')}</span></button>`).join('')}</div>`;
   else orta = optBtns(q.o.map((o, i) => ({id: i, t: o[0]})), !q.ot);
   shell(`${ust}${orta}<div class="fb" id="fb"></div>${nxBtn()}`); if (q.t === 'sec') sikSigdir(); if (q.dn) setTimeout(() => oto(q.au), 300);
 };

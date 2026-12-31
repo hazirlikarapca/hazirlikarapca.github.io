@@ -253,3 +253,4 @@ body.soru .btn,body.soru .btn:hover{transform:none}
 .pkes .mi .ar{font-size:22px}
 .vetk{margin-top:-2px;min-height:54px;padding:7px 12px 7px 22px}.vetk .cmb{flex:none}
 .dft.pky .sr{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.nw{white-space:nowrap} /* harf-i cer, ism-i işaret satır sonunda bölünmez */
