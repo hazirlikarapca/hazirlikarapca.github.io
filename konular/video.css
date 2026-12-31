@@ -1,28 +1,28 @@
 /* Konu anlatım videoları (Ö, 2026-12-30) */
 .vlar{display:grid;gap:8px}
 .vlar .vsat{padding:9px 12px}
-.vsat .voy{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--kr);color:#fff}
+.vsat .voy{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--kr);color:var(--krust)}
 .vsat[aria-expanded=true]{border-color:var(--kr);background:var(--krbg)}
 .vsat .ar{font-size:19px}
 .vkutu{display:grid;gap:8px;margin-bottom:8px}
 .voyn{border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fdfdfa}
 .vyuk{margin:0;padding:26px 8px;text-align:center;color:var(--mute)}
 .vdgm{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:-14px}
-.vk{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer;transition:background .15s}.vk:hover{background:#e9eef5}
+.vk{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer;transition:background .15s}.vk:hover{background:var(--cukur)}
 .vk svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.vk text{font:800 8.6px Nunito,sans-serif;fill:currentColor;stroke:none}.vk .d{fill:currentColor;stroke-width:1.4}
-.voyt{width:48px;height:48px;background:var(--kr);color:#fff}.voyt:hover{background:var(--kr);filter:brightness(.92)}.voyt svg{width:26px;height:26px}
+.voyt{width:48px;height:48px;background:var(--kr);color:var(--krust)}.voyt:hover{background:var(--kr);filter:brightness(.92)}.voyt svg{width:26px;height:26px}
 .vcz{position:relative;height:30px;margin:2px 2px -4px}
 .vcz input{position:absolute;inset:0;width:100%;height:30px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:none}
-.vcz input::-webkit-slider-runnable-track{height:8px;border-radius:5px;background:linear-gradient(90deg,var(--kr) var(--y,0%),#d3dbe7 0)}
-.vcz input::-moz-range-track{height:8px;border-radius:5px;background:linear-gradient(90deg,var(--kr) var(--y,0%),#d3dbe7 0)}
+.vcz input::-webkit-slider-runnable-track{height:8px;border-radius:5px;background:linear-gradient(90deg,var(--kr) var(--y,0%),var(--soft) 0)}
+.vcz input::-moz-range-track{height:8px;border-radius:5px;background:linear-gradient(90deg,var(--kr) var(--y,0%),var(--soft) 0)}
 .vcz input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;background:var(--kr);border:3px solid #fff;box-shadow:0 1px 4px #0006}
 .vcz input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--kr);border:3px solid #fff;box-shadow:0 1px 4px #0006}
 .vyer{position:absolute;inset:11px 12px;pointer-events:none}.vyer i{position:absolute;top:0;width:3px;height:8px;margin-left:-1px;background:#fff}
 .vsu{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
 .vkal{margin:0;font-size:14px;font-weight:700;color:var(--mute)}
 .vadim{position:relative;display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px}
-.vadim button{flex:none;min-height:40px;padding:4px 12px;border:2px solid var(--soft);border-radius:12px;background:#fff;color:var(--ink);font:700 14px/1.2 Nunito,sans-serif;cursor:pointer}
-.vadim button[aria-current]{background:var(--ink);border-color:var(--ink);color:#fff}
+.vadim button{flex:none;min-height:40px;padding:4px 12px;border:2px solid var(--soft);border-radius:12px;background:var(--kagit);color:var(--ink);font:700 14px/1.2 Nunito,sans-serif;cursor:pointer}
+.vadim button[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--inkust)}
 .vyan{margin:0;font-size:13.5px;color:var(--mute)}@media(min-width:700px){.vyan{display:none}}
 /* sitenin genel .ar kuralı kalındır; anlatım tahtası kendi kalınlığını kullanır */
 .ka-st .ar,.ka-alt .ar{font-weight:400;text-align:inherit;max-width:none}.ka-st .ka-e.ar{font-weight:500}.ka-st .cv .ar{font-weight:700}

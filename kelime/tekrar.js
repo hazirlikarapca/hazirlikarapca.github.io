@@ -2,7 +2,7 @@
    yetmezse en az bilinen eski kelimeler. Sonuç kelimenin kendi dersine yazılır. Sorular ders.js ile gösterilir. */
 (async () => {
   const BOY = 10, g = HA.bugun();
-  const bos = t => { document.getElementById('bas').innerHTML = '<a class="geri" href="../../">Kitaplar</a><div class="ybas"><h1>Tekrar zamanı</h1></div>'; document.getElementById('ana').innerHTML = `<p>${t}</p>`; };
+  const bos = t => { document.getElementById('bas').innerHTML = '<a class="geri" href="../../">Ana sayfa</a><div class="ybas"><h1>Tekrar zamanı</h1></div>'; document.getElementById('ana').innerHTML = `<p>${t}</p>`; };
   const kar = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const hep = kar(HA.kelimeler()).sort((a, b) => (a.w.t > g) - (b.w.t > g) || (a.w.t <= g ? a.w.t - b.w.t : a.w.b - b.w.b));
   if (!hep.length) { bos('Henüz çalıştığın kelime yok. Önce bir ders seç, kelimelerini çalış.'); return; }
