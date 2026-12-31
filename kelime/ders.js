@@ -1,6 +1,7 @@
 /* Kelime ve konu sayfasının ortak kodu (Ö, 2026-12-25, KURAL §4.5 ve §8.3). Her ders sayfası veri.js'ten sonra bunu yükler.
    window.VERI: dersin verisi. window.DERS: {ek: {yazılış: ses}, once, sonra} ders sayfasından. */
-{
+/* Kod işlev içindedir, düz { … } içinde değil: iOS 16 Safari'de düz bloktaki function'lar bloğun const'larını bulamıyor (Can't find variable: TKR, 2026-12-31). */
+(() => {
 const V = window.VERI, DR = window.DERS || {}, TKR = !!V.tekrar, KH = V.kel, K = V.kel.filter(e => !e.tk);
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -537,4 +538,4 @@ document.addEventListener('keydown', e => { const k = e.target.closest?.('.sr,#f
 window.addEventListener('hashchange', route);
 if (!TKR) { kaydet(); HA.koy('ha-son', {yol: `kelime/kitap${V.kitap}/ders${String(V.ders).padStart(2, '0')}/`, ad: `${V.kitap}. kitap, ${DNO}`, bas: V.baslik, kitap: V.kitap}); }
 route();
-}
+})();
