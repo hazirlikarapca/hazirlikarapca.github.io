@@ -155,17 +155,26 @@ window.KonuOynatici = function (yer, konu, secenek = {}) {
   const coz = x => (x || []).flatMap(ac).flatMap(i => { if (!ID[i]) { console.error("yok:", i); return []; } return ID[i]; });
   konu.adimlar.forEach(a => a.p.forEach(p => { coz(p.on); coz(p.off); coz(p.isik); if (p.sayfa && !SAYFA[p.sayfa]) console.error("sayfa yok:", p.sayfa); }));
 
-  const olc = () => { st.style.transform = `scale(${cer.clientWidth / W})`; };
+  const olc = () => { st.style.transform = `scale(${cer.clientWidth / W})`; altBoy(); };
+  /* alt yazının yeri en uzun yazıya göre baştan ayrılır: yazı değişince sayfa oynamaz */
+  let altEn = 0;
+  function altBoy(zorla) {
+    const en = alt.clientWidth; if (!en || en === altEn && !zorla) return; altEn = en;
+    const o = alt.cloneNode(false); o.style.cssText = `position:absolute;visibility:hidden;min-height:0;width:${en}px`; alt.after(o); let b = 0;
+    konu.adimlar.forEach(a => a.p.forEach(p => { yazi(o, p); b = Math.max(b, o.offsetHeight); })); o.remove(); alt.style.minHeight = b + "px";
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => altBoy(true));
   const ro = new ResizeObserver(olc); ro.observe(cer); olc();
+  function yazi(k, p) { const t = p.cap || p.alt; k.textContent = ""; if (p.t === "ar" && !p.cap) { const s = el("span", "ar"); s.textContent = t; k.append(s); } else arapcaEkle(k, t); }
   function altyazi(p) {
-    const tam = p.t === "ar" && !p.cap, t = p.cap || p.alt;
-    [cap, alt].forEach(k => { k.textContent = ""; if (tam) { const s = el("span", "ar"); s.textContent = t; k.append(s); } else arapcaEkle(k, t); });
+    const tam = p.t === "ar" && !p.cap;
+    yazi(cap, p); yazi(alt, p);
     cap.classList.toggle("arc", tam);
   }
   const A = konu.adimlar, ses = new Audio(), url = {};
   ses.preload = "auto";
   const sesUrl = k => { if (url[k]) return url[k]; const v = konu.sesler[k]; if (!v) return ""; const b = atob(v), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return (url[k] = URL.createObjectURL(new Blob([u], { type: "audio/mpeg" }))); };
-  let adim = 0, parca = 0, oynuyor = false, bekle = null, ofs = 0;   /* ofs: parçanın içinde başlanacak saniye */
+  let adim = 0, parca = 0, oynuyor = false, bekle = null, ofs = 0, oran = 1;   /* oran: oynatma hızı; ofs: parçanın içinde başlanacak saniye */
   /* zaman çizgisi: her parçanın başlangıcı ve süresi (ses + ara) */
   const araSn = p => (p.ara || (p.cap ? 120 : p.t === "ar" ? 550 : 400)) / 1000;
   const Z = []; let TOPLAM = 0; A.forEach((a, i) => a.p.forEach((p, j) => { const s = sesSure(konu.sesler[p.f]), u = s + araSn(p); Z.push({ i, j, b: TOPLAM, s, u }); TOPLAM += u; }));
@@ -189,8 +198,8 @@ window.KonuOynatici = function (yer, konu, secenek = {}) {
     if (!oynuyor) return;
     if (adim >= A.length) { oynuyor = false; bildir(); return; }
     const p = A[adim].p[parca]; uygula(p); altyazi(p); bildir();
-    const sonra = () => { ses.onended = ses.onerror = null; bekle = setTimeout(() => { parca++; if (parca >= A[adim].p.length) { adim++; parca = 0; } calis(); }, araSn(p) * 1000); };
-    ses.onended = sonra; ses.onerror = sonra; ses.src = sesUrl(p.f);
+    const sonra = () => { ses.onended = ses.onerror = null; bekle = setTimeout(() => { parca++; if (parca >= A[adim].p.length) { adim++; parca = 0; } calis(); }, araSn(p) * 1000 / oran); };
+    ses.onended = sonra; ses.onerror = sonra; ses.src = sesUrl(p.f); ses.defaultPlaybackRate = ses.playbackRate = oran;
     if (ofs > .15) { const of = ofs, src = ses.src; const kur = () => { if (ses.src === src) ses.currentTime = of; }; ses.addEventListener("loadedmetadata", kur, { once: true }); } ofs = 0;
     ses.play().catch(e => { if (e.name === "NotAllowedError") { oynuyor = false; bildir(); } });
   }
@@ -209,6 +218,7 @@ window.KonuOynatici = function (yer, konu, secenek = {}) {
   perde.onclick = oynat; cer.addEventListener("click", e => { if (e.target.closest(".ka-perde")) return; oynat(); });
   SAYFA[konu.sayfalar[0].id].classList.add("on"); bildir();
   return {
+    hiz(r) { oran = r; ses.defaultPlaybackRate = ses.playbackRate = r; },
     oynat, hazir, sure: TOPLAM, simdi, gitSn, bolumler: A.map((a, i) => Z.find(z => z.i === i).b), durdur() { if (oynuyor) oynat(); },
     git(k) { perde.style.display = "none"; oynuyor = true; git(k); },
     geri() { perde.style.display = "none"; git(Math.max(0, adim - (parca > 1 ? 0 : 1))); },

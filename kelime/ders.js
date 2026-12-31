@@ -130,9 +130,11 @@ function yolAtla(k, hep) {
 function yolVideo(id) {
   if (!YOLDA) { if ((HA.al('kv-' + id) || {}).y >= 90) yolGec('konu-' + id); return; }
   const y = $('#yvd'); if (!y) return; const r = (HA.al('kv-' + id) || {}).y >= 90 ? yolGec('konu-' + id) || y.dataset.r || 'adim' : ''; y.dataset.r = r;
-  y.className = r ? 'alt srb' : ''; y.innerHTML = r ? yolDevam(r) : '<p class="ysy">Anlatım bitince sonraki adım burada çıkar.</p>';
+  y.className = r ? 'alt srb' : ''; y.innerHTML = r ? yolDevam(r) : '<p class="ysy">Anlatımı sonuna kadar izle. Bitince sonraki adım burada çıkar.</p>';
 }
 addEventListener('ha-video', e => { if (YX) yolVideo(e.detail); });
+/* anlatım bitince tahtanın üstünde çıkan düğme: yolda sıradaki adım, serbest çalışmada konunun etkinliği */
+const vidSon = id => { const y = $('#yvd'); return YOLDA && y ? yolDevam(y.dataset.r || 'adim') : PKN['pk-' + id] ? `<button class="ydv" data-go="pk-${id}"><b>Devam et</b><small>Konu etkinliği</small></button>` : ''; };
 
 /* ========== 0. DERSİN GİRİŞİ: Kelime ve Konu */
 const IKON = {
@@ -594,7 +596,7 @@ function route() {
   if (h === 'ders') DERSTEN = true;
   menuIsaret(h);
   if (STEP[h]) STEP[h](vs); else if (START[h]) START[h](); else { location.replace('#ders'); return; }
-  if (h === 'dilbilgisi' && DR.vid && window.KonuVideo) { KonuVideo.kur($('#ana'), YOLDA && vs ? DR.vid.filter(v => v.id === vs) : DR.vid, vs); if (!YOLDA) konuEtk(); if (vs) yolVideo(vs); }
+  if (h === 'dilbilgisi' && DR.vid && window.KonuVideo) { KonuVideo.kur($('#ana'), YOLDA && vs ? DR.vid.filter(v => v.id === vs) : DR.vid, vs, vidSon); if (!YOLDA) konuEtk(); if (vs) yolVideo(vs); }
   YER.git(soru || !!vs);
 }
 document.addEventListener('click', e => {
