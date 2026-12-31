@@ -8,6 +8,34 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+/* Boş ekran koruması (2026-12-31): kur.py her sayfanın başına gömer. Dosya eksik inerse ya da kod hata verirse sayfa bir kez dosyaları tazeleyip
+   kendisi yeniden açılır; yine olmazsa uyarı ve sebep gösterilir. Eski telefonda da çalışsın diye bilerek eski yazımla (var, function) yazıldı. */
+(function () {
+  var H = [], AN = 'ha-yeniden:' + location.pathname, bitti = false;
+  addEventListener('error', function (e) { var t = e.target;
+    if (t && t.tagName === 'SCRIPT') H.push('inmedi: ' + t.src.replace(/^.*\/\/[^\/]*\//, '')); else if (e.message) H.push(e.message + ' (' + String(e.filename || '').split('/').pop().split('?')[0] + ':' + e.lineno + ')'); }, true);
+  function oku() { try { return sessionStorage.getItem(AN); } catch (e) { return '1'; } }
+  function yaz(v) { try { if (v) sessionStorage.setItem(AN, v); else sessionStorage.removeItem(AN); return true; } catch (e) { return false; } }
+  /* içerik geldi mi: main boş, yalnız bekleme yazısı var ya da bütün listeler gizli kaldıysa gelmedi */
+  function bos() { var m = document.querySelector('main'), d; if (!m) return false; if (!m.children.length) return true;
+    if (m.querySelector('.bekle')) return m.querySelector('.bekle').className.indexOf('uzun') < 0 || H.length > 0;
+    d = m.querySelectorAll('.dft'); return d.length > 0 && !m.querySelector('.dft:not([hidden])'); }
+  function uyar() { var m = document.querySelector('main'), v = /OS (\d+[_\d]*) like Mac/.exec(navigator.userAgent), k = document.createElement('div'), p, b;
+    if (document.getElementById('acilmadi')) return; k.id = 'acilmadi'; k.setAttribute('role', 'alert'); k.style.cssText = 'padding:28px 4px;text-align:center';
+    p = document.createElement('p'); p.textContent = 'Sayfa açılamadı. İnternet bağlantını kontrol edip yeniden dene.'; k.appendChild(p);
+    b = document.createElement('button'); b.textContent = 'Yeniden dene'; b.style.cssText = 'min-height:48px;padding:8px 22px;border:0;border-radius:12px;background:#c92a2a;color:#fff;font:inherit;font-weight:800'; b.onclick = function () { b.disabled = true; tazele(); }; k.appendChild(b);
+    p = document.createElement('p'); p.style.cssText = 'font-size:13px;opacity:.75;word-break:break-word'; p.textContent = 'Açılmıyorsa bu ekranın resmini öğretmenine gönder. ' + (v ? 'iOS ' + v[1].replace(/_/g, '.') + '. ' : '') + (H.slice(0, 3).join(' · ') || 'kod çalışmadı'); k.appendChild(p);
+    if (m.querySelector('.bekle')) m.innerHTML = ''; m.insertBefore(k, m.firstChild); }
+  /* dosyalar tarayıcının sakladığı kopyadan değil, yeniden siteden alınır */
+  function tazele() { var L = [], i, s = document.scripts, n, git = function () { if (!bitti) { bitti = true; location.reload(); } };
+    for (i = 0; i < s.length; i++) if (s[i].src) L.push(s[i].src); n = L.length; setTimeout(git, 8000); if (!n || !window.fetch) return git();
+    L.forEach(function (u) { var son = function () { if (!--n) git(); }; fetch(u, {cache: 'reload'}).then(function (r) { return r.text(); }).then(son, son); }); }
+  function bak() { if (!bos()) { yaz(''); return; } if (!oku() && yaz('1')) tazele(); else uyar(); }
+  document.addEventListener('DOMContentLoaded', function () { setTimeout(bak, 300); });
+  setTimeout(function () { if (document.readyState === 'loading' && bos()) uyar(); }, 20000);
+})();
+</script>
 <script src="../../../ayar.js?v=b839b638"></script>
 <script src="../../../uye.js?v=44556d8c"></script>
 <link rel="stylesheet" href="../../../kelime/ders.css?v=2f1bfd2e">
@@ -18,7 +46,7 @@
 </head>
 <body data-kitap="1">
 <header class="yw" id="bas"></header>
-<main class="yw" id="ana"></main>
+<main class="yw" id="ana"><p class="bekle">Ders açılıyor…</p></main>
 <footer class="yw"><div class="yalt">Kaynak: Silsiletü'l-Lisân, 1. kitap 11. ders (s.128–139). Yalnız bu derste ilk kez geçen kelimeler. Anlamlar öğretmenimiz tarafından kontrol edildi. Arapça okuyuşlar: yapay zekâ sesi.</div></footer>
 <script src="veri.js"></script>
 <script src="../../tablo.js"></script>
