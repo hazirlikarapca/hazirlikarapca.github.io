@@ -61,7 +61,7 @@ p.ac{margin:0 0 14px;color:var(--mute)}
 .btn.rep{border-color:var(--i);background:var(--ibg);color:var(--turnc)}
 .brow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 /* kart ve 'Sonraki soru' düğmeleri ekranın altına yapışır: kaydırmadan basılır */
-.alt{position:sticky;bottom:0;z-index:4;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--paper) 30%);width:100%}
+.alt{position:sticky;bottom:0;z-index:4;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(var(--paper0),var(--paper) 30%);width:100%}
 .alt .btn{min-width:42%;box-shadow:0 4px 0 rgba(35,50,74,.15)}
 /* alıştırma grupları */
 /* kart turları: ana tur sayacı 12 / 38+5, tekrar turu turuncu */
@@ -187,7 +187,7 @@ body.soru .yalt{display:none}
 .kpt svg{width:20px;height:20px}
 .howto{border:0;border-radius:14px;box-shadow:none;margin:0 0 10px;padding:12px 16px}
 .box{border:0;background:none;box-shadow:none;padding:4px 0 0;gap:12px}
-.alt{background:linear-gradient(transparent,var(--paper) 30%)}
+.alt{background:linear-gradient(var(--paper0),var(--paper) 30%)}
 .alt .btn,.btn{border-radius:14px}
 .alt #nx{width:min(560px,100%)}
 .opt,.opt:nth-child(odd),.mi,.mi:nth-child(even){border-width:2px;border-color:var(--cizgi);border-radius:14px}
@@ -211,7 +211,7 @@ body.soru .yalt{display:none}
 .opt.good::after,.opt.bad::after{font-size:12px}
 @media(max-width:600px){.fbk{gap:4px}.fbk .ar{font-size:21px;line-height:1.55}.fbk .ipc{gap:2px;padding-top:4px}#ana{padding-bottom:6px}body.soru .box{gap:9px}.alt{padding:6px 0 8px}}
 /* "Sonraki soru" hep aynı yerde, ekranın altında */
-body.soru #ana{min-height:min(100dvh,760px);display:flex;flex-direction:column;padding-bottom:0}
+body.soru #ana{min-height:min(100vh,760px);min-height:min(100dvh,760px);display:flex;flex-direction:column;padding-bottom:0}
 body.soru .box{flex:1;display:flex;flex-direction:column;align-items:center}
 body.soru .box>.alt{margin-top:auto}
 .alt:has(#nx[hidden]){background:none}
@@ -236,5 +236,5 @@ button.dg{border:0;cursor:pointer;color:var(--krust)}
 body.soru .ins{font-size:16px;font-weight:600;color:var(--mute)}
 body.soru .btn.pri{background:var(--kr);border-color:var(--kr);color:var(--krust)}
 /* bitiş ekranı */
-.bdb{width:min(560px,100%)}.bdb .sr{width:100%}.end p{margin:0;color:var(--mute)}.brow.son{max-width:560px;gap:8px;background:linear-gradient(transparent,var(--paper) 18px);padding-top:22px}.brow.son .btn{flex:1 1 40%;min-width:0;box-shadow:none}.brow.son .btn[data-go]{flex-basis:100%}
+.bdb{width:min(560px,100%)}.bdb .sr{width:100%}.end p{margin:0;color:var(--mute)}.brow.son{max-width:560px;gap:8px;background:linear-gradient(var(--paper0),var(--paper) 18px);padding-top:22px}.brow.son .btn{flex:1 1 40%;min-width:0;box-shadow:none}.brow.son .btn[data-go]{flex-basis:100%}
 body.soru .btn,body.soru .btn:hover{transform:none}

@@ -1,6 +1,6 @@
 /* Yeni site düzeni (Ö, 2026-12-25): kitap → ders → Kelime / Konu. KURAL §4.5. ortak.css'ten sonra yüklenir.
    --kr kitabın rengi: 1-2 kırmızı, 3-4 turuncu, 5-6 yeşil, 7-8 mavi. body data-kitap ile gelir. */
-:root{color-scheme:light;--ink:#23324a;--mute:#5d6b82;--paper:#fdfdfa;--grid:#e9eff7;--margin:#f3b7b7;--soft:#d3dbe7;--ok:#2f9e44;--okbg:#e3f5e7;
+:root{color-scheme:light;--ink:#23324a;--mute:#5d6b82;--paper:#fdfdfa;--paper0:#fdfdfa00;--grid:#e9eff7;--margin:#f3b7b7;--soft:#d3dbe7;--ok:#2f9e44;--okbg:#e3f5e7;
 --kr:#23324a;--krbg:#eef2f8;--kagit:#fff;--cukur:#e2e8f0;--cizgi:#b9c5d6;--inkust:#fff;--krust:#fff;--yesil:#1f7a34;--turnc:#a33f08;--sk:255px 12px 225px 14px/14px 225px 12px 255px}
 [data-kitap="1"],[data-kitap="2"]{--kr:#c92a2a;--krbg:#fff0ef}
 [data-kitap="3"],[data-kitap="4"]{--kr:#d9480f;--krbg:#fff3ea}
@@ -130,7 +130,7 @@ p.yr{margin:-6px 0 10px;font-size:14px;color:var(--mute)}section>.dg{margin-top:
 .ayr>div,.ayr>label,.ayr .ys{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:6px 14px;border:0;background:none;color:var(--ink);font:800 16.5px/1.25 Nunito,sans-serif;text-align:start;cursor:pointer}.ayr>div{cursor:default}
 .ayr>*+*{border-top:1.5px solid var(--soft)}.ayr button.ys,.ayr>a+a,.ayr>button+button{border-top:1.5px solid var(--soft)}.ayr .ys:hover{background:var(--krbg)}
 .ayr svg{flex:none;width:24px;height:24px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ayr small{margin-left:auto;font-size:14px;font-weight:700;color:var(--mute)}.ayr .ys::after{content:"";flex:none;margin-left:auto;width:8px;height:8px;border:solid var(--mute);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}.ayr .ys small+*,.ayr .ys:has(small)::after{margin-left:0}
+.ayr small{margin-left:auto;font-size:14px;font-weight:700;color:var(--mute)}.ayr .ys::after{content:"";flex:none;margin-left:auto;width:8px;height:8px;border:solid var(--mute);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}.ayr .ys small+*{margin-left:0}.ayr .ys:has(small)::after{margin-left:0}
 .ayr .sl{color:var(--mute)}.ayr summary{list-style:none}.ayr summary::-webkit-details-marker{display:none}.ayr [open] summary::after{transform:rotate(135deg)}.ayr ol{margin:0;padding:2px 18px 14px 50px;display:grid;gap:6px;font-size:15.5px;line-height:1.4}
 .sg{margin-left:auto;display:flex;flex:none;border-radius:12px;background:var(--cukur);padding:3px}.sg button{min-height:40px;padding:0 11px;border:0;border-radius:10px;background:none;color:var(--mute);font:800 14px/1 Nunito,sans-serif;cursor:pointer}.sg [aria-pressed=true]{background:var(--kagit);color:var(--ink);box-shadow:0 1px 3px #0003}
 .anh{appearance:none;-webkit-appearance:none;flex:none;margin:0 0 0 auto;width:52px;height:32px;border-radius:16px;background:var(--cizgi);position:relative;cursor:pointer;transition:background .15s}.anh::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}.anh:checked{background:#2f9e44}.anh:checked::after{transform:translateX(20px)}
@@ -141,7 +141,7 @@ p.yr{margin:-6px 0 10px;font-size:14px;color:var(--mute)}section>.dg{margin-top:
 [data-yazi=buyuk] .opt .ar{font-size:28px}[data-yazi=buyuk] .opts.long .opt .ar{font-size:24px}[data-yazi=buyuk] .mi .ar{font-size:24px}[data-yazi=buyuk] .fc .w{font-size:clamp(50px,13vw,68px)}[data-yazi=buyuk] .fc .arka .ar{font-size:27px}[data-yazi=buyuk] .kur.sirala .ar{font-size:31px}
 /* karanlık görünüm */
 :root{--dcz:#cfdcec}
-:root[data-tema=koyu]{color-scheme:dark;--ink:#e8edf6;--mute:#a3b0c6;--paper:#151d2b;--grid:#1b2536;--margin:#8a4a50;--soft:#34435c;--ok:#51cf66;--okbg:#183b2a;--kr:#dfe6f2;--krbg:#243148;
+:root[data-tema=koyu]{color-scheme:dark;--ink:#e8edf6;--mute:#a3b0c6;--paper:#151d2b;--paper0:#151d2b00;--grid:#1b2536;--margin:#8a4a50;--soft:#34435c;--ok:#51cf66;--okbg:#183b2a;--kr:#dfe6f2;--krbg:#243148;
  --kagit:#1e293b;--panel:#1e293b;--cukur:#2b384e;--cizgi:#4a5b78;--inkust:#151d2b;--krust:#1b1416;--yesil:#8ce99a;--turnc:#ffb787;--dcz:#2f3d55;--line:#8293b0;--kt:#8ce99a;--ktbg:#2c5b3c;
  --f:#8ab8ff;--fbg:#1d3357;--i:#ffa56b;--ibg:#4a2c1a;--hl:#c9adff;--hlbg:#38295c;--ybg:#4a4220;--no:#ff8fb1;--nobg:#47202f;--sec:#ff8f8a;--secbg:#4a2427}
 [data-tema=koyu] :is([data-kitap="1"],[data-kitap="2"]){--kr:#ff9b94;--krbg:#3b2329}[data-tema=koyu] :is([data-kitap="3"],[data-kitap="4"]){--kr:#ffab73;--krbg:#3b2a20}

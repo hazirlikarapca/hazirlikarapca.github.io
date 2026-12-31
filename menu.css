@@ -5,6 +5,6 @@
 .altm svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .altm a[aria-current]{color:var(--sec,#c4202b)}.altm a[aria-current] svg{fill:var(--secbg,#fbe3e0)}
 .altm a:focus-visible{outline:3px solid #23324a;outline-offset:-3px}
-body:has(.altm){padding-bottom:calc(64px + env(safe-area-inset-bottom))}
-body.soru .altm,body.etkn .altm{display:none}body.soru:has(.altm),body.etkn:has(.altm){padding-bottom:0}
+body.mn{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+body.soru .altm,body.etkn .altm{display:none}body.soru.mn,body.etkn.mn{padding-bottom:0}
 @media(orientation:landscape) and (max-height:520px){.vid-oy .altm{display:none}}
