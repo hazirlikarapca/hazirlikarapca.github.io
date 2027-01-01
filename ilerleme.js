@@ -5,7 +5,9 @@
      bt: etkinliğin en son bittiği an; sur: yarıda kalanlar; kl: kayıt yazılırken dersin kelime listesi (sıra numaraları buna göredir); z: son yazım anı
      zor: 2026-12-30 öncesinin sıra numaralı listesi, ders açılınca w.z'ye taşınır
    kt- içinde bak, yl, yb: ders yolu (yol.js). ha-yol = {s, y}: yoldaki yeri, öğretmenin tablosu için
-   ha-son = {yol, ad} en son açılan ders */
+   ha-son = {yol, ad} en son açılan ders
+   ha-irab = İ'râbmatik'in kaydı (irab/irab.js). Hesaba yazılır ama ders yoluna, yüzdeye ve ha-puan'a girmez
+   Öğretmen hesabında (UYE.ogretmen) kayıtlar og- önekiyle durur, tabloya gitmez. UYE.hepsi: her şey bitmiş görünür, yarım kalanlar yalnız sekme açıkken hatırlanır. */
 /* ORTAK-BAS: aynı blok uretim/kayit/Kod.gs içinde de durur, ikisi birlikte değişir (dene_saglam.py karşılaştırır) */
 const KAYIT = (() => {
   const nes = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {}, say = x => Number.isFinite(x) ? x : 0, dz = x => Array.isArray(x) ? x : [];
@@ -59,8 +61,19 @@ const KAYIT = (() => {
     if (say(x.n) === say(y.n)) { const p = g(x.g), q = g(y.g); G = Array.from({length: Math.max(p.length, q.length)}, (_, i) => (parseInt(p[i] || '0', 16) | parseInt(q[i] || '0', 16)).toString(16)).join(''); }
     return {...y, ...x, y: Math.max(say(x.y), say(y.y)), n: Math.max(say(x.n), say(y.n)), g: G};
   }
+  /* İ'râbmatik (KURAL §5.7; ders yoluna girmez): yapılan cümleler ve konu sayıları birleşir, yarıda kalan ve seçim sonrakinden. Hücreye sığsın diye çok büyürse önce görülenler listesi, sonra en eski cümleler düşer */
+  function havuz(a, b) {
+    a = nes(a); b = nes(b); const [x, y] = say(b.z) > say(a.z) ? [b, a] : [a, b], P = {...y, ...x, gr: {...nes(y.gr), ...nes(x.gr)}, tam: {...nes(y.tam)}, ko: {...nes(y.ko)}, et: {...nes(y.et)}}; ['yar', 'tur'].forEach(k => { if (x[k] === undefined) delete P[k]; });
+    Object.entries(nes(x.tam)).forEach(([k, v]) => { if (!P.tam[k] || say(dz(v)[0]) >= say(dz(P.tam[k])[0])) P.tam[k] = v; });
+    Object.entries(nes(x.ko)).forEach(([k, v]) => { const o = dz(P.ko[k]); P.ko[k] = [0, 1].map(i => Math.max(say(dz(v)[i]), say(o[i]))); });
+    Object.entries(nes(x.et)).forEach(([k, v]) => { if (!(say(dz(P.et[k])[0]) > say(dz(v)[0]))) P.et[k] = v; });
+    const uz = () => JSON.stringify(P).length; if (uz() > 44000) P.gr = {}; if (uz() > 44000) { const L = Object.entries(P.tam).sort((p, q) => say(dz(q[1])[0]) - say(dz(p[1])[0])); P.tam = {}; let n = uz(); for (const [k, v] of L) { n += k.length + 4 + JSON.stringify(v).length; if (n > 44000) break; P.tam[k] = v; } }
+    return P;
+  }
+  /* yoldaki yer: ileride olan geçerli. Geride kalan cihazda sonradan yapılanlar da sayılsın diye sayılarda büyük olan kalır */
+  const yol = (a, b) => { if (!(say(nes(b).s) > say(nes(a).s))) return a; const o = {...b}; ['bd', 'be', 'bk'].forEach(k => { if (say(nes(a)[k]) > say(o[k])) o[k] = a[k]; }); return o; };
   /* a: elimizdeki, b: gelen */
-  const bir = (k, a, b) => a == null ? b : b == null ? a : /^kt-/.test(k) ? birlestir(a, b) : /^kv-/.test(k) ? video(a, b) : k === 'ha-yol' ? (say(nes(b).s) > say(nes(a).s) ? b : a) : a;
+  const bir = (k, a, b) => a == null ? b : b == null ? a : /^kt-/.test(k) ? birlestir(a, b) : /^kv-/.test(k) ? video(a, b) : k === 'ha-irab' ? havuz(a, b) : k === 'ha-yol' ? yol(a, b) : a;
   const sirali = x => Array.isArray(x) ? x.map(sirali) : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map(k => [k, sirali(x[k])])) : x;
   const ayni = (a, b) => JSON.stringify(sirali(a)) === JSON.stringify(sirali(b));
   return {duz, cevir, tasi, birlestir, bir, ayni};
@@ -69,10 +82,13 @@ const KAYIT = (() => {
 window.HA = (() => {
   const ARA = [1, 1, 3, 7, 14, 30];   /* basamağa göre kaç gün sonra yeniden sorulur */
   const bugun = () => { const d = new Date(); return Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5); };
-  const al = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
-  const koy = (k, v) => { const y = JSON.stringify(v); try { if (localStorage.getItem(k) === y) return; localStorage.setItem(k, y); }
+  const OG = !!(window.UYE && UYE.ogretmen), HEP = OG && UYE.hepsi, KAYITLI = /^(kt-|kv-|ha-son|ha-yol|ha-puan|ha-irab)/;
+  let KAYNAK = null;   /* takip sayfası: okunan kayıt cihazın değil, bakılan öğrencinindir */
+  const ogAl = k => { let v = null; try { v = JSON.parse((HEP ? sessionStorage : localStorage).getItem('og-' + k)); } catch (e) {} return HEP && /^kv-/.test(k) ? {...v, y: 100, n: Math.max(1, v && v.n || 0)} : v; };
+  const al = k => { if (KAYNAK && KAYITLI.test(k)) return KAYNAK[k] == null ? null : KAYNAK[k]; if (OG && KAYITLI.test(k)) return ogAl(k); try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const koy = (k, v) => { if (KAYITLI.test(k) && (KAYNAK || OG)) { if (!KAYNAK) try { (HEP ? sessionStorage : localStorage).setItem('og-' + k, JSON.stringify(v)); } catch (e) {} return; } const y = JSON.stringify(v); try { if (localStorage.getItem(k) === y) return; localStorage.setItem(k, y); }
     /* cihazda yer kalmadıysa eski deneme kayıtları kısaltılır, dersteki ilerleme yazılır */
-    catch (e) { try { const p = al('ha-puan'); if (Array.isArray(p) && p.length > 300) localStorage.setItem('ha-puan', JSON.stringify(p.slice(-300))); localStorage.setItem(k, y); } catch (e2) {} } if (window.UYE && /^(kt-|kv-|ha-son|ha-yol)/.test(k)) UYE.kirli(k); };
+    catch (e) { try { const p = al('ha-puan'); if (Array.isArray(p) && p.length > 300) localStorage.setItem('ha-puan', JSON.stringify(p.slice(-300))); localStorage.setItem(k, y); } catch (e2) {} } if (window.UYE && /^(kt-|kv-|ha-son|ha-yol|ha-irab)/.test(k)) UYE.kirli(k); };
   const ders = an => KAYIT.duz(al(an));
   /* dersi yazar. Kayıt bu sayfa açıldıktan sonra başka yerde (öbür sekme, öbür cihaz) değiştiyse önce birleştirilir, kimse kimsenin çalışmasını silmez. */
   function yaz(an, P) {
@@ -93,7 +109,7 @@ window.HA = (() => {
   const alistirma = P => (P.et && P.et.length ? P.et : ['kart', 'anlam', 'harf', 'esles', 'bosluk', 'sirala', 'test']).filter(k => k !== 'cemi' && k !== 'muennes');
   /* yapıldı mı: ders testi, soruların yarısı doğruysa geçilir (Ö, 2026-12-31). Barajdan önce yolda geçilmiş test geçilmiş kalır. */
   const baraj = n => Math.ceil(n / 2), puan = s => { const [o, n] = String(s).split('/'); return [+o, +n]; };
-  const gecti = (P, k) => { const s = (P.best || {})[k]; if (s == null) return false; if (k !== 'test' || (P.yl || {}).test || P.yb) return true; const [o, n] = puan(s); return o >= baraj(n); };
+  const gecti = (P, k) => { if (HEP && !KAYNAK) return true; const s = (P.best || {})[k]; if (s == null) return false; if (k !== 'test' || (P.yl || {}).test || P.yb) return true; const [o, n] = puan(s); return o >= baraj(n); };
   /* geçilemeyen testin çembere giren payı */
   const eksik = (P, k) => { const s = (P.best || {})[k]; if (s == null) return 0; const [o, n] = puan(s); return n ? o / n : 0; };
   /* yüzdesi: biten tam, yarıda kalan yapıldığı kadar sayılır. %100 yalnız hepsi bitince görünür. */
@@ -101,7 +117,7 @@ window.HA = (() => {
     return Math.floor(t / E.length * 100 + 1e-9); };
   const ogrenilen = P => Object.values(P.w).filter(w => w.d >= 2).length;
   function dersler() {
-    const L = []; try { for (let i = 0; i < localStorage.length; i++) { const m = /^kt-(\d+)-(\d+)$/.exec(localStorage.key(i)); if (m) L.push({an: m[0], kitap: +m[1], ders: +m[2], P: ders(m[0])}); } } catch (e) {}
+    const L = []; try { const D = HEP ? sessionStorage : localStorage, A = KAYNAK ? Object.keys(KAYNAK) : Object.keys(D).filter(k => !OG || k.startsWith('og-')).map(k => OG ? k.slice(3) : k); for (const k of A) { const m = /^kt-(\d+)-(\d+)$/.exec(k); if (m) L.push({an: m[0], kitap: +m[1], ders: +m[2], P: ders(m[0])}); } } catch (e) {}
     return L.sort((a, b) => a.kitap - b.kitap || a.ders - b.ders);
   }
   /* çalışılmış bütün kelimeler; vakti gelenler gun <= bugün */
@@ -111,9 +127,9 @@ window.HA = (() => {
   let bas = Date.now(); addEventListener('hashchange', () => { bas = Date.now(); });
   function deneme(p) {
     if (!(p.n > 0)) return; const z = Date.now(), k = {i: z.toString(36) + Math.random().toString(36).slice(2, 7), z, ...p, s: p.s != null ? p.s : Math.min(7200, Math.round((z - bas) / 1000))}; bas = z;
-    if (window.UYE) UYE.deneme(k);
+    if (OG) koy('ha-puan', [...(al('ha-puan') || []), k].slice(-1000)); else if (window.UYE) UYE.deneme(k);
     /* tarayıcı yer açarken ilerlemeyi silmesin (Firefox soru sorduğu için orada istenmez) */
     try { if (!/Firefox/.test(navigator.userAgent)) navigator.storage?.persist?.().catch(() => {}); } catch (e) {}
   }
-  return {gecti, eksik, baraj, deneme, al, koy, ders, yaz, zor, zorlar, tasi: KAYIT.tasi, cevir: KAYIT.cevir, bir: KAYIT.bir, ayni: KAYIT.ayni, kelime, ogrenilen, yapilan, alistirma, dersler, kelimeler, vakti, bugun};
+  return {kaynak: x => { KAYNAK = x; }, gecti, eksik, baraj, deneme, al, koy, ders, yaz, zor, zorlar, tasi: KAYIT.tasi, cevir: KAYIT.cevir, bir: KAYIT.bir, ayni: KAYIT.ayni, kelime, ogrenilen, yapilan, alistirma, dersler, kelimeler, vakti, bugun};
 })();

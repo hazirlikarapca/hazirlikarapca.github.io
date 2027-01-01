@@ -57,7 +57,7 @@ window.KonuVideo = (() => {
   function gorun() { if (!acik || tamda) return; const m = document.querySelector('.altm'), alt = m && m.getBoundingClientRect().top || innerHeight, /* bilgisayarda menü solda, altta yer tutmaz */ b = document.querySelector('header>.geri'), ust = b && /sticky|fixed/.test(getComputedStyle(b).position) ? b.offsetHeight : 0, p = acik.oyn.getBoundingClientRect(), s = acik.dugme.getBoundingClientRect(); if (p.bottom <= alt && p.top >= ust) return; scrollBy(0, (p.bottom - s.top <= alt - ust - 6 ? s.top : p.top) - ust - 6); }
 
   function kurOynatici(v, k, kutu, oyn, dugme) {
-    const iz = IZ(v.id); let kilit = !(iz.y >= IZLENDI || iz.n), oynuyor = false, cek = false, adim = 0, S = null, e = 0, uyku = null, basla = true;
+    const iz = IZ(v.id); let kilit = !(iz.y >= IZLENDI || iz.n || UYE.ogretmen)/* öğretmen serbestçe sarar */, oynuyor = false, cek = false, adim = 0, S = null, e = 0, uyku = null, basla = true;
     const tahta = mk('div', 'vtah'), dok = mk('div', 'vdok'), orta = mk('div', 'vort'), not = mk('p', 'vnot'), son = mk('div', 'vson'), alt = mk('div', 'valt'), bol = mk('div', 'vbol'); not.setAttribute('role', 'status'); son.hidden = bol.hidden = true;
     const git = sn => { const h = Math.max(0, Math.min(sn, O.sure)), y = kilit ? Math.min(h, e) : h; if (h > y + 1) uyar('İlk izlemede ileri sarılmaz.'); O.gitSn(y); goster(); };
     const oy = () => { bolum(false); son.hidden = true; basla = false; O.oynat(); };
@@ -68,7 +68,7 @@ window.KonuVideo = (() => {
     orta.append(g1, o1, i1); cz.append(im, yer); hD.onclick = () => { const L = kilit ? [1, .75] : [1, 1.25, .75]; hiz(L[(L.indexOf(HIZ) + 1) % L.length]); uyar(`Hız: ${hz(HIZ)}`); uyan(); }; sure.append(sG, sT); sat.append(o2, g2, i2, sure, bD, hD, tD); alt.append(cz, sat); oyn.append(tahta);
     O = KonuOynatici(tahta, k, {durum: s => {
       const d = s.oynuyor ? ['dur', 'Durdur'] : s.bitti ? ['bastan', 'Baştan oynat'] : ['oynat', 'Oynat']; simge(o1, ...d); simge(o2, ...d); adim = Math.min(s.adim, k.adimlar.length - 1); bA.textContent = k.adimlar[adim].ad; bD.setAttribute('aria-label', 'Bölümler: ' + bA.textContent);
-      const dur = oynuyor && !s.oynuyor, degisti = oynuyor !== s.oynuyor; oynuyor = s.oynuyor; oyn.classList.toggle('voy1', oynuyor); if (dur && S) yaz(s.bitti); if (s.bitti && dur) bitti(); if (degisti) ekran(oynuyor); if (S && degisti) uyan(!dur || tamda);
+      const dur = oynuyor && !s.oynuyor, degisti = oynuyor !== s.oynuyor; oynuyor = s.oynuyor; UYE.video(oynuyor); oyn.classList.toggle('voy1', oynuyor); if (dur && S) yaz(s.bitti); if (s.bitti && dur) bitti(); if (degisti) ekran(oynuyor); if (S && degisti) uyan(!dur || tamda);
     }});
     acik.tamD = tD; acik.oy = oy; acik.uyan = () => uyan(); acik.oynuyor = () => oynuyor;
     const yazi = tahta.querySelector('.ka-alt'); tahta.append(dok, orta, not, son); oyn.append(alt, bol);
@@ -81,7 +81,7 @@ window.KonuVideo = (() => {
     const N = Math.ceil(O.sure); S = new Uint8Array(N); if (iz.g) for (let i = 0; i < N; i++) S[i] = parseInt(iz.g[i >> 2] || '0', 16) >> (i & 3) & 1;
     while (e < N && (S[e] || S[e + 1] || S[e + 2])) e++; e = Math.min(N, Math.max(e, iz.e || 0));
     const yuzde = () => Math.round(S.reduce((a, b) => a + b, 0) / N * 100); let bildi = iz.y >= IZLENDI;
-    function yaz(bt) { if (bt && kilit) S.fill(1); let g = ''; for (let i = 0; i < N; i += 4) g += (S[i] | S[i + 1] << 1 | S[i + 2] << 2 | S[i + 3] << 3).toString(16); const y = yuzde(); let n2 = iz.n || 0;
+    function yaz(bt) { if (bt && (kilit || UYE.ogretmen)) S.fill(1); let g = ''; for (let i = 0; i < N; i += 4) g += (S[i] | S[i + 1] << 1 | S[i + 2] << 2 | S[i + 3] << 3).toString(16); const y = yuzde(); let n2 = iz.n || 0;
       if (y >= IZLENDI && !bildi || bt && bildi && y >= IZLENDI) { n2++; bildi = true; HA.deneme({b: v.k, d: window.VERI.ders, m: v.ad, e: 'video', a: 'Konu anlatımı', y: `${location.pathname.slice(location.pathname.indexOf('kelime/'))}#konu-${v.id}`, o: 1, n: 1, s: N}); if (bt) { S.fill(0); bildi = false; g = ''; } }
       Object.assign(iz, {t: bt ? 0 : Math.floor(O.simdi()), y: Math.max(y, iz.y || 0), g, e: Math.floor(e), n: n2, z: Date.now()}); if (iz.y >= IZLENDI) kilitAc(); HA.koy('kv-' + v.id, iz); isaret(dugme, v); dispatchEvent(new CustomEvent('ha-video', {detail: v.id})); }
     function kilitAc() { kilit = false; oyn.classList.remove('vklt'); }

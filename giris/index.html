@@ -46,28 +46,34 @@
   setTimeout(function () { if (document.readyState === 'loading' && bos()) uyar(); }, 20000);
 })();
 </script>
-<script src="../ayar.js?v=c234c5ee"></script>
-<script src="../uye.js?v=0bcbfabd"></script>
+<script src="../ayar.js?v=02ae68f3"></script>
+<script src="../uye.js?v=c1969d76"></script>
 <link rel="stylesheet" href="../ortak.css?v=ca7a064c">
-<link rel="stylesheet" href="../yeni.css?v=ca95699e">
+<link rel="stylesheet" href="../yeni.css?v=29bc7eed">
 <link rel="stylesheet" href="../menu.css?v=2448111e">
 <link rel="stylesheet" href="../mobil.css?v=a88d95ec">
 <link rel="stylesheet" href="../genis.css?v=871fa88e">
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
-<main class="yw grs"><h1>Hazırlık Arapça</h1><p id="ack">Devam etmek için giriş yap.</p>
+<main class="yw grs"><h1>Hazırlık Arapça</h1><p id="ack">Giriş yap</p>
 <form novalidate>
-<label>Kullanıcı adı<input name="kadi" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20"></label>
-<label data-kip="uye sifre" hidden>E-posta<input name="eposta" type="email" autocomplete="email" autocapitalize="none" maxlength="120"><small data-kip="uye">Şifreni unutursan bununla yenilersin.</small></label>
-<label><span id="sy">Şifre</span><span class="sfr"><input name="sifre" type="password" autocomplete="current-password" maxlength="60"><button type="button">Göster</button></span><small data-kip="uye sifre" hidden>En az 4 harf ya da rakam.</small></label>
-<label class="hat"><input type="checkbox" name="hatirla" checked>Beni hatırla</label>
+<label data-kip="uye unut" hidden>E-posta<input name="eposta" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120"><small data-kip="uye">Yalnız şifreni unutursan kullanılır.</small></label>
+<label data-kip="uye" hidden>E-posta, bir daha<input name="eposta2" type="email" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="120"></label>
+<div class="iki" data-kip="gir uye unut"><label>Ad<input name="ad" autocomplete="given-name" autocapitalize="words" spellcheck="false" maxlength="40"></label>
+<label>Soyad<input name="soyad" autocomplete="family-name" autocapitalize="words" spellcheck="false" maxlength="40"></label></div>
+<label data-kip="uye" hidden>Öğretmenin verdiği kod<input name="kod" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30"></label>
+<span data-kip="gir uye yeni" class="gzl" aria-hidden="true"><input name="kim" autocomplete="username" tabindex="-1"></span>
+<label data-kip="degis" hidden>Şimdiki şifre<span class="sfr"><input name="eski" type="password" autocomplete="current-password" maxlength="60"><button type="button">Göster</button></span></label>
+<label data-kip="gir uye yeni degis"><span id="sy">Şifre</span><span class="sfr"><input name="sifre" type="password" autocomplete="current-password" maxlength="60"><button type="button">Göster</button></span><small data-kip="uye yeni degis" hidden>En az 4 harf ya da rakam.</small></label>
+<label data-kip="uye yeni degis" hidden>Şifre, bir daha<span class="sfr"><input name="sifre2" type="password" autocomplete="new-password" maxlength="60"><button type="button">Göster</button></span></label>
 <p class="hta" role="alert"></p>
 <button class="ana">Giriş yap</button>
 </form>
-<nav aria-label="Diğer seçenekler"><button type="button" data-git="gir" hidden>Hesabım var, giriş yap</button><button type="button" data-git="uye">Hesabım yok, üye ol</button><button type="button" data-git="sifre">Şifremi unuttum</button></nav></main>
-<footer class="yw"><div class="yalt">Bilgilerin ve ilerlemen öğretmeninin kayıt tablosunda durur. Şifren orada okunamaz.</div></footer>
-<script src="../ilerleme.js?v=0c27b74e"></script>
-<script src="../giris.js?v=0e36f53a"></script>
+<nav aria-label="Diğer seçenekler"><button type="button" data-git="gir" hidden>Hesabım var, giriş yap</button><button type="button" data-git="uye">Hesabım yok, üye ol</button><button type="button" data-git="unut">Şifremi unuttum</button><button type="button" data-git="geri" hidden>Vazgeç</button></nav>
+<details class="nkg"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM10 8.5v7l5.5-3.5z"/></svg>Uygulama nasıl kullanılır?</summary><video class="nkv" controls playsinline preload="none" poster="../kullanim/tam.jpg?v=1" src="../kullanim/tam.mp4?v=1" aria-label="Uygulama nasıl kullanılır: üye olma, giriş ve çalışma"></video></details></main>
+<footer class="yw"><div class="yalt">Yaptığın çalışmaları öğretmenin görür. Şifreni kimse göremez.</div></footer>
+<script src="../ilerleme.js?v=f5749058"></script>
+<script src="../giris.js?v=7c38a4a2"></script>
 </body>
 </html>

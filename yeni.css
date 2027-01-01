@@ -85,6 +85,7 @@ body{color:var(--ink);font:600 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:c
 .kpk .yakin img{opacity:.5}
 /* giriş ve üyelik */
 .grs{max-width:420px}.grs{padding-top:34px}.grs h1{font:800 30px/1.2 Nunito,sans-serif;text-align:center;margin:0}
+.grs~footer .yalt{text-align:center}.ykr>b+.ydv{margin-top:12px}.ayr>.ysy{margin:0;padding:10px 14px 12px;text-align:start}.grs .gzl{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}.grs .iki{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grs [hidden]{display:none!important}.grs input[aria-invalid]{border-color:#a61e4d!important}
 .grs>p{text-align:center;margin:6px 0 0;color:var(--mute);font-size:15px}
 .grs form{display:grid;gap:12px;margin-top:18px}.grs label{display:grid;gap:4px;font-size:14px;font-weight:800;color:var(--mute)}
 .grs input:not([type=checkbox]){width:100%;min-height:50px;padding:0 12px;border:2px solid var(--cizgi);border-radius:12px;background:var(--kagit);color:var(--ink);font:700 16.5px/1.2 Nunito,sans-serif}
@@ -92,6 +93,7 @@ body{color:var(--ink);font:600 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:c
 .sfr{position:relative;display:block}.sfr input{padding-right:84px!important}.sfr button{position:absolute;right:4px;top:4px;height:42px;padding:0 12px;border:0;background:none;color:var(--ink);font:800 14px/1 Nunito,sans-serif;cursor:pointer}
 .grs .ana{min-height:52px;border:0;border-radius:12px;background:var(--ink);color:var(--inkust);font:800 17px/1 Nunito,sans-serif;cursor:pointer}.grs .ana:disabled{opacity:.6}
 .grs .hta{margin:0;padding:10px 12px;border-radius:12px;background:#fdeaf1;color:#a61e4d;font-weight:700;font-size:15px}.grs .hta:empty{display:none}
+.nkg{margin-top:22px;border:1px solid var(--soft);border-radius:14px;background:var(--kagit);overflow:hidden}.nkg summary{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:6px 14px;font:800 16px/1.25 Nunito,sans-serif;cursor:pointer;list-style:none}.nkg summary::-webkit-details-marker{display:none}.nkg svg{width:26px;height:26px;fill:none;stroke:#c92a2a;stroke-width:2;stroke-linejoin:round}
 .grs nav{display:grid;justify-items:center;gap:2px;margin-top:12px}.grs nav button,.csk{min-height:44px;padding:0 10px;border:0;background:none;color:var(--ink);font:700 15.5px/1.2 Nunito,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 /* puanlarım */
 .pbas{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;color:var(--mute);font-size:15px}

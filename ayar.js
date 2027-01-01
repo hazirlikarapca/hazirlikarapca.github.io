@@ -28,7 +28,7 @@ window.YER = (() => {
   const not = () => { const o = al('son-adres'); try { if (!history.state) history.replaceState({o: o === location.href ? null : o}, ''); } catch (e) {} koy('son-adres', location.href); };
   not(); addEventListener('hashchange', not); addEventListener('pageshow', e => { if (e.persisted) not(); });
   document.addEventListener('click', e => { const g = e.target.closest('header .geri'); if (!g || e.ctrlKey || e.metaKey || e.shiftKey || e.button || !history.state || duz(history.state.o) !== duz(g.href) || history.length < 2) return; e.preventDefault(); history.back(); });
-  document.addEventListener('DOMContentLoaded', () => { sekme(); if (!window.DERS && !document.body.dataset.gec) git(); }); addEventListener('pageshow', e => { if (e.persisted) sekme(); });
+  document.addEventListener('DOMContentLoaded', () => { if (!document.body) return;/* giriş sayfasına yönlenirken Safari'de gövde yok */ sekme(); if (!window.DERS && !document.body.dataset.gec) git(); }); addEventListener('pageshow', e => { if (e.persisted) sekme(); });
   return {al, koy, git, sekme};
 })();
 /* Telefonda uygulama hissi (Ö, 2026-12-31, mobil.css): üst çubukta çizgi ve kayınca başlık; basınca karşılık; ana ekrana ekleme */

@@ -24,7 +24,7 @@
       <div class="yalti">${s ? YOL.dugme(s.url, `${s.x.b !== x.b ? s.x.b + '. kitap ' : ''}${s.x.d}. derse geç`, s.x.t) + `<div class="ysm">${YOL.sure(s.x, s.x.d + '. ders')}</div>` : '<p class="ysy">Şimdilik son ders buydu. Yeni dersler eklenince buradan devam edeceksin.</p>'}<div class="yik"><a href="#${x.b}-${x.d}">Yolculuğum</a><a href="../">Ana sayfa</a></div></div>`;
   }
   function ciz() {
-    const m = /^#(bitti-)?(\d)-(\d+)$/.exec(location.hash), s = YOL.sira(), x = m && YOL.bul(m[2], m[3]) || (s ? s.x : YOLD[YOLD.length - 1]);
+    const m = /^#(bitti-)?(\d)-(\d+)$/.exec(location.hash), s = YOL.sira(), x = m && YOL.bul(m[2], m[3]) || (s ? s.x : UYE.hepsi ? (z => z && YOL.bul(z[1], z[2]))(/kitap(\d+)\/ders(\d+)/.exec((HA.al('ha-son') || {}).yol)) || YOLD[0] : YOLD[YOLD.length - 1]);
     if (m && m[1] && YOL.bitti(x)) bitis(x); else ders(x);
   }
   ciz(); addEventListener('hashchange', () => { ciz(); scrollTo(0, 0); }); addEventListener('ha-geldi', ciz); addEventListener('pageshow', e => { if (e.persisted) ciz(); });

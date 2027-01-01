@@ -46,10 +46,10 @@
   setTimeout(function () { if (document.readyState === 'loading' && bos()) uyar(); }, 20000);
 })();
 </script>
-<script src="ayar.js?v=c234c5ee"></script>
-<script src="uye.js?v=0bcbfabd"></script>
+<script src="ayar.js?v=02ae68f3"></script>
+<script src="uye.js?v=c1969d76"></script>
 <link rel="stylesheet" href="ortak.css?v=ca7a064c">
-<link rel="stylesheet" href="yeni.css?v=ca95699e">
+<link rel="stylesheet" href="yeni.css?v=29bc7eed">
 <link rel="stylesheet" href="menu.css?v=2448111e">
 <link rel="stylesheet" href="mobil.css?v=a88d95ec">
 <link rel="stylesheet" href="genis.css?v=871fa88e">
@@ -60,14 +60,15 @@
 <main class="yw">
 <h2 class="ara yolc">Yolculuğum <span class="ar" lang="ar">رِحْلَتِي</span></h2>
 <div id="son"></div>
-<script src="ilerleme.js?v=0c27b74e"></script>
+<script src="ilerleme.js?v=f5749058"></script>
 <script src="yol-veri.js?v=fa22e450"></script>
-<script src="yol.js?v=e4f6300e"></script>
+<script src="yol.js?v=bd692b0c"></script>
 <script>
 (() => {
 /* ders yolu kartı (Ö, 2026-12-31): 'Kaldığın yer' satırının yerinde, sıradaki adım */
 const ciz = () => { const s = YOL.sira(), k = document.getElementById('son'); YOL.yer();
-if (!s) k.innerHTML = `<div class="ykr"><b>Şimdilik son derstesin.</b><p class="ysy">Yeni dersler eklenince buradan devam edeceksin.</p><a class="ytm" href="yol/">Yolculuğum</a></div>`;
+if (UYE.hepsi) { const m = /kitap(\d+)\/ders(\d+)/.exec((HA.al('ha-son') || {}).yol), x = m && YOL.bul(m[1], m[2]) || YOLD[0]; k.innerHTML = `<div class="ykr" data-kitap="${x.b}"><span class="yus"><span>Öğretmen hesabı</span></span><b>Bütün dersler açık</b><a class="ydv" href="takip/"><b>İlerlemeler</b><small>Öğrencilerin yaptıkları</small></a><a class="ytm" href="yol/#${x.b}-${x.d}">Yolculuğu gez: ${x.b}. kitap, ${x.d}. ders</a></div>`; }
+else if (!s) k.innerHTML = `<div class="ykr"><b>Şimdilik son derstesin.</b><p class="ysy">Yeni dersler eklenince buradan devam edeceksin.</p><a class="ytm" href="yol/">Yolculuğum</a></div>`;
 else { const n = YOL.sayi(s.x, s.P), bas = s.i === 0 && !n && s.x === YOLD[0]; k.innerHTML = `<div class="ykr" data-kitap="${s.x.b}"><span class="yus"><span>${s.x.b}. kitap, ${s.x.d}. ders</span><span>${n} / ${s.x.a.length} adım</span></span><b>${YOL.esc(s.x.t)}</b>${YOL.sure(s.x)}${YOL.cubuk(s.x, s.P)}${YOL.dugme(s.url, bas ? 'Başla' : 'Devam et', s.ad)}<a class="ytm" href="yol/">Dersin bütün adımları</a>
   <div class="asl">${s.x.a.map(([a, ad, sag]) => { const y = YOL.yapildi(s.x, a, s.P); return `<a${a === s.k ? ' class="su" aria-current="step"' : ''} href="${YOL.esc(YOL.url(s.x, a))}"><i class="${y ? 'tam' : ''}" role="img" aria-label="${y ? 'Yapıldı' : 'Yapılmadı'}"></i><span>${YOL.adi(ad)}</span><small>${YOL.esc(sag)}</small></a>`; }).join('')}</div></div>`; }   /* .asl: yalnız bilgisayarda görünür (genis.css) */
 };
