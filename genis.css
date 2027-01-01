@@ -6,7 +6,7 @@ body.mn:not(.soru):not(.etkn){padding:0 0 32px var(--mg)}
 /* menü */
 .mn .altm{top:0;right:auto;bottom:0;left:0;width:var(--mg);box-sizing:border-box;padding:26px 12px;border-top:0;border-right:1px solid var(--soft);overflow-y:auto}
 .mn .altm::before{content:"Hazırlık Arapça";display:block;padding:0 12px 20px;font:700 29px/1.1 Caveat,cursive;color:var(--ink);white-space:nowrap}
-.mn .altm div{display:grid;grid-template-columns:1fr;gap:4px;max-width:none;margin:0}
+.mn .altm div{display:grid;grid-auto-flow:row;grid-template-columns:1fr;gap:4px;max-width:none;margin:0}
 .mn .altm a{display:flex;justify-content:flex-start;align-items:center;gap:13px;min-height:50px;padding:0 13px;border-radius:12px;font-size:16px}
 .mn .altm a:hover{background:var(--krbg)}.mn .altm a[aria-current]{background:var(--secbg,#fbe3e0)}
 /* içerik */

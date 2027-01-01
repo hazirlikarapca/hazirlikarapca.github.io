@@ -599,7 +599,7 @@ const START = {
 };
 const STEP = {ders: giris, kelimeler, alistirma, ...(DR.vid ? {dilbilgisi: konu} : {})};
 /* alt menüde açık olan bölüm; menü bu dosyadan sonra geldiği için sayfa yüklenince bir kez daha */
-const menuIsaret = h => $$('.altm a').forEach((a, i) => { i === (YOLDA || TKR ? 0 : (nereden(h) === YERI.ders ? nereden('ders') : nereden(h))[2]) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }) || YER.sekme();
+const menuIsaret = h => $$('.altm a').forEach((a, i, L) => { (i === L.length - 1 ? 3 : i === 3 ? -1 : i) === (YOLDA || TKR ? 0 : (nereden(h) === YERI.ders ? nereden('ders') : nereden(h))[2]) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }) || YER.sekme();
 /* bilgisayarda soldaki ders listesi (genis.css) bulunulan bölümü açar: kelimeden kelimeye, konudan konuya */
 const drsYol = h => { const b = bolumu(h), kok = h === 'ders' ? '' : b === 'k' ? 'dilbilgisi' : 'kelimeler'; $$('.drs a').forEach(a => { a.hash = kok === 'dilbilgisi' && a.dataset.v === undefined ? '' : kok; });
   const n = $('.drs'), a = $('.drs [aria-current]'); if (n && a && n.scrollHeight > n.clientHeight) n.scrollTop = a.offsetTop - n.clientHeight / 2; };

@@ -1,6 +1,6 @@
 /* Alt menü (Ö, 2026-12-30): her sayfanın altında; soru ekranında ve yan çevrilmiş anlatımda gizlenir */
 .altm{position:fixed;inset:auto 0 0;z-index:40;background:var(--kagit);border-top:2px solid var(--soft);padding-bottom:env(safe-area-inset-bottom)}
-.altm div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.altm div{max-width:560px;margin:0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 .altm a{display:grid;justify-items:center;align-content:center;gap:2px;min-height:60px;color:var(--mute);text-decoration:none;font:800 12.5px/1.2 Nunito,system-ui,sans-serif}
 .altm svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .altm a[aria-current]{color:var(--sec,#c4202b)}.altm a[aria-current] svg{fill:var(--secbg,#fbe3e0)}

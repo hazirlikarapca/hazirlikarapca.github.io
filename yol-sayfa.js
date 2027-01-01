@@ -4,7 +4,7 @@
   const bas = (geri, x, ek) => { document.body.dataset.kitap = x.b; $('bas').innerHTML = `<a class="geri" href="${geri[0]}">${geri[1]}</a><div class="ybas"><div class="bs1"><h1>${E(x.t)}</h1><p class="ar">${E(x.ar)}</p></div><p class="yalt1">${ek}</p></div>`; };
   function ders(x) {
     const P = YOL.kayit(x), s = YOL.sira(), i = YOLD.indexOf(x), o = YOLD[i - 1], n = YOLD[i + 1], bitti = YOL.bitti(x, P);
-    bas(['../', 'Ana sayfa'], x, `${x.b}. kitap, ${x.d}. ders · ${YOL.sayi(x, P)} / ${x.a.length} adım`);
+    bas(['../', 'Ana sayfa'], x, `${x.b}. kitap, ${x.d}. ders · ${YOL.sayi(x, P)} / ${x.a.length} adım${YOL.sure(x)}`);
     let bolum = '';
     const sat = x.a.map(([k, ad, d]) => {
       const y = YOL.yapildi(x, k, P), su = s && s.x === x && s.k === k, z = P.sur[k], v = YOL.vid(k), b = k === 'kelimeler' ? 'Kelimeler' : v ? 'Konu' : k === 'test' ? 'Ders sonu' : bolum;
@@ -21,7 +21,7 @@
     $('ana').innerHTML = `<div class="ybt"><i class="ynk tam"></i><h1>${x.d}. ders bitti</h1><p>${x.b}. kitap: ${E(x.t)}</p>${YOL.cubuk(x, P)}
       <div class="yoz"><span><b>${P.n || 0}</b>kelime çalıştın</span>${v ? `<span><b>${v}</b>konu izledin</span>` : ''}${P.best.test ? `<span><b>${P.best.test.replace('/', ' / ')}</b>ders testi</span>` : ''}</div>
       ${dus ? `<a class="ynt" href="${E(YOL.url(x, dus[0]))}">“${YOL.adi(dus[1])}” ${P.best[dus[0]].replace('/', ' / ')} oldu. İstersen bir kez daha yap.</a>` : ''}</div>
-      <div class="yalti">${s ? YOL.dugme(s.url, `${s.x.b !== x.b ? s.x.b + '. kitap ' : ''}${s.x.d}. derse geç`, s.x.t) : '<p class="ysy">Şimdilik son ders buydu. Yeni dersler eklenince buradan devam edeceksin.</p>'}<div class="yik"><a href="#${x.b}-${x.d}">Ders yolu</a><a href="../">Ana sayfa</a></div></div>`;
+      <div class="yalti">${s ? YOL.dugme(s.url, `${s.x.b !== x.b ? s.x.b + '. kitap ' : ''}${s.x.d}. derse geç`, s.x.t) + `<div class="ysm">${YOL.sure(s.x, s.x.d + '. ders')}</div>` : '<p class="ysy">Şimdilik son ders buydu. Yeni dersler eklenince buradan devam edeceksin.</p>'}<div class="yik"><a href="#${x.b}-${x.d}">Ders yolu</a><a href="../">Ana sayfa</a></div></div>`;
   }
   function ciz() {
     const m = /^#(bitti-)?(\d)-(\d+)$/.exec(location.hash), s = YOL.sira(), x = m && YOL.bul(m[2], m[3]) || (s ? s.x : YOLD[YOLD.length - 1]);

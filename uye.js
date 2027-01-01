@@ -3,7 +3,7 @@
    ha-uye = {kadi, uni, jeton}; ha-sahip = cihazdaki ilerlemenin sahibi; ha-kuyruk = gönderilmeyi bekleyen denemeler; ha-kirli = değişen ilerleme anahtarları */
 window.UYE = (() => {
   const ADRES = '';   /* Apps Script web uygulamasının adresi: https://script.google.com/macros/s/…/exec */
-  const KOK = new URL('./', document.currentScript.src).href, acik = !!ADRES, BENIM = /^(kt-\d+-\d+|kv-.+|ha-son|ha-yol|ha-puan|ha-kuyruk|ha-kirli|ha-sahip)$/;
+  const KOK = new URL('./', document.currentScript.src).href, acik = !!ADRES, BENIM = /^(kt-\d+-\d+|kv-.+|ha-son|ha-yol|ha-puan|ha-kuyruk|ha-kirli|ha-sahip|ha-irab)$/;
   const al = (k, d = localStorage) => { try { return JSON.parse(d.getItem(k)); } catch (e) { return null; } };
   const koy = (k, v, d = localStorage) => { try { d.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
   const ben = () => al('ha-uye') || al('ha-uye', sessionStorage), giriste = location.href.startsWith(KOK + 'giris/');

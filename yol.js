@@ -1,6 +1,6 @@
 /* Ders yolu (Ö, 2026-12-31, KURAL §4.7): öğrenci 1. kitap 1. dersten başlar; kelimeler → etkinlikler → konu anlatımı → ders testi, sonra sonraki ders.
    Adımlar kilitli değildir. Yol ile serbest çalışma aynı kaydı kullanır.
-   YOLD (yol-veri.js, kur.py üretir) = [{b: kitap, d: ders, t: ad, ar, a: [[adım, ad, sağdaki sayı], …]}, …]
+   YOLD (yol-veri.js, kur.py üretir) = [{b: kitap, d: ders, t: ad, ar, m: ortalama dakika (yalnız kur.py SUREACIK iken), a: [[adım, ad, sağdaki sayı], …]}, …]
    Adım: kelimeler | ders.js'teki etkinlik adı | konu-<video kimliği>
    Kayıt kt-<kitap>-<ders> içinde: bak = kelime listesine bakıldığı an; yl = {adım: sırası geçtiği an}; yb = dersin yolda bittiği an.
    "Yapıldı" (✓) işin kendisidir, "geçti" yoldaki sıradır: sırası gelmeden yapılmış adım ✓ görünür, sıra ona gelince atla / tekrar et diye sorulur. */
@@ -39,6 +39,9 @@ window.YOL = (() => {
   const kitap = b => { const L = YOLD.filter(x => x.b === +b), y = L.map(x => oran(x)), bt = y.filter(p => p === 100).length; return {n: L.length, b: bt, y: bt === L.length ? 100 : Math.floor(y.reduce((t, p) => t + p, 0) / (L.length || 1))}; };
   /* adımların çubuğu: yapılan yeşil */
   const cubuk = (x, P = kayit(x)) => `<span class="ycz" role="img" aria-label="${x.a.length} adımdan ${sayi(x, P)} tanesi yapıldı">${x.a.map(a => { const p = Math.round(pay(x, a[0], P) * 100); return `<i style="--p:${p}%"></i>`; }).join('')}</span>`;
+  /* dersin baştan sona ortalama süresi (Ö, 2026-12-31): 45 → 45 dakika, 85 → 1 saat 25 dakika */
+  const dk = x => [x.m >= 60 && `${Math.floor(x.m / 60)} saat`, x.m % 60 && `${x.m % 60} dakika`].filter(Boolean).join(' ');
+  const sure = (x, ad = 'Bu ders') => !x.m ? '' : `<span class="ysu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg><span>${ad} ortalama <b>${dk(x)}</b> sürer.</span></span>`;
   const dugme = (u, ust, alt) => `<a class="ydv" href="${esc(u)}"><b>${adi(ust)}</b>${alt ? `<small>${adi(alt)}</small>` : ''}</a>`;
-  return {bul, kayit, yapildi, bitti, url, sira, sayi, yer, gec, isler, konumu, tamam, oran, kitap, cubuk, dugme, esc, adi, vid};
+  return {bul, kayit, yapildi, bitti, url, sira, sayi, yer, gec, isler, konumu, tamam, oran, kitap, cubuk, dk, sure, dugme, esc, adi, vid};
 })();
