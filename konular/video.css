@@ -8,7 +8,7 @@
 .vkutu{display:grid;gap:8px;margin-bottom:8px;min-width:0}
 .vyuk{margin:0;padding:26px 8px;text-align:center;color:var(--mute)}
 .vpl{position:relative;border-radius:12px;overflow:hidden;background:#1b2740;color:#fff;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
-.vtah{--ink:#23324a;--mute:#5d6b82;position:relative;background:#fdfdfa;color:#23324a}/* anlatım, koyu temada da beyaz kareli kâğıtta durur (Ö) */[data-tema=koyu] .vpl{outline:1px solid #34435c}.vtah .ka-perde{display:none}
+.vtah{color-scheme:only light;--ink:#23324a;--mute:#5d6b82;position:relative;background:#fdfdfa;color:#23324a}/* anlatım, koyu temada da beyaz kareli kâğıtta durur (Ö) */[data-tema=koyu] .vpl{outline:1px solid #34435c}.vtah .ka-perde{display:none}
 .vdok{position:absolute;top:0;left:0;right:0;bottom:0;z-index:2;cursor:pointer;touch-action:manipulation}
 .vk{flex:none;display:grid;place-items:center;width:40px;height:44px;padding:0;border:0;border-radius:10px;background:none;color:inherit;cursor:pointer;touch-action:manipulation}
 .vpl svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.vk text{font:800 8.6px Nunito,sans-serif;fill:currentColor;stroke:none}.vpl svg .d{fill:currentColor;stroke-width:1.4}

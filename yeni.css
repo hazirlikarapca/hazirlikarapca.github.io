@@ -1,6 +1,6 @@
 /* Yeni site düzeni (Ö, 2026-12-25): kitap → ders → Kelime / Konu. KURAL §4.5. ortak.css'ten sonra yüklenir.
    --kr kitabın rengi: 1-2 kırmızı, 3-4 turuncu, 5-6 yeşil, 7-8 mavi. body data-kitap ile gelir. */
-:root{color-scheme:light;--ink:#23324a;--mute:#5d6b82;--paper:#fdfdfa;--paper0:#fdfdfa00;--grid:#e9eff7;--margin:#f3b7b7;--soft:#d3dbe7;--ok:#2f9e44;--okbg:#e3f5e7;
+:root{color-scheme:light;color-scheme:only light;--ink:#23324a;--mute:#5d6b82;--paper:#fdfdfa;--paper0:#fdfdfa00;--grid:#e9eff7;--margin:#f3b7b7;--soft:#d3dbe7;--ok:#2f9e44;--okbg:#e3f5e7;
 --kr:#23324a;--krbg:#eef2f8;--kagit:#fff;--cukur:#e2e8f0;--cizgi:#b9c5d6;--inkust:#fff;--krust:#fff;--yesil:#1f7a34;--turnc:#a33f08;--sk:255px 12px 225px 14px/14px 225px 12px 255px}
 [data-kitap="1"],[data-kitap="2"]{--kr:#c92a2a;--krbg:#fff0ef}
 [data-kitap="3"],[data-kitap="4"]{--kr:#c8420c;--krbg:#fff3ea}
@@ -118,12 +118,14 @@ body{color:var(--ink);font:600 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:c
 .dg{display:grid;place-items:center;width:100%;min-height:52px;border-radius:14px;background:var(--kr);font-weight:800;font-size:17px;text-align:center}.yw a.dg{color:var(--krust)}
 p.yr{margin:-6px 0 10px;font-size:14px;color:var(--mute)}section>.dg{margin-top:12px}
 /* ilerleme çemberi */
-.cmb{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(var(--kagit) 0 6.5px,transparent 7.5px),conic-gradient(var(--ok) calc(var(--p,0)*1%),var(--cukur) 0)}
-.cmb.tam{background:var(--ok)}.cmb.tam::after{content:"";width:6px;height:10px;border:solid var(--krust);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.cmb{--iz:#8394ad;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(var(--kagit) 0 8.5px,transparent 9.3px),conic-gradient(var(--ok) calc(var(--p,0)*1%),var(--iz) 0)}[data-tema=koyu] .cmb{--iz:#8ea0bd}
+.cmb.tam{background:var(--ok)}.cmb.tam::after{content:"";width:7px;height:12px;border:solid var(--krust);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
 /* kitap düğmesi: kitabın rengi ve kapağındaki kemerler, hafifçe */
 .cip button{position:relative;overflow:hidden;isolation:isolate;color:var(--kr);border-color:color-mix(in srgb,var(--kr) 35%,var(--kagit))}
-.cip button::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--kpk) 50% 68%/125% auto no-repeat;opacity:.2}.cip [aria-pressed=true]::before{opacity:.42}
+.cip button::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--kpk) 50% 68%/125% auto no-repeat;opacity:.2}.cip [aria-pressed=true]::before{opacity:.16}
 .cip span{text-shadow:0 0 4px var(--kagit),0 0 4px var(--kagit),0 0 7px var(--kagit)}
+/* seçili kitap dolu renkle ayrılır, öbürleri geride durur (Ö, 2027-01-01) */
+.cip [aria-pressed=true]{background:var(--kr);border-color:var(--kr);color:var(--krust);font-weight:800}.cip [aria-pressed=true] span{text-shadow:none}.cip [aria-pressed=false]{background:var(--kagit)}
 .cip [aria-pressed=true]:focus-visible{outline-width:2px;outline-offset:0}
 /* Hesabım */
 .ayr{border:2px solid var(--soft);border-radius:16px;background:var(--kagit);overflow:hidden;margin-bottom:16px}
@@ -131,7 +133,7 @@ p.yr{margin:-6px 0 10px;font-size:14px;color:var(--mute)}section>.dg{margin-top:
 .ayr>*+*{border-top:1.5px solid var(--soft)}.ayr button.ys,.ayr>a+a,.ayr>button+button{border-top:1.5px solid var(--soft)}.ayr .ys:hover{background:var(--krbg)}
 .ayr svg{flex:none;width:24px;height:24px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ayr small{margin-left:auto;font-size:14px;font-weight:700;color:var(--mute)}.ayr .ys::after{content:"";flex:none;margin-left:auto;width:8px;height:8px;border:solid var(--mute);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}.ayr .ys small+*{margin-left:0}.ayr .ys:has(small)::after{margin-left:0}
-.ayr .sl{color:var(--mute)}.ayr summary{list-style:none}.ayr summary::-webkit-details-marker{display:none}.ayr [open] summary::after{transform:rotate(135deg)}.ayr ol{margin:0;padding:2px 18px 14px 50px;display:grid;gap:6px;font-size:15.5px;line-height:1.4}
+.ayr .sl{color:var(--mute)}.ayr summary{list-style:none}.ayr summary::-webkit-details-marker{display:none}.ayr [open] summary::after{transform:rotate(135deg)}.nkv{display:block;width:100%;aspect-ratio:16/9;background:#fdfdfa;color-scheme:only light}.ayr .nkv{border-block:1px solid var(--soft);margin-bottom:12px}.ayr ol{margin:0;padding:2px 18px 14px 50px;display:grid;gap:6px;font-size:15.5px;line-height:1.4}
 .sg{margin-left:auto;display:flex;flex:none;border-radius:12px;background:var(--cukur);padding:3px}.sg button{min-height:40px;padding:0 11px;border:0;border-radius:10px;background:none;color:var(--mute);font:800 14px/1 Nunito,sans-serif;cursor:pointer}.sg [aria-pressed=true]{background:var(--kagit);color:var(--ink);box-shadow:0 1px 3px #0003}
 .anh{appearance:none;-webkit-appearance:none;flex:none;margin:0 0 0 auto;width:52px;height:32px;border-radius:16px;background:var(--cizgi);position:relative;cursor:pointer;transition:background .15s}.anh::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}.anh:checked{background:#2f9e44}.anh:checked::after{transform:translateX(20px)}
 @media(max-width:350px){.ayr>div,.ayr>label,.ayr .ys{gap:9px;padding:6px 10px;font-size:15.5px}.sg button{padding:0 8px;font-size:13.5px}.dft .sr{padding:5px 10px;gap:8px}.dft .sr .ar{font-size:21px}.cip button{font-size:14px}}
@@ -141,7 +143,7 @@ p.yr{margin:-6px 0 10px;font-size:14px;color:var(--mute)}section>.dg{margin-top:
 [data-yazi=buyuk] .opt .ar{font-size:28px}[data-yazi=buyuk] .opts.long .opt .ar{font-size:24px}[data-yazi=buyuk] .mi .ar{font-size:24px}[data-yazi=buyuk] .fc .w{font-size:clamp(50px,13vw,68px)}[data-yazi=buyuk] .fc .arka .ar{font-size:27px}[data-yazi=buyuk] .kur.sirala .ar{font-size:31px}
 /* karanlık görünüm */
 :root{--dcz:#cfdcec}
-:root[data-tema=koyu]{color-scheme:dark;--ink:#e8edf6;--mute:#a3b0c6;--paper:#151d2b;--paper0:#151d2b00;--grid:#1b2536;--margin:#8a4a50;--soft:#34435c;--ok:#51cf66;--okbg:#183b2a;--kr:#dfe6f2;--krbg:#243148;
+:root[data-tema=koyu]{color-scheme:dark;color-scheme:only dark;--ink:#e8edf6;--mute:#a3b0c6;--paper:#151d2b;--paper0:#151d2b00;--grid:#1b2536;--margin:#8a4a50;--soft:#34435c;--ok:#51cf66;--okbg:#183b2a;--kr:#dfe6f2;--krbg:#243148;
  --kagit:#1e293b;--panel:#1e293b;--cukur:#2b384e;--cizgi:#4a5b78;--inkust:#151d2b;--krust:#1b1416;--yesil:#8ce99a;--turnc:#ffb787;--dcz:#2f3d55;--line:#8293b0;--kt:#8ce99a;--ktbg:#2c5b3c;
  --f:#8ab8ff;--fbg:#1d3357;--i:#ffa56b;--ibg:#4a2c1a;--hl:#c9adff;--hlbg:#38295c;--ybg:#4a4220;--no:#ff8fb1;--nobg:#47202f;--sec:#ff8f8a;--secbg:#4a2427}
 [data-tema=koyu] :is([data-kitap="1"],[data-kitap="2"]){--kr:#ff9b94;--krbg:#3b2329}[data-tema=koyu] :is([data-kitap="3"],[data-kitap="4"]){--kr:#ffab73;--krbg:#3b2a20}
@@ -151,7 +153,7 @@ p.yr{margin:-6px 0 10px;font-size:14px;color:var(--mute)}section>.dg{margin-top:
 [data-tema=koyu] .fb.ok .fbk{background:var(--okbg)}[data-tema=koyu] .fb.no .fbk{background:var(--nobg)}
 [data-tema=koyu] .kpk img{background:linear-gradient(#f6f4ee,#f6f4ee) center/86% 90% no-repeat}   /* kapağın saydam yerleri kararmasın */
 /* konu anlatımı tahtası karanlıkta da defter kâğıdıdır */
-.voyn{--ink:#23324a;--mute:#5d6b82;color:#23324a;background:#fdfdfa!important}[data-tema=koyu] .voyn{border-color:#4a5b78}
+.voyn{color-scheme:only light;--ink:#23324a;--mute:#5d6b82;color:#23324a;background:#fdfdfa!important}[data-tema=koyu] .voyn{border-color:#4a5b78}
 /* ders yolu (Ö, 2026-12-31): ana sayfadaki kart, yol sayfası, adım ve ders bitişi */
 .ykr{background:var(--kagit);border:2px solid var(--kr);border-radius:16px;padding:12px 14px 4px}.ykr .yus{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute)}.ykr>b{display:block;font-weight:800;font-size:21px;line-height:1.3}
 .ycz{display:flex;gap:4px;margin:9px 0 12px;width:100%}.ycz i{flex:1;height:9px;border-radius:5px;background:linear-gradient(90deg,var(--ok) var(--p,0%),var(--cukur) 0)}

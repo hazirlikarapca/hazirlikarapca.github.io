@@ -328,7 +328,7 @@ function endScreen() {
   shell(`<div class="end"><div class="snc ${kal || yz < .5 ? 'az' : ''}" style="--p:${Math.round(yz * 100)}"><b>${A.ok}<small> / ${n}</small></b></div>
       <div><h1>${tst ? (kal ? 'Biraz daha çalış' : 'Testi geçtin') : yz >= .8 ? 'Çok iyi' : yz >= .5 ? 'Güzel' : 'Biraz daha çalış'}</h1><p>${kal ? `Geçmek için en az ${HA.baraj(n)} doğru gerekir.` : A.name === 'kart' ? 'ilk seferde bildiğin kelimeler' : 'ilk denemede doğru'}</p></div></div>
     ${yan.length ? `<div class="bdb"><h2 class="ara">Bir daha bak</h2><div class="dft ${PK() ? 'pky' : ''}">${yan.map(e => `<button class="sr" data-say="${esc(e.au)}"><span>${esc(e.a)}</span>${KW(e.k)}</button>`).join('')}</div></div>` : ''}
-    ${YOLDA && A.name !== 'karma' && A.name !== 'zor' ? `<div class="alt yalti"><small>${YOL.sayi(YX, P)} / ${YX.a.length} adım yapıldı</small>${YOL.cubuk(YX, P)}${kal ? '<button class="ydv" data-again><b>Yeniden dene</b></button>' : yolDevam(yr)}<div class="yik"${kal ? ' style="grid-template-columns:1fr"' : ''}>${kal ? '' : '<button data-again>Yeniden</button>'}<a href="${YOLA}">Ders yolu</a></div></div></div>` : `<div class="brow alt son">${TKR ? bt('pri', 'data-yeni', 'Yeni tur') + bt('', 'data-home', 'Ana sayfa')
+    ${YOLDA && A.name !== 'karma' && A.name !== 'zor' ? `<div class="alt yalti"><small>${YOL.sayi(YX, P)} / ${YX.a.length} adım yapıldı</small>${YOL.cubuk(YX, P)}${kal ? '<button class="ydv" data-again><b>Yeniden dene</b></button>' : yolDevam(yr)}<div class="yik"${kal ? ' style="grid-template-columns:1fr"' : ''}>${kal ? '' : '<button data-again>Yeniden</button>'}<a href="${YOLA}">Yolculuğum</a></div></div></div>` : `<div class="brow alt son">${TKR ? bt('pri', 'data-yeni', 'Yeni tur') + bt('', 'data-home', 'Ana sayfa')
       : A.name === 'karma' ? bt('pri', 'data-again', '10 soru daha') + bt('', 'data-home', 'Bitir')
       : kal ? bt('pri', 'data-again', 'Yeniden dene') + bt('', 'data-home', 'Bitir')
       : (s ? bt('pri', `data-go="${s}"`, 'Sıradaki: ' + esc(ETK[s].t)) : '') + bt(s ? '' : 'pri', 'data-again', 'Yeniden') + bt('', 'data-home', 'Bitir')}</div>`}`, false);
@@ -569,7 +569,7 @@ Object.keys(PKN).forEach(n => { HOWTO[n] = PKN[n].n; });
 /* videonun altında etkinliği */
 const konuEtk = () => $$('.vsat').forEach((b, i) => { const k = 'pk-' + DR.vid[i].id; if (!PKN[k]) return; const y = P.sur[k], s = P.best[k];
   b.insertAdjacentHTML('afterend', `<button class="str vetk" data-go="${k}"><span class="cmb ${s ? 'tam' : ''}" style="--p:${s ? 100 : y && y.s ? Math.round(y.s[0] / y.s[1] * 100) : 0}"></span><span class="or"><b>Etkinlik</b><small>${y && y.s && y.s[0] ? `${y.s[0]} / ${y.s[1]} yapıldı` : s ? 'En iyi sonucun: ' + s.replace('/', ' / ') : ETK[k].d}</small></span></button>`); });
-function konu(id) { const [y, a] = YOLDA ? [YOLA, 'Ders yolu'] : nereden('dilbilgisi'); bas(y, a, 'Konu', V.ar); $('#ana').innerHTML = YOLDA && id ? '<div id="yvd"></div>' : ''; }
+function konu(id) { const [y, a] = YOLDA ? [YOLA, 'Yolculuğum'] : nereden('dilbilgisi'); bas(y, a, 'Konu', V.ar); $('#ana').innerHTML = YOLDA && id ? '<div id="yvd"></div>' : ''; }
 
 /* ---------- başlatıcılar ve yönlendirme */
 /* önce daha az bilinen kelimeler sorulur */

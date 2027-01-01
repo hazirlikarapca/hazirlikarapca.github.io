@@ -21,7 +21,7 @@
     $('ana').innerHTML = `<div class="ybt"><i class="ynk tam"></i><h1>${x.d}. ders bitti</h1><p>${x.b}. kitap: ${E(x.t)}</p>${YOL.cubuk(x, P)}
       <div class="yoz"><span><b>${P.n || 0}</b>kelime çalıştın</span>${v ? `<span><b>${v}</b>konu izledin</span>` : ''}${P.best.test ? `<span><b>${P.best.test.replace('/', ' / ')}</b>ders testi</span>` : ''}</div>
       ${dus ? `<a class="ynt" href="${E(YOL.url(x, dus[0]))}">“${YOL.adi(dus[1])}” ${P.best[dus[0]].replace('/', ' / ')} oldu. İstersen bir kez daha yap.</a>` : ''}</div>
-      <div class="yalti">${s ? YOL.dugme(s.url, `${s.x.b !== x.b ? s.x.b + '. kitap ' : ''}${s.x.d}. derse geç`, s.x.t) + `<div class="ysm">${YOL.sure(s.x, s.x.d + '. ders')}</div>` : '<p class="ysy">Şimdilik son ders buydu. Yeni dersler eklenince buradan devam edeceksin.</p>'}<div class="yik"><a href="#${x.b}-${x.d}">Ders yolu</a><a href="../">Ana sayfa</a></div></div>`;
+      <div class="yalti">${s ? YOL.dugme(s.url, `${s.x.b !== x.b ? s.x.b + '. kitap ' : ''}${s.x.d}. derse geç`, s.x.t) + `<div class="ysm">${YOL.sure(s.x, s.x.d + '. ders')}</div>` : '<p class="ysy">Şimdilik son ders buydu. Yeni dersler eklenince buradan devam edeceksin.</p>'}<div class="yik"><a href="#${x.b}-${x.d}">Yolculuğum</a><a href="../">Ana sayfa</a></div></div>`;
   }
   function ciz() {
     const m = /^#(bitti-)?(\d)-(\d+)$/.exec(location.hash), s = YOL.sira(), x = m && YOL.bul(m[2], m[3]) || (s ? s.x : YOLD[YOLD.length - 1]);

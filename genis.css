@@ -18,7 +18,7 @@ body.mn:not(.soru):not(.etkn){padding:0 0 32px var(--mg)}
 /* ana sayfa: solda sıradaki dersin adımları, sağda kitaplar */
 .g-ana .ybas h1.ely{font-size:0}.g-ana .ybas h1.ely::before{content:"Ana sayfa";font:800 34px/1.15 Nunito,sans-serif}.g-ana .ybas h1.ely::after{transform:none}   /* site adı menüde yazar */
 .g-ana main.yw{display:grid;grid-template-columns:clamp(300px,28vw,390px) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 var(--ic);align-items:start}
-.g-ana #son{grid-column:1;grid-row:1/3}.g-ana h2.ara{grid-column:2;margin:0 0 10px}.g-ana .kpk{grid-column:2;gap:16px 18px}.g-ana .kpk span{gap:0 6px;flex-wrap:wrap}
+.g-ana #son{grid-column:1;grid-row:2}.g-ana h2.ara{grid-column:2;grid-row:1;margin:0 0 10px}.g-ana h2.yolc{grid-column:1}.g-ana .kpk{grid-column:2;grid-row:2;gap:16px 18px}.g-ana .kpk span{gap:0 6px;flex-wrap:wrap}
 .g-ana .ykr{padding:16px 16px 10px}.g-ana .ykr .ytm:not(:last-child){display:none}
 .asl{display:block;margin:12px -6px 0;padding-top:8px;border-top:1px solid var(--soft)}
 .asl a{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:11px;align-items:center;min-height:36px;padding:3px 8px;border-radius:9px;font-size:15px;font-weight:700;line-height:1.25}.asl a:hover,.asl .su{background:var(--krbg)}

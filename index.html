@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f1f4f8">
 <link rel="manifest" href="uygulama.webmanifest">
 <link rel="icon" href="simge/192.png">
@@ -48,15 +49,16 @@
 <script src="ayar.js?v=c234c5ee"></script>
 <script src="uye.js?v=0bcbfabd"></script>
 <link rel="stylesheet" href="ortak.css?v=ca7a064c">
-<link rel="stylesheet" href="yeni.css?v=fab03736">
+<link rel="stylesheet" href="yeni.css?v=ca95699e">
 <link rel="stylesheet" href="menu.css?v=2448111e">
 <link rel="stylesheet" href="mobil.css?v=a88d95ec">
-<link rel="stylesheet" href="genis.css?v=07b3818b">
+<link rel="stylesheet" href="genis.css?v=871fa88e">
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body class="mn g-ana">
 <header class="yw"><div class="ybas"><div class="bs1"><h1 class="ely">Hazırlık Arapça</h1><p class="ar">مُرَاجَعَةُ الدُّرُوسِ</p></div></div></header>
 <main class="yw">
+<h2 class="ara yolc">Yolculuğum <span class="ar" lang="ar">رِحْلَتِي</span></h2>
 <div id="son"></div>
 <script src="ilerleme.js?v=0c27b74e"></script>
 <script src="yol-veri.js?v=fa22e450"></script>
@@ -65,7 +67,7 @@
 (() => {
 /* ders yolu kartı (Ö, 2026-12-31): 'Kaldığın yer' satırının yerinde, sıradaki adım */
 const ciz = () => { const s = YOL.sira(), k = document.getElementById('son'); YOL.yer();
-if (!s) k.innerHTML = `<div class="ykr"><b>Şimdilik son derstesin.</b><p class="ysy">Yeni dersler eklenince buradan devam edeceksin.</p><a class="ytm" href="yol/">Ders yolu</a></div>`;
+if (!s) k.innerHTML = `<div class="ykr"><b>Şimdilik son derstesin.</b><p class="ysy">Yeni dersler eklenince buradan devam edeceksin.</p><a class="ytm" href="yol/">Yolculuğum</a></div>`;
 else { const n = YOL.sayi(s.x, s.P), bas = s.i === 0 && !n && s.x === YOLD[0]; k.innerHTML = `<div class="ykr" data-kitap="${s.x.b}"><span class="yus"><span>${s.x.b}. kitap, ${s.x.d}. ders</span><span>${n} / ${s.x.a.length} adım</span></span><b>${YOL.esc(s.x.t)}</b>${YOL.sure(s.x)}${YOL.cubuk(s.x, s.P)}${YOL.dugme(s.url, bas ? 'Başla' : 'Devam et', s.ad)}<a class="ytm" href="yol/">Dersin bütün adımları</a>
   <div class="asl">${s.x.a.map(([a, ad, sag]) => { const y = YOL.yapildi(s.x, a, s.P); return `<a${a === s.k ? ' class="su" aria-current="step"' : ''} href="${YOL.esc(YOL.url(s.x, a))}"><i class="${y ? 'tam' : ''}" role="img" aria-label="${y ? 'Yapıldı' : 'Yapılmadı'}"></i><span>${YOL.adi(ad)}</span><small>${YOL.esc(sag)}</small></a>`; }).join('')}</div></div>`; }   /* .asl: yalnız bilgisayarda görünür (genis.css) */
 };
