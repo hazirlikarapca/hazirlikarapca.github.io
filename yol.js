@@ -5,19 +5,28 @@
    Kayıt kt-<kitap>-<ders> içinde: bak = kelime listesine bakıldığı an; yl = {adım: sırası geçtiği an}; yb = dersin yolda bittiği an.
    "Yapıldı" (✓) işin kendisidir, "geçti" yoldaki sıradır: sırası gelmeden yapılmış adım ✓ görünür, sıra ona gelince atla / tekrar et diye sorulur. */
 window.YOL = (() => {
+  /* dersin metinleri (Ö, 2027-01-02, KURAL §5.8): x.mt = metin sayısı. ADIM DEĞİLDİR: x.a içinde yoktur, sayıya, yüzdeye, sıraya ve öğrencinin kaydına girmez.
+     Yalnız ders başlarken "Devam et" bir kez önce metinlere götürür; öğrenci dinler, yarıda bırakır ya da atlar. Dersin herhangi bir adımı yoldan açılınca metin geçilmiş sayılır.
+     ha-metin = {no: cihazdaki öğrenci, g: {ders: 1 geçildi}, y: {ders: [metin, cümle] kaldığı yer}} yalnız bu cihazda durur, hesaba gitmez; silinirse metin yalnız bir kez daha önerilir. */
+  const MA = UYE.ogretmen ? 'og-ha-metin' : 'ha-metin', MAD = 'Dersin metinleri (isteğe bağlı)', nes = o => o && typeof o === 'object' && !Array.isArray(o) ? o : {}, dn = x => `${x.b}-${x.d}`;
+  const mal = () => { const v = nes(HA.al(MA)), no = HA.al('ha-sahip'); return v.no === no ? {no, g: nes(v.g), y: nes(v.y)} : {no, g: {}, y: {}}; };
+  const metin = {gecildi: x => !x.mt || !!mal().g[dn(x)], gec: x => { if (metin.gecildi(x)) return; const v = mal(); v.g[dn(x)] = 1; HA.koy(MA, v); },
+    yer: x => { const y = mal().y[dn(x)]; return Array.isArray(y) ? y : [0, -1]; }, sakla: (x, y) => { const v = mal(); v.y[dn(x)] = y; HA.koy(MA, v); }};
   const an = x => `kt-${x.b}-${x.d}`, bul = (b, d) => YOLD.find(x => x.b === +b && x.d === +d), kayit = x => HA.ders(an(x));
   const IZL = 90, vid = k => k.startsWith('konu-') ? HA.al('kv-' + k.slice(5)) || {} : null;
   let BAKAN = false; const hepsi = () => UYE.hepsi && !BAKAN;   /* öğretmen hesabı: her şey bitmiş. Takip sayfası öğrencinin kaydına bakarken kendi kaydını saymaz */
   const yapildi = (x, k, P = kayit(x)) => hepsi() ? true : k === 'kelimeler' ? !!P.bak : vid(k) ? vid(k).y >= IZL : HA.gecti(P, k);
   const bitti = (x, P = kayit(x)) => hepsi() || !!P.yb || x.a.every(a => (P.yl || {})[a[0]]);
   const url = (x, k) => `${UYE.KOK}kelime/kitap${x.b}/ders${String(x.d).padStart(2, '0')}/?yol#${k}`;
+  /* adımın açılacağı yer (url) ve düğmede yazacak ad (gad). Dersin ilk adımıysa ve metinler geçilmediyse kapı metinlerdir; sıra (k, ad) değişmez */
+  const kapi = (s, once = s.i === 0 && !metin.gecildi(s.x)) => ({...s, m: once, url: url(s.x, once ? 'metin' : s.k), gad: once ? MAD : s.ad});
   /* sıradaki adım: bitmemiş ilk dersin sırası geçmemiş ilk adımı; yol bittiyse null */
   function sira() {
-    for (const x of YOLD) { const P = kayit(x); if (bitti(x, P)) continue; const i = x.a.findIndex(a => !(P.yl || {})[a[0]]); return {x, i, k: x.a[i][0], ad: x.a[i][1], P, url: url(x, x.a[i][0])}; }
+    for (const x of YOLD) { const P = kayit(x); if (bitti(x, P)) continue; const i = x.a.findIndex(a => !(P.yl || {})[a[0]]); return kapi({x, i, k: x.a[i][0], ad: x.a[i][1], P}); }
     return null;
   }
   /* öğretmen her şey bitmişken sırayla gezsin: bu adımdan sonraki */
-  const sonraki = (x, k) => { const i = x.a.findIndex(a => a[0] === k) + 1, y = i < x.a.length ? x : YOLD[YOLD.indexOf(x) + 1], j = i < x.a.length ? i : 0; return y ? {x: y, i: j, k: y.a[j][0], ad: y.a[j][1], P: kayit(y), url: url(y, y.a[j][0])} : null; };
+  const sonraki = (x, k) => { const i = x.a.findIndex(a => a[0] === k) + 1, y = i < x.a.length ? x : YOLD[YOLD.indexOf(x) + 1], j = i < x.a.length ? i : 0; return y ? kapi({x: y, i: j, k: y.a[j][0], ad: y.a[j][1], P: kayit(y)}, j === 0 && y !== x && !!y.mt) : null; };
   const sayi = (x, P = kayit(x)) => x.a.filter(a => yapildi(x, a[0], P)).length;
   /* bd: biten ders, be: biten etkinlik, bk: izlenen konu */
   function ozet() { let bd = 0, be = 0, bk = 0; YOLD.forEach(x => { const P = kayit(x); if (tamam(x, P)) bd++; isler(x).forEach(k => { if (yapildi(x, k, P)) vid(k) ? bk++ : be++; }); }); return {bd, be, bk}; }
@@ -48,5 +57,5 @@ window.YOL = (() => {
   const dk = x => [x.m >= 60 && `${Math.floor(x.m / 60)} saat`, x.m % 60 && `${x.m % 60} dakika`].filter(Boolean).join(' ');
   const sure = (x, ad = 'Bu ders') => !x.m ? '' : `<span class="ysu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg><span>${ad} ortalama <b>${dk(x)}</b> sürer.</span></span>`;
   const dugme = (u, ust, alt) => `<a class="ydv" href="${esc(u)}"><b>${adi(ust)}</b>${alt ? `<small>${adi(alt)}</small>` : ''}</a>`;
-  return {ozet, sonraki, pay, bak: I => { BAKAN = !!I; HA.kaynak(I); }, bul, kayit, yapildi, bitti, url, sira, sayi, yer, gec, isler, konumu, tamam, oran, kitap, cubuk, dk, sure, dugme, esc, adi, vid};
+  return {metin, MAD, ozet, sonraki, pay, bak: I => { BAKAN = !!I; HA.kaynak(I); }, bul, kayit, yapildi, bitti, url, sira, sayi, yer, gec, isler, konumu, tamam, oran, kitap, cubuk, dk, sure, dugme, esc, adi, vid};
 })();

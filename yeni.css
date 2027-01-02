@@ -143,6 +143,10 @@ p.yr{margin:-6px 0 10px;font-size:14px;color:var(--mute)}section>.dg{margin-top:
 [data-yazi=buyuk] .dft .sr .ar{font-size:29px}[data-yazi=buyuk] .dft.ders .sr .ar{font-size:23px}[data-yazi=buyuk] .str .ar{font-size:24px}
 [data-yazi=buyuk] .kd .ar{font-size:28px!important}[data-yazi=buyuk] .word{font-size:clamp(48px,12vw,76px)}[data-yazi=buyuk] .snt{font-size:clamp(29px,6vw,42px)}
 [data-yazi=buyuk] .opt .ar{font-size:28px}[data-yazi=buyuk] .opts.long .opt .ar{font-size:24px}[data-yazi=buyuk] .mi .ar{font-size:24px}[data-yazi=buyuk] .fc .w{font-size:clamp(50px,13vw,68px)}[data-yazi=buyuk] .fc .arka .ar{font-size:27px}[data-yazi=buyuk] .kur.sirala .ar{font-size:31px}
+/* derste üç kapı: Metin, Kelime, Konu */
+@media(min-width:640px) and (max-width:1199px){.kpl.uc .kp:first-child{grid-column:1/-1}}@media(min-width:1200px){.kpl.uc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* yolda dersin metinleri: adım değildir, çemberi ve ✓ işareti yoktur */
+.ymk{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--paper);color:var(--kr)}.mtr:hover .ymk{background:none}.ymk svg,.asl .mtr svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.asl .mtr svg{width:18px;height:18px;color:var(--kr)}
 /* karanlık görünüm */
 :root{--dcz:#cfdcec}
 :root[data-tema=koyu]{color-scheme:dark;color-scheme:only dark;--ink:#e8edf6;--mute:#a3b0c6;--paper:#151d2b;--paper0:#151d2b00;--grid:#1b2536;--margin:#8a4a50;--soft:#34435c;--ok:#51cf66;--okbg:#183b2a;--kr:#dfe6f2;--krbg:#243148;

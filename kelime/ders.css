@@ -125,6 +125,8 @@ p.ac{margin:0 0 14px;color:var(--mute)}
 .fc .arka{display:grid;gap:6px;justify-items:center;border-top:2px dashed var(--soft);padding-top:8px;width:100%}
 .fc .arka .tr{font:800 24px/1.25 Nunito,sans-serif;color:var(--kt)}
 .fc .arka .ar{font-size:21px;line-height:1.8}
+/* kelimenin kitaptaki hâli: kitabın renginde çok açık zemin (Ö, 2027-01-02) */
+.fc .ktb{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 8px;max-width:100%;padding:1px 14px;border-radius:12px;background:var(--krbg);font-size:16px}.fc .ktb small{font-size:14px;font-weight:800;color:var(--kr)}
 .fc .ipucu{font-size:14px;color:var(--mute)}
 /* eşleştirme */
 .match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 16px;width:min(620px,100%)}

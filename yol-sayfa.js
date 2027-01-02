@@ -13,7 +13,7 @@
       return `${h}<a class="yad${su ? ' su' : ''}" href="${E(YOL.url(x, k))}"${su ? ' aria-current="step"' : ''}><i class="ynk${y ? ' tam' : ''}" role="img" aria-label="${y ? 'Yapıldı' : su ? 'Sıradaki adım' : 'Yapılmadı'}"></i><span>${YOL.adi(ad)}</span><small>${E(sag)}</small></a>`;
     }).join('');
     const yan = (y, c, a) => y ? `<a class="${c}" data-kitap="${y.b}" href="#${y.b}-${y.d}"><small>${a}</small>${y.b !== x.b ? y.b + '. kitap, ' : ''}${y.d}. ders: ${E(y.t)}</a>` : '';
-    $('ana').innerHTML = `<div class="yls">${sat}</div>${s && s.x !== x ? `<p class="ysr"><a href="${E(s.url)}">Sıradaki adımın: ${s.x.b}. kitap ${s.x.d}. ders, ${YOL.adi(s.ad)}</a></p>` : ''}<nav class="yan" aria-label="Öbür dersler">${yan(o, '', 'Önceki ders')}${yan(n, 'sg', 'Sonraki ders')}</nav>`;
+    $('ana').innerHTML = `<div class="yls">${x.mt ? `<h2>Metin</h2><a class="yad mtr" href="${E(YOL.url(x, 'metin'))}"><i class="ymk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 15v-2a8 8 0 0116 0v2M4 15h3v5H5.5A1.5 1.5 0 014 18.5zM20 15h-3v5h1.5a1.5 1.5 0 001.5-1.5z"/></svg></i><span>Dersin metinleri</span><small>${x.mt} metin · isteğe bağlı</small></a>` : ''}${sat}</div>${s && s.x !== x ? `<p class="ysr"><a href="${E(s.url)}">Sıradaki adımın: ${s.x.b}. kitap ${s.x.d}. ders, ${YOL.adi(s.gad)}</a></p>` : ''}<nav class="yan" aria-label="Öbür dersler">${yan(o, '', 'Önceki ders')}${yan(n, 'sg', 'Sonraki ders')}</nav>`;
   }
   function bitis(x) {
     const P = YOL.kayit(x), s = YOL.sira(), v = x.a.filter(a => YOL.vid(a[0])).length, dus = x.a.filter(([k]) => P.best[k] && yuz(P.best[k]) < .7).sort((a, b) => yuz(P.best[a[0]]) - yuz(P.best[b[0]]))[0];

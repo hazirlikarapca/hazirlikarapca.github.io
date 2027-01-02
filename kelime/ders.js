@@ -112,7 +112,7 @@ const yolGec = k => YX ? YOL.gec(YX, k, P) : '';
 /* adım bitince: r = yolGec sonucu */
 function yolDevam(r) {
   if (r === 'ders') return YOL.dugme(`../../../yol/#bitti-${V.kitap}-${V.ders}`, 'Dersi bitir', '');
-  const s = yolSira(); return s ? YOL.dugme(s.url, 'Devam et', (s.x === YX ? 'Sıradaki: ' : `${s.x.b}. kitap ${s.x.d}. ders: `) + s.ad) : '';
+  const s = yolSira(); return s ? YOL.dugme(s.url, 'Devam et', (s.x === YX ? 'Sıradaki: ' : `${s.x.b}. kitap ${s.x.d}. ders: `) + s.gad) : '';
 }
 /* sıradaki adımdan başlayarak art arda kaç adım zaten yapılmış (yarıda bırakılan tekrar sayılmaz) */
 const yolHazir = s => { let i = s.i; while (i < YX.a.length && YOL.yapildi(YX, YX.a[i][0], P) && !P.sur[YX.a[i][0]]) i++; return i - s.i; };
@@ -141,13 +141,16 @@ const vidSon = id => { const y = $('#yvd'); return YOLDA && y ? yolDevam(y.datas
 /* ========== 0. DERSİN GİRİŞİ: Kelime ve Konu */
 const IKON = {
   kelime: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="12" width="20" height="26" rx="4" fill="var(--ybg,#fff3b0)" stroke="var(--ink)" stroke-width="2.2" transform="rotate(-16 17 25)"/><g transform="rotate(6 28 24)"><rect x="16" y="9" width="24" height="30" rx="4.5" fill="var(--kr)" stroke="var(--ink)" stroke-width="2.2"/><text x="28" y="29" text-anchor="middle" font-family="Noto Naskh Arabic,serif" font-weight="700" font-size="22" fill="var(--krust)">ض</text></g></svg>',
+  metin: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4" fill="var(--kagit)" stroke="var(--ink)" stroke-width="2.4"/><path d="M16 13h16M21 20h11" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><path d="M15 27.5v6h4.5l6 4.5V23l-6 4.5z" fill="var(--kr)" stroke="var(--kr)" stroke-width="1.6" stroke-linejoin="round"/><path d="M29.5 26.5a5.5 5.5 0 010 8" fill="none" stroke="var(--kr)" stroke-width="2.6" stroke-linecap="round"/></svg>',
   konu: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="26" rx="4" fill="var(--kagit)" stroke="var(--ink)" stroke-width="2.4"/><path d="M14 17h20M14 24h12" stroke="var(--kr)" stroke-width="3.4" stroke-linecap="round"/><path d="M24 34v5M15 42l9-4 9 4" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/></svg>'
 };
 function giris() {
   bas(...nereden('ders').slice(0, 2), V.baslik, V.ar);
   const og = ogrenilen(), n = K.length;
   $('#ana').innerHTML = `<p class="nrd"><b>${DNO}</b> <span class="kit k${V.kitap}">${KT}${esc(V.sayfa)}</span></p>
-    <div class="kpl">
+    <div class="kpl${DR.met ? ' uc' : ''}">
+      ${DR.met ? `<a class="kp" href="#metin">${IKON.metin}<b>Metin</b><span class="ar">النُّصُوصُ</span>
+        <span class="ic"><span>${esc(DR.met.a)}.</span><span>Dinle, oku, Türkçesine bak.</span></span></a>` : ''}
       <a class="kp" href="#kelimeler">${IKON.kelime}<b>Kelime</b><span class="ar">الْمُفْرَدَاتُ</span>
         <span class="ic"><span>${n} yeni kelime ve alıştırmalar.</span><span>${og ? `${og} kelimeyi öğrendin.` : ''}</span><span class="cbk"><i style="width:${og / n * 100}%"></i></span></span></a>
       ${DR.vid ? `<a class="kp" href="#dilbilgisi">${IKON.konu}<b>Konu</b><span class="ar">الْقَوَاعِدُ</span>
@@ -162,8 +165,8 @@ let GIZLI = '';
    k: Konu, m: Kelimeler, d: dersin girişi. Değer: ders (dersin girişinden), konular, kelime (o bölümün listesinden), ilerlemem, zorlandigim. */
 const GELAD = 'gel:' + location.pathname, GEL = YER.al(GELAD) || {}; let ONCE = null;
 const YERI = {ders: ['#ders', DNO, 0], konular: ['../../../konular/', 'Konular', 2], kelime: ['../../', 'Kelimeler', 1], ilerlemem: ['../../../ilerlemem/', 'İlerlemem', 3], zorlandigim: ['../../../zorlandigim/', 'Zorlandığım kelimeler', 3], kitap: ['../', V.kitap + '. kitap', 0]};
-const bolumu = h => h === 'ders' ? 'd' : h === 'dilbilgisi' || PKN[h] || /^konu-/.test(h) ? 'k' : 'm', liste = {k: 'konular', m: 'kelime', d: 'kitap'};
-const nereden = h => YERI[GEL[bolumu(h)]] || YERI[liste[bolumu(h)]];
+const bolumu = h => h === 'ders' || h === 'metin' ? 'd' : h === 'dilbilgisi' || PKN[h] || /^konu-/.test(h) ? 'k' : 'm', liste = {k: 'konular', m: 'kelime', d: 'kitap'};
+const nereden = h => h === 'metin' ? YERI.ders : YERI[GEL[bolumu(h)]] || YERI[liste[bolumu(h)]];
 function gelis(h) {
   const b = bolumu(h), menu = YER.al('menu'); YER.koy('menu', 0);
   if (menu === 2) { GEL.d = 'kitap'; if (b !== 'd') GEL[b] = 'ders'; }
@@ -245,10 +248,10 @@ function alistirma() {
 
 /* ---------- etkinlik çatısı */
 const HOWTO = {
-  kart: [`Kartta Arapça kelime var. Önce anlamını kendin hatırlamaya çalış.`, `Karta dokun: anlamı ve kitaptaki cümlesi görünür.`, `${B('Biliyorum')} ya da ${B('Tekrar et')} de.`, `Önce bütün kelimeler bir kez gelir. Bilemediklerin sayaçta ${B('+')} olarak görünür.`, `Kelimeler bitince bilemediklerin ayrı bir turda tekrar edilir.`, `10 kelimede bir ara verilir. Çıkarsan kaldığın yerden sürer.`],
+  kart: [`Kartta Arapça kelime var. Önce anlamını kendin hatırlamaya çalış.`, `Karta dokun: anlamı ve kitaptaki cümlesi görünür.`, `${B('Biliyorum')} ya da ${B('Tekrar et')} de.`, `Önce bütün kelimeler bir kez gelir. Bilemediklerin sayaçta ${B('+')} olarak görünür.`, `Kelimeler bitince bilemediklerin ayrı bir turda tekrar edilir.`, `Kelimelerin yarısında bir ara verilir. Çıkarsan kaldığın yerden sürer.`],
   harf: [`Türkçe anlamı verilen kelimeyi harflerinden kur.`, `Harflere baştan sona, sırayla dokun. Kelime sağdan sola yazılır.`, V.kitap && V.kitap < 3 ? `Fiilin listede ilk yazılan hâli kurulur.` : `Fiilin mâzi hâli kurulur.`, `Bazı harfler fazladır, onlar kullanılmaz.`],
   sirala: [`Cümle kitaptan alındı, kelimeleri karışık.`, `Türkçesine bakarak kelimelere sırayla dokun. Cümle sağdan sola kurulur.`, `Kitaptaki sıra istenir. Arapçada başka bir sıra da doğru olabilir.`],
-  anlam: [`Arapça kelime gelirse anlamını, Türkçe anlam gelirse kelimeyi seç.`, `Her kelime bir kez sorulur. Şıklarda önceki derslerin kelimeleri de olabilir.`, `10 kelimede bir ara verilir. Çıkarsan kaldığın yerden sürer.`, `Arapça şıkka dokununca kelime okunur.`],
+  anlam: [`Arapça kelime gelirse anlamını, Türkçe anlam gelirse kelimeyi seç.`, `Her kelime bir kez sorulur. Şıklarda önceki derslerin kelimeleri de olabilir.`, `Kelimelerin yarısında bir ara verilir. Çıkarsan kaldığın yerden sürer.`, `Arapça şıkka dokununca kelime okunur.`],
   esles: [`Dersteki ifade ve edatlar.`, `Bir sütundan bir kutuya, sonra öbür sütundan ona uyan kutuya dokun.`, `Arapça kutuya dokununca okunur.`],
   bosluk: [`Cümle kitaptan alındı, bir kelimesi eksik.`, `Boşluğa uyan kelimeyi seç. Her soruda 5 şık var.`, `Yanlış seçersen boşluğa ne tür bir kelime geldiğini söyleyen bir ipucu çıkar.`],
   ...Object.fromEntries(ESL.map((z, i) => [ESN[i], [`Kitaptaki etkinlik (${ESS(z)}).`, `${z.ha} sütunundan bir kelimeye, sonra ${z.hb} sütunundan ona uyana dokun.`]])),
@@ -308,7 +311,7 @@ function basla(name, yeni, ek = {}) {
   if (A.i >= A.list.length) { endScreen(); return; }
   render(); if (s && s.yn) A.first = false;
 }
-/* 10 kelimede bir ara */
+/* kelimelerin tam yarısında, turda yalnız bir kez ara (Ö, 2027-01-02): 34 kelimede 17, 25 kelimede 13. Yarısı 4 kelimeden azsa ara yok */
 function ara() {
   A.done = true;
   shell(`<div class="gecis"><span class="bitti">${A.i} kelime bitti!</span><p class="ins">Kalan kelime: ${A.list.length - A.i}</p>
@@ -316,7 +319,7 @@ function ara() {
     <div class="brow"><button class="btn pri" id="dvm">Devam et</button><button class="btn" data-home>Ara ver</button></div>
     <p class="kck">Ara verirsen kaldığın yerden sürer.</p></div>`, false);
 }
-const araVakti = () => !TKR && !A.tur && (A.name === 'kart' || A.name === 'anlam') && A.i % TUR_BOY === 0 && A.list.length - A.i >= 4;
+const araVakti = () => !TKR && !A.tur && (A.name === 'kart' || A.name === 'anlam') && A.i === Math.ceil(A.list.length / 2) && A.list.length - A.i >= 4;
 function endScreen() {
   A.done = true;
   surSil(A.name);
@@ -382,7 +385,7 @@ const R = {};
 R.kart = q => {
   shell(`<p class="ins">Anlamını hatırla, sonra karta dokun.</p>
     <div class="fc" id="fc" role="button" tabindex="0"><div class="w">${KW(q.k)}</div>${spk(q.au)}
-      <div class="arka" hidden><span class="tr">${esc(q.a)}</span>${DIGER(q)}${q.ka ? `<span class="dg">Kitapta: ${AR(esc(q.h))} "${esc(q.ka)}"</span>` : ''}${q.c ? `<span class="ar">${cumleHl(q)}</span>${ceviri(q)}` : ''}</div>
+      <div class="arka" hidden><span class="tr">${esc(q.a)}</span>${DIGER(q)}${q.ka ? `<span class="ktb"><small>Kitapta:</small>${AR(esc(q.h))}<span>"${esc(q.ka)}"</span></span>` : ''}${q.c ? `<span class="ar">${cumleHl(q)}</span>${ceviri(q)}` : ''}</div>
       <span class="ipucu">çevirmek için dokun</span></div>
     <div class="brow alt" id="kb"><button class="btn rep" data-kart="0" disabled>Tekrar et</button><button class="btn yes" data-kart="1" disabled>Biliyorum</button></div>`);
   setTimeout(() => oto(q.au), 300);
@@ -577,6 +580,14 @@ const konuEtk = () => $$('.vsat').forEach((b, i) => { const k = 'pk-' + DR.vid[i
   b.insertAdjacentHTML('afterend', `<button class="str vetk" data-go="${k}"><span class="cmb ${s ? 'tam' : ''}" style="--p:${s ? 100 : y && y.s ? Math.round(y.s[0] / y.s[1] * 100) : 0}"></span><span class="or"><b>Etkinlik</b><small>${y && y.s && y.s[0] ? `${y.s[0]} / ${y.s[1]} yapıldı` : s ? 'En iyi sonucun: ' + s.replace('/', ' / ') : ETK[k].d}</small></span></button>`); });
 function konu(id) { const [y, a] = YOLDA ? [YOLA, 'Yolculuğum'] : nereden('dilbilgisi'); bas(y, a, 'Konu', V.ar); $('#ana').innerHTML = YOLDA && id ? '<div id="yvd"></div>' : ''; }
 
+/* kitaptaki metinler (metin/metin.js, KURAL §5.8). Yoldan gelindiyse altında her an basılabilen geçiş düğmesi durur; hiçbir ilerleme yazılmaz */
+function metin() {
+  $('#bas').innerHTML = `<div class="lbas"><a class="geri" href="${YOLDA ? YOLA : '#ders'}">${YOLDA ? 'Yolculuğum' : esc(V.baslik)}</a><h1 class="mtbas">Metin</h1></div>`;
+  const s = YOLDA && (UYE.hepsi ? {x: YX, k: YX.a[0][0], ad: YX.a[0][1]} : YOL.sira()), b = s && s.x === YX;
+  METIN.kur($('#ana'), {yol: DR.met.yol, v: DR.met.v, yer: YX && YOL.metin.yer(YX), sakla: YX && (y => YOL.metin.sakla(YX, y)),
+    alt: !YOLDA ? '' : `<a class="mt-gec" href="${esc(b ? YOL.url(YX, s.k) : YOLA)}"><b>${!b ? 'Yolculuğuma dön' : s.k === 'kelimeler' ? 'Kelimelere geç' : 'Devam et'}</b>${b ? `<small>${s.k !== 'kelimeler' ? 'Sıradaki: ' + YOL.adi(s.ad) : 'Metinleri istersen atlayabilirsin'}</small>` : ''}</a>`});
+}
+
 /* ---------- başlatıcılar ve yönlendirme */
 /* önce daha az bilinen kelimeler sorulur */
 const azBilinen = (L, n) => shuffle(L).sort((a, b) => ((P.w[a.k] || {}).d || 0) - ((P.w[b.k] || {}).d || 0)).slice(0, n);
@@ -603,26 +614,26 @@ const START = {
   ...Object.fromEntries(Object.keys(PKN).map(n => [n, () => basla(n, () => pkList(n))])),
   tekrar: () => { A = {name: 'tekrar', list: K.map(e => e.b >= 2 && KHARF.includes(e) ? harfQ(e) : anlamQ(e)), i: 0, ok: 0}; render(); }
 };
-const STEP = {ders: giris, kelimeler, alistirma, ...(DR.vid ? {dilbilgisi: konu} : {})};
+const STEP = {ders: giris, kelimeler, alistirma, ...(DR.met && window.METIN ? {metin} : {}), ...(DR.vid ? {dilbilgisi: konu} : {})};
 /* alt menüde açık olan bölüm; menü bu dosyadan sonra geldiği için sayfa yüklenince bir kez daha */
 const menuIsaret = h => $$('.altm a').forEach((a, i, L) => { (i === L.length - 1 ? 3 : i === 3 ? -1 : i) === (YOLDA || TKR ? 0 : (nereden(h) === YERI.ders ? nereden('ders') : nereden(h))[2]) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }) || YER.sekme();
 /* bilgisayarda soldaki ders listesi (genis.css) bulunulan bölümü açar: kelimeden kelimeye, konudan konuya */
-const drsYol = h => { const b = bolumu(h), kok = h === 'ders' ? '' : b === 'k' ? 'dilbilgisi' : 'kelimeler'; $$('.drs a').forEach(a => { a.hash = kok === 'dilbilgisi' && a.dataset.v === undefined ? '' : kok; });
+const drsYol = h => { const b = bolumu(h), kok = h === 'ders' ? '' : h === 'metin' ? 'metin' : b === 'k' ? 'dilbilgisi' : 'kelimeler'; $$('.drs a').forEach(a => { a.hash = kok === 'dilbilgisi' && a.dataset.v === undefined || kok === 'metin' && a.dataset.m === undefined ? '' : kok; });
   const n = $('.drs'), a = $('.drs [aria-current]'); if (n && a && n.scrollHeight > n.clientHeight) n.scrollTop = a.offsetTop - n.clientHeight / 2; };
 document.addEventListener('DOMContentLoaded', () => { const h = location.hash.slice(1) || 'ders'; menuIsaret(/^konu-/.test(h) ? 'dilbilgisi' : h); });
 function route() {
   if (TKR) { document.body.classList.add('soru'); START.tekrar(); return; }
   let h = location.hash.slice(1) || 'ders'; const vs = DR.vid && /^konu-/.test(h) ? h.slice(5) : ''; if (vs) h = 'dilbilgisi';   /* #konu-<id>: konu anlatımı açık gelir */
-  if (window.KonuVideo) KonuVideo.kapat();
+  if (window.KonuVideo) KonuVideo.kapat(); if (window.METIN) METIN.kapat();
   if (h === 'cemi' || h === 'muennes') { location.replace('#alistirma'); return; }   /* kaldırılan etkinliklerin eski adresi */
-  const ya = ADM = vs ? 'konu-' + vs : h;
+  const ya = ADM = vs ? 'konu-' + vs : h; if (YOLDA && h !== 'metin' && YX.a.some(a => a[0] === ya)) YOL.metin.gec(YX);
   /* kelimeler öğretmenin tablosundan değişip bir etkinlik düştüyse yol orada takılmaz */
   if (YOLDA && YX.a.some(a => a[0] === ya) && (vs ? !DR.vid.some(v => v.id === vs) : !STEP[h] && !SIRA.includes(h) && !PKN[h])) { yolAtla(ya); return; }
   if (yolSor(ya)) { stopAudio(); menuIsaret(h); YER.git(true); return; }
   if (!YOLDA) gelis(h); const soru = !STEP[h] && !!START[h];
   stopAudio(); document.body.classList.toggle('soru', soru);
   if (soru && /^(harf|sirala|bosluk|esles|esanlam\d*)$/.test(h) && !SIRA.includes(h)) { location.replace('#alistirma'); return; }
-  menuIsaret(h); drsYol(h); document.body.classList.toggle('konuda', bolumu(h) === 'k');
+  menuIsaret(h); drsYol(h); document.body.classList.toggle('konuda', bolumu(h) === 'k'); document.body.classList.toggle('metinde', h === 'metin');
   if (STEP[h]) STEP[h](vs); else if (START[h]) START[h](); else { location.replace('#ders'); return; }
   if (h === 'dilbilgisi' && DR.vid && window.KonuVideo) { KonuVideo.kur($('#ana'), YOLDA && vs ? DR.vid.filter(v => v.id === vs) : DR.vid, vs, vidSon); if (!YOLDA) konuEtk(); if (vs) yolVideo(vs); }
   YER.git(soru || !!vs);
