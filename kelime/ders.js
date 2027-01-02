@@ -166,7 +166,8 @@ const bolumu = h => h === 'ders' ? 'd' : h === 'dilbilgisi' || PKN[h] || /^konu-
 const nereden = h => YERI[GEL[bolumu(h)]] || YERI[liste[bolumu(h)]];
 function gelis(h) {
   const b = bolumu(h), menu = YER.al('menu'); YER.koy('menu', 0);
-  if (menu) GEL[b] = liste[b];
+  if (menu === 2) { GEL.d = 'kitap'; if (b !== 'd') GEL[b] = 'ders'; }
+  else if (menu) GEL[b] = liste[b];
   else if (ONCE === null) { const r = (/\/(konular|kelime|ilerlemem|zorlandigim)\/$/.exec(document.referrer.split(/[?#]/)[0]) || /\/kelime\/(kitap)\d\/$/.exec(document.referrer.split(/[?#]/)[0]) || [])[1]; if (r) GEL[b] = r; }
   else if (ONCE === 'ders' && b !== 'd') GEL[b] = 'ders';
   else if (ONCE !== 'ders' && b === 'd' && GEL.d === undefined) GEL.d = 'kitap';

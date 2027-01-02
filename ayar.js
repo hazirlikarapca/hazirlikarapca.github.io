@@ -8,7 +8,7 @@ window.AYAR = (() => {
   uygula(); addEventListener('pageshow', uygula);   /* geri tuşuyla dönülen sayfa da yeni ayarı alır */
   return {al, koy};
 })();
-/* Kaldığın yer (Ö, 2026-12-30): her sayfa bırakıldığı yerden açılır; Kelimeler ve Konular düğmeleri o bölümde en son açık olan sayfaya döner.
+/* Kaldığın yer (Ö, 2026-12-30): her sayfa bırakıldığı yerden açılır; alt menüde Hesabım dışındaki düğmeler o bölümde en son açık olan sayfaya döner (Ö, 2027-01-02: Ana sayfa ve İ'râbmatik de).
    Açık bölümün düğmesine basınca bölümün ilk sayfası gelir. Sekme kapanınca unutulur (sessionStorage). */
 window.YER = (() => {
   const al = k => { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } }, koy = (k, v) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -18,11 +18,12 @@ window.YER = (() => {
   /* sayfanın içeriği hazır olunca çağrılır; basta: baştan açılsın (soru ekranı) */
   const git = basta => { A = an(); hazir = false; scrollTo(0, basta ? 0 : al(A) || 0); requestAnimationFrame(() => { hazir = true; }); };
   addEventListener('scroll', yaz, {passive: true}); addEventListener('hashchange', () => { A = an(); });
-  const sekme = () => { const L = [...document.querySelectorAll('.altm a')], i = L.findIndex(a => a.hasAttribute('aria-current')), hat = j => j === 1 || j === 2;
-    if (hat(i) && !document.body.classList.contains('soru')) koy('sekme-' + i, location.href);
-    L.forEach((a, j) => { a.dataset.kok = a.dataset.kok || a.getAttribute('href'); a.href = j !== i && hat(j) && al('sekme-' + j) || a.dataset.kok; }); };
-  /* menüden gelindiğini ders sayfası bilsin (ders.js GEL) */
-  document.addEventListener('click', e => { const a = e.target.closest('.altm a'); if (a) koy('menu', /\/ders\d+\//.test(a.href) ? 1 : 0); });
+  const sekme = () => { const L = [...document.querySelectorAll('.altm a')], i = L.findIndex(a => a.hasAttribute('aria-current')), hat = j => j >= 0 && j < L.length - 1;
+    if (hat(i) && !document.body.classList.contains('soru') && !/#bitti-/.test(location.hash)) koy('sekme-' + L[i].textContent.trim(), location.href);
+    L.forEach((a, j) => { a.dataset.kok = a.dataset.kok || a.getAttribute('href'); a.href = j !== i && hat(j) && al('sekme-' + a.textContent.trim()) || a.dataset.kok; }); };
+  /* menüden gelindiğini ders sayfası bilsin (ders.js GEL); 2: Ana sayfa bölümünden */
+  document.addEventListener('click', e => { const a = e.target.closest('.altm a'); if (a) koy('menu', /\/ders\d+\/(?!\?yol)/.test(a.href) ? a.matches(':first-child') ? 2 : 1 : 0); });
+  addEventListener('hashchange', () => setTimeout(sekme, 0));   /* sayfa önce kendini çizer: soru ekranı kaydedilmez */
   /* soldaki geri: bir önceki sayfa zaten gidilecek yerse tarayıcının geri adımı kullanılır; telefonun geri tuşu aynı sayfaya geri dönmez */
   const duz = u => String(u).replace(/#ders$/, '');   /* dersin girişi adreste # olmadan da açılır */
   const not = () => { const o = al('son-adres'); try { if (!history.state) history.replaceState({o: o === location.href ? null : o}, ''); } catch (e) {} koy('son-adres', location.href); };

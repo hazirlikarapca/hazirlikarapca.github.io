@@ -1,6 +1,6 @@
 /* Kontrol ve düzeltme (Ö, 2027-01-02, KURAL §4.10): yalnız öğretmen hesabında. Hocalar konu anlatımlarına karar verir, not ve yanlış okunan kelime bırakır.
    Kayıt Google tablosunun Kontrol sayfasındadır (Kod.gs k-*), bütün hocalar aynı listeyi görür. Öğrenci kaydına ve ilerlemeye dokunmaz.
-   Adres: boş = videolar, #notlar = bütün kayıtlar, #k1-s031 = video. Gönderilemeyen kayıt kontrol-kuyruk'ta bekler. KVID, KMOT kur.py'den gelir. */
+   Adres: boş = videolar, #notlar = bütün kayıtlar, #ogrenci = öğrencilerin bildirimleri, #k1-s031 = video. Gönderilemeyen kayıt kontrol-kuyruk'ta bekler. KVID, KMOT kur.py'den gelir. */
 (() => {
   const ana = document.getElementById('ana'), u = UYE.ben(); if (!UYE.acik) { ana.innerHTML = '<p>Üyelik henüz açılmadı.</p>'; return; } if (!UYE.ogretmen) { location.replace('../'); return; }
   const mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (t === 'button') e.type = 'button'; return e; };
@@ -8,12 +8,12 @@
   const al = (k, d = localStorage) => { try { return JSON.parse(d.getItem(k)); } catch (e) { return null; } }, koy = (k, v, d = localStorage) => { try { d.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const KN = {guzel: 'Güzel', revizyon: 'Revizyon', kotu: 'Kötü'}, sr = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`, V = id => KVID.find(v => v.id === id), kod = () => 'y' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const arli = (e, t) => { t.split(/([\u0600-\u06ff][\u0600-\u06ff\s]*[\u0600-\u06ff]|[\u0600-\u06ff])/).forEach((p, i) => { if (!p) return; if (i % 2) { const b = mk('bdi', '', p); b.lang = 'ar'; e.append(b); } else e.append(p); }); return e; };
-  let K = new Map(), O = null, acik = null, yerAd = '', an = null, rec = null, kitap = +al('kontrol-kitap', sessionStorage) || 1, geldi = false, sayac = 0;
+  let B = new Map(), K = new Map(), O = null, acik = null, yerAd = '', an = null, rec = null, kitap = +al('kontrol-kitap', sessionStorage) || 1, geldi = false, sayac = 0;
   const durum = mk('p', 'kdr'); durum.setAttribute('role', 'status'); const de = t => { durum.textContent = t; };
 
   /* ---------- gönderme: önce ekranda görünür, sırayla tabloya gider; bağlantı yoksa cihazda bekler */
   const kuyruk = () => { const x = al('kontrol-kuyruk'); return Array.isArray(x) ? x : []; }, iste = o => UYE.iste({jeton: u.jeton, ...o});
-  const uygula = o => { if (o.is === 'k-sil') K.delete(o.i); else { const e = K.get(o.i); K.set(o.i, {...e, ...o, z: e && o.t !== 'karar' ? e.z : o.z, d: o.d}); } };
+  const uygula = o => { if (o.is === 'k-isle') { if (o.yap === 'sil') B.delete(o.i); else if (B.has(o.i)) B.set(o.i, {...B.get(o.i), d: o.yap === 'duzeldi' ? 1 : 0}); } else if (o.is === 'k-sil') K.delete(o.i); else { const e = K.get(o.i); K.set(o.i, {...e, ...o, z: e && o.t !== 'karar' ? e.z : o.z, d: o.d}); } };
   let isde = null;
   const akit = () => isde || (isde = (async () => {
     for (let Q; (Q = kuyruk()).length;) {
@@ -24,7 +24,7 @@
   })().finally(() => { isde = null; }));
   function gonder(o) { o = {z: Date.now(), ...o}; uygula(o); koy('kontrol-kuyruk', [...kuyruk(), o]); akit(); }
   addEventListener('online', () => akit());
-  async function cek() { const r = await iste({is: 'k-liste'}); if (r.kod === 'oturum') { alert(r.hata); UYE.cik(); return; } if (r.hata) { de(r.kod === 'ag' ? r.hata : 'Liste alınamadı. Sayfayı yenileyin.'); return; } K = new Map(r.K.map(o => [o.i, o])); kuyruk().forEach(uygula); geldi = true; sayac = Date.now(); tazele(); }
+  async function cek() { const r = await iste({is: 'k-liste'}); if (r.kod === 'oturum') { alert(r.hata); UYE.cik(); return; } if (r.hata) { de(r.kod === 'ag' ? r.hata : 'Liste alınamadı. Sayfayı yenileyin.'); return; } K = new Map(r.K.map(o => [o.i, o])); B = new Map((r.B || []).map(o => [o.i, o])); kuyruk().forEach(uygula); geldi = true; sayac = Date.now(); tazele(); }
   const karar = v => { const o = K.get('karar-' + v.id); return !o ? null : o.v && o.v !== v.v ? 'yeni' : o.m; }, kayit = id => [...K.values()].filter(o => o.t !== 'karar' && (id == null || o.k === id)).sort((a, b) => !!a.d - !!b.d || b.z - a.z);
 
   /* ---------- yanlış okunan kelime kutusu */
@@ -35,17 +35,18 @@
     i.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); ek(); } }; g.append(i, dug('Ekle', ek, 'pri')); k.append(l, g); if (!acik) k.append(mk('small', '', 'Nerede duyduğunuzu da yazabilirsiniz. Videoda yazarsanız yeri kendiliğinden eklenir.')); return k;
   }
 
+  const bil = () => [...B.values()].sort((a, b) => !!a.d - !!b.d || b.z - a.z), BAD = {okunus: 'Hatalı okunuş', bildiri: 'Bildirim'};
   /* ---------- kayıt satırı */
   function satir(o) {
-    const v = V(o.k), d = mk('div', `kkt ${o.t}${o.d ? ' tm' : ''}`), p = mk('p', '', o.t === 'ses' ? 'Sesli not' : o.m); p.dir = 'auto'; p.style.textAlign = 'left'; d.append(p);
-    arli(d.appendChild(mk('small')), [acik ? '' : v ? `${v.k}. kitap s.${v.s} · ${v.ad}` : 'Genel', o.y, new Date(o.z).toLocaleDateString('tr', {day: 'numeric', month: 'long'}), o.d ? 'Düzeldi ✓' : ''].filter(Boolean).join(' · '));
+    const v = V(o.k), d = mk('div', `kkt ${o.t === 'okunus' ? 'kelime' : o.t}${o.d ? ' tm' : ''}`), p = mk('p', '', o.t === 'ses' ? 'Sesli not' : o.m); p.dir = 'auto'; p.style.textAlign = 'left'; d.append(p);
+    arli(d.appendChild(mk('small')), [BAD[o.t] ? BAD[o.t] : acik ? '' : v ? `${v.k}. kitap s.${v.s} · ${v.ad}` : 'Genel', o.y, new Date(o.z).toLocaleDateString('tr', {day: 'numeric', month: 'long'}), o.d ? 'Düzeldi ✓' : ''].filter(Boolean).join(' · '));
     const g = mk('div', 'kdg'); if (o.t === 'ses') { const c = dug('▶ Dinle', async () => { c.disabled = true; c.textContent = 'Açılıyor…'; const r = await iste({is: 'k-ses', i: o.i}); if (r.hata) { c.disabled = false; c.textContent = '▶ Dinle'; de(r.hata); return; } const b = atob(r.ses), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); const s = mk('audio'); s.controls = true; s.src = URL.createObjectURL(new Blob([a], {type: r.tur})); g.before(s); c.remove(); s.play().catch(() => {}); }); g.append(c); }
     if (!acik && v) { const a = mk('a', 'tdg', 'Videoyu aç'); a.href = '#' + v.id; g.append(a); }
-    g.append(dug(o.d ? 'Geri al' : 'Düzeldi', () => { const {is, ...x} = K.get(o.i); gonder({...x, is: 'k-yaz', d: o.d ? 0 : 1}); tazele(); }));
-    let emin = 0; const s = dug('Sil', () => { if (!emin) { emin = 1; s.textContent = 'Silinsin mi?'; setTimeout(() => { emin = 0; s.textContent = 'Sil'; }, 4000); return; } gonder({is: 'k-sil', i: o.i}); tazele(); }); g.append(s); d.append(g); return d;
+    g.append(dug(o.d ? 'Geri al' : 'Düzeldi', () => { if (BAD[o.t]) { gonder({is: 'k-isle', i: o.i, yap: o.d ? 'geri' : 'duzeldi'}); tazele(); return; } const {is, ...x} = K.get(o.i); gonder({...x, is: 'k-yaz', d: o.d ? 0 : 1}); tazele(); }));
+    let emin = 0; const s = dug('Sil', () => { if (!emin) { emin = 1; s.textContent = 'Silinsin mi?'; setTimeout(() => { emin = 0; s.textContent = 'Sil'; }, 4000); return; } gonder(BAD[o.t] ? {is: 'k-isle', i: o.i, yap: 'sil'} : {is: 'k-sil', i: o.i}); tazele(); }); g.append(s); d.append(g); return d;
   }
   const rozet = v => { const r = karar(v); return mk('span', 'krz ' + (r || 'yok'), r === 'yeni' ? 'Yenilendi' : r ? KN[r] : 'Bakılmadı'); };
-  const sekme = s => { const n = mk('nav', 'tsk'), L = kayit().filter(o => !o.d).length; [['', 'Videolar'], ['notlar', `Notlar${L ? ` (${L})` : ''}`]].forEach(([h, t]) => { const a = mk('a', '', t); a.href = '#' + h; if (h === s) a.setAttribute('aria-current', 'page'); n.append(a); }); return n; };
+  const sekme = s => { const n = mk('nav', 'tsk'), L = kayit().filter(o => !o.d).length, b = bil().filter(o => !o.d).length; [['', 'Videolar'], ['notlar', `Notlar${L ? ` (${L})` : ''}`], ['ogrenci', `Öğrenciler${b ? ` (${b})` : ''}`]].forEach(([h, t]) => { const a = mk('a', '', t); a.href = '#' + h; if (h === s) a.setAttribute('aria-current', 'page'); n.append(a); }); return n; };
 
   /* ---------- ekranlar. tazele: yalnız liste bölümü yenilenir, yazılan yazı ve video bozulmaz */
   let tazele = () => {};
@@ -60,10 +61,14 @@
     const sk = mk('div'), g = mk('div', 'kdg'), l = mk('div'); g.style.margin = '0 0 12px'; ana.replaceChildren(sk, kelimeKutu(), durum, g, l);
     tazele = () => { sk.replaceChildren(sekme('notlar')); const L = kayit(); g.replaceChildren(); if (L.length || [...K.values()].length) g.append(dug('Düzeltilecekleri kopyala', kopyala)); l.replaceChildren(...L.map(satir)); if (!L.length) l.append(mk('p', 'bekle', geldi ? 'Henüz not yok.' : 'Açılıyor…')); }; tazele();
   }
+  function ogrenciler() {
+    const sk = mk('div'), g = mk('div', 'kdg'), l = mk('div'); g.style.margin = '0 0 12px'; ana.replaceChildren(sk, durum, g, l);
+    tazele = () => { sk.replaceChildren(sekme('ogrenci')); const L = bil(); g.replaceChildren(); if (L.length) g.append(dug('Düzeltilecekleri kopyala', kopyala)); l.replaceChildren(...L.map(satir)); if (!L.length) l.append(mk('p', 'bekle', geldi ? 'Öğrencilerden bildirim yok.' : 'Açılıyor…')); }; tazele();
+  }
   /* Claude'a verilecek düz metin: düzelmemiş bütün kayıtlar, videoya göre */
   async function kopyala() {
     const Y = [], yaz = (b, v) => { const L = kayit(v ? v.id : '').filter(o => !o.d && (v || !o.k)), r = v && karar(v); if (!L.length && !(r === 'revizyon' || r === 'kotu')) return; Y.push(b + (KN[r] ? ` [${KN[r]}]` : '')); L.forEach(o => Y.push(`- ${o.t === 'kelime' ? 'Yanlış okunan' : o.t === 'ses' ? 'Sesli not' : 'Not'}: ${o.t === 'ses' ? 'Drive, Hazırlık Arapça sesli notlar, ' + o.i : o.m}${o.y ? ` (${o.y})` : ''}${o.s ? ` | söz: ${o.s}` : ''}`)); Y.push(''); };
-    yaz('Genel'); KVID.forEach(v => yaz(`${v.id} ${v.ad}`, v)); const t = Y.join('\n').trim(); if (!t) { de('Düzeltilecek bir şey yok.'); return; }
+    yaz('Genel'); KVID.forEach(v => yaz(`${v.id} ${v.ad}`, v)); const OB = bil().filter(o => !o.d); if (OB.length) { Y.push('Öğrenci bildirimleri'); OB.forEach(o => Y.push(`- ${BAD[o.t]}: ${o.m}${o.y ? ` (${o.y})` : ''}`)); } const t = Y.join('\n').trim(); if (!t) { de('Düzeltilecek bir şey yok.'); return; }
     try { await navigator.clipboard.writeText(t); de('Kopyalandı ✓'); } catch (e) { const a = mk('textarea'); a.value = t; a.readOnly = true; a.style.cssText = 'width:100%;height:200px'; durum.after(a); a.select(); de('Aşağıdaki yazıyı kopyalayın.'); }
   }
 
@@ -98,6 +103,6 @@
   async function sesYolla(o) { de('Sesli not gönderiliyor, sayfayı kapatmayın…'); yolda++; const r = await iste(o); if (!r.hata) { yolda--; K.set(r.o.i, r.o); de('Sesli not kaydedildi ✓'); tazele(); return; } de('Sesli not gönderilemedi. ' + r.hata); const b = dug('Sesi yeniden gönder', () => { b.remove(); yolda--; sesYolla(o); }); durum.after(b); }
   addEventListener('beforeunload', e => { if (yolda || rec) e.preventDefault(); });
 
-  function yon() { if (rec) rec.stop(); if (O) O.kapat(); O = null; acik = null; an = null; de(''); const h = location.hash.slice(1), v = V(h); if (v) video(v); else { h === 'notlar' ? notlar() : videolar(); scrollTo(0, 0); if (geldi && Date.now() - sayac > 60000) cek(); } }
+  function yon() { if (rec) rec.stop(); if (O) O.kapat(); O = null; acik = null; an = null; de(''); const h = location.hash.slice(1), v = V(h); if (v) video(v); else { h === 'notlar' ? notlar() : h === 'ogrenci' ? ogrenciler() : videolar(); scrollTo(0, 0); if (geldi && Date.now() - sayac > 60000) cek(); } }
   addEventListener('hashchange', yon); yon(); de('Kayıtlar açılıyor…'); cek().then(() => { if (geldi) { de(''); akit(); } });
 })();
